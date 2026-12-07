@@ -1,0 +1,2026 @@
+{
+  "summary": "Dünya genelinde 22-60 yaşın gerçek günlük dertlerini (özellikle para ve geçim) araştırır, kanıtları doğrular ve 5-6 aday çıkarır. Salt okuma: dosya yazmaz.",
+  "agentCount": 4,
+  "logs": [
+    "Üç mercek paralel başlıyor: para/geçim dertleri, kültürler arası para alışkanlıkları, pazar ve yasal fizibilite",
+    "Keşif bitti: 3/3 mercek döndü",
+    "Sentez bitti: 6 aday, 26 rakam yeniden kontrol edildi"
+  ],
+  "result": {
+    "synthesis": {
+      "verification": [
+        {
+          "claim": "Gallup World Poll 2025: 107 ülkede ortanca %23 ekonomiyi (geçim, fiyat, ücret) ülkenin en önemli sorunu sayıyor; iş/istihdam %10 ile ikinci",
+          "status": "corrected",
+          "correct_value": "%23 ve 107 ülke doğru (veri Mart-Ekim 2025, rapor Şubat 2026). Ekonomi Kuzey Amerika dışındaki her bölgede birinci. '%10 iş/istihdam' Gallup metninde yok; Gallup yalnızca iş, siyaset ve güvenliğin ekonominin yarısından az anıldığını söylüyor. %10 kullanılmamalı.",
+          "url": "https://news.gallup.com/poll/701438/economic-anxiety-global-problem.aspx"
+        },
+        {
+          "claim": "Türkiye Kasım 2026 yıllık enflasyon TÜİK %30,08, ENAG %44,57; konut %39,82, gıda %31,50",
+          "status": "confirmed",
+          "correct_value": "TÜİK yıllık %30,08 (aylık %1,11), ENAG yıllık %44,57 (aylık %1,74). Konut yıllık %39,82, gıda %31,50 (alomaliye TÜFE Kasım 2026). Aralık kira artış tavanı %31,13.",
+          "url": "https://www.yeniankara.com.tr/guncel/enag-kasim-2026-enflasyonunu-acikladi-yillik-artis-geriledi-192432"
+        },
+        {
+          "claim": "TÜİK Yaşam Memnuniyeti 2025: en önemli sorun hayat pahalılığı %31,3",
+          "status": "confirmed",
+          "correct_value": "%31,3 (yoksulluk %16,5, eğitim %16,1); 2024'te %29,2. Saha: 1-30 Kasım 2025.",
+          "url": "https://www.dunya.com/ekonomik-veriler/tuik-acikladi-mutluluk-endeksi-yukseldi-hayat-pahaliligi-ilk-sirada-haberi-815322"
+        },
+        {
+          "claim": "Türk-İş Kasım 2026: açlık sınırı 39.508 TL, yoksulluk sınırı 128.690 TL; net asgari ücret 28.075,5 TL açlık sınırının yaklaşık %71'i",
+          "status": "confirmed",
+          "correct_value": "Açlık 39.507,96 TL, yoksulluk 128.690,42 TL, bekâr çalışan 50.998,76 TL, aylık gıda artışı %3,90. 2026 net asgari ücret 28.075,50 TL (QNB Yatırım) → açlık sınırının yaklaşık %71'i. Not: Türk-İş bir sendika araştırması, resmi istatistik değil.",
+          "url": "https://www.bloomberght.com/turk-is-yoksulluk-siniri-128-bin-690-tlye-yukseldi-3796049"
+        },
+        {
+          "claim": "GASA 2025: yetişkinlerin %57'si dolandırıcılıkla karşılaştı, %23'ü para kaybetti, 42 ülkede 442 milyar $ kayıp",
+          "status": "corrected",
+          "correct_value": "2025 raporu için %57 ve %23 doğru; 442 milyar $ Feedzai'nin sunumunda geçiyor. Daha yeni GASA-Outseer 2026 raporu (19 Kasım 2026; 42 ülke, 58.900 yetişkin): %64 karşılaştı, %9 para kaybetti, kaybedenlerin %51'i birden fazla kez. Yöntem değiştiği için 2025 ile karşılaştırılamaz; güncel sayı olarak 2026 kullanılmalı.",
+          "url": "https://www.habergazetesi.com.tr/global-anti-scam-alliance-ve-outseer-global-state-of-scams-2026-raporunu-yayimladi"
+        },
+        {
+          "claim": "FBI IC3 2025: 20,877 milyar $ bildirilen kayıp; kriptoyla ilgili 11,4 milyar $",
+          "status": "confirmed",
+          "correct_value": "Toplam yaklaşık 20,9 milyar $ (1.008.597 şikayet, 2024'e göre +%26); kriptoyla ilgili 11,366 milyar $; kripto yatırım dolandırıcılığı 7,2 milyar $. Yalnız ABD verisi.",
+          "url": "https://www.theblock.co/post/397134/fbi-says-crypto-related-fraud-losses-hit-record-11-4-billion-in-2025-with-seniors-bearing-the-brunt"
+        },
+        {
+          "claim": "Findex 2025: dünyada yetişkinlerin %79'unun hesabı var, 1,3 milyar kişi bankasız (bazı kaynaklar 1,4 milyar)",
+          "status": "confirmed",
+          "correct_value": "%79 (2021'de %74) ve 1,3 milyar doğru; 1,4 milyar 2021 baskısına ait. Bankasızların yarısından fazlası (650 milyon) sekiz ülkede.",
+          "url": "https://www.biia.com/financial-inclusion-at-record-high-but-1-3-billion-still-unbanked-world-bank-global-findex-2025-report/"
+        },
+        {
+          "claim": "Findex 2025: düşük-orta gelirli ülkelerde yetişkinlerin yaklaşık %56'sı 30 gün içinde acil para bulabiliyor",
+          "status": "confirmed",
+          "correct_value": "CGAP'ın Findex 2025 özeti: %56 (2024 verisi). Telefon sahiplerinin yaklaşık beşte biri dolandırıcılık mesajı almış.",
+          "url": "https://www.cgap.org/blog/findex-2025-why-financial-inclusion-needs-to-be-more-responsible"
+        },
+        {
+          "claim": "Findex 2025: düşük-orta gelirli ülkelerde borç alanların %24'ü resmi, %35'i gayriresmi kaynaktan",
+          "status": "corrected",
+          "correct_value": "Doğru dağılım: yetişkinlerin %59'u 2024'te borç aldı; %24 resmi kurumdan, %31 aile-arkadaştan (%21 yalnızca aile-arkadaştan), %5 tasarruf kulübü/dönen gün grubundan, %12 diğer (veresiye, sonra öde). Sahra Altı Afrika, Güney Asya ve MENA'da yetişkinlerin %45'ten fazlası yalnızca gayriresmi borçlanıyor.",
+          "url": "https://nairametrics.com/2025/07/18/world-bank-59-of-adults-in-nigeria-and-others-borrowed-in-2024/"
+        },
+        {
+          "claim": "Türkiye (Findex 2021): acil para için en yaygın kaynak aile-arkadaş, %33",
+          "status": "corrected",
+          "correct_value": "Daha yeni Findex 2025 mikro verisi (Türkiye, 2024 anketi, 1.000 kişi, ağırlıksız sayımlar): ana kaynak aile-akraba-arkadaş %41,6; birikim %21,6; çalışarak %19,3; kredi %7,1; varlık satışı %3,5; bulamaz %5,5. Ağırlıksız olduğu için nüfus oranı değil yön göstergesi olarak kullanılmalı.",
+          "url": "https://microdata.worldbank.org/catalog/7990/variable/F1/V82?name=fin24"
+        },
+        {
+          "claim": "Türkiye kredi kartı alacakları 13 Kasım 2026'da rekor 3,537 trilyon TL, takipteki 218,5 milyar TL",
+          "status": "confirmed",
+          "correct_value": "Yaklaşık doğru: 30 Ekim 2026 haftası 3,496 trilyon TL (BDDK verisi, Paratic); 27 Kasım için 3,573 trilyon TL haberleri var; 13 Kasım haftası takipteki kart alacağı 218,51 milyar TL, takip oranı %6,19 (basın). Tam 3,537 rakamı tek kaynakta görülmedi; 'yaklaşık 3,5 trilyon TL' denmeli.",
+          "url": "https://paratic.com/bddk-acikladi-kredi-karti-borclari-3-5-trilyon-liraya-yaklasti/"
+        },
+        {
+          "claim": "TCMB: 2025'te döviz mevduatı 188 milyar $'dan 238 milyar $'a çıktı, artışın 31 milyar $'ı altın",
+          "status": "confirmed",
+          "correct_value": "Doğru (TCMB blog, Kasım 2025). Kur ve değerleme etkisi arındırılınca artış yaklaşık 19 milyar $, bunun 6,5 milyar $'ı gerçek kişilerden; altın mevduatı 2025'te yaklaşık 76 ton arttı; KKM 4 milyar $'ın altına indi.",
+          "url": "https://tcmbblog.org/wps/wcm/connect/blog/en/main+menu/analyses/recent+developments+in+foreign+currency+deposits"
+        },
+        {
+          "claim": "TCMB Hanehalkı Anketi (Kasım 2025): en iyi yatırım altın %41,8, gayrimenkul %36,5",
+          "status": "corrected",
+          "correct_value": "Rakamlar Kasım 2026 anketine ait: altın %41,8 (Ekim 2026: %43,3), gayrimenkul %36,5; hanehalkının dolar kuru beklentisi 58,18 TL.",
+          "url": "https://www.politikam.com/tcmb-kasim-2026-yatirim-tercihleri-altin-gayrimenkul-dolar"
+        },
+        {
+          "claim": "Yastık altı altın 311-600 milyar $ (TCMB, QNB, bakan, TCMB başkanı)",
+          "status": "corrected",
+          "correct_value": "En güncel resmi ağız: TCMB Başkanı Karahan, Şubat 2026, yaklaşık 600 milyar $ (Ekim 2025'te 400-500 milyar $ demişti). Ton tahminleri 3.100-5.000 ton arası. Resmi sayım yok; tahmin olarak kullanılmalı.",
+          "url": "https://www.politikam.com/tcmb-baskani-fatih-karahan-yastik-alti-altin-miktari-600-milyar-dolar"
+        },
+        {
+          "claim": "WGC: Türkiye 2025 külçe/sikke talebi 71,1 ton (-%37), mücevher 32,8 ton (-%20); yerel primler ons başına 300 $'a kadar",
+          "status": "corrected",
+          "correct_value": "Külçe/sikke 71,1 ton (2024: 112,2 ton, -%37) WGC sayfasında doğrulandı; mücevher 32,8 ton basın özetlerinde var. '300 $/ons prim' WGC sayfasında yok, sadece 'yüksek yerel primler' deniyor; bu sayı doğrulanmadı, kullanılmamalı.",
+          "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/investment"
+        },
+        {
+          "claim": "Chainalysis 2025 endeksi: Hindistan 1, Pakistan 3, Brezilya 5, Nijerya 6, Endonezya 7, Türkiye 14, Arjantin 20",
+          "status": "confirmed",
+          "correct_value": "Doğru; ABD 2., Vietnam 4. Veriler Haziran 2025'e kadar olan 12 ayı kapsıyor.",
+          "url": "https://www.chainalysis.com/blog/2025-global-crypto-adoption-index/"
+        },
+        {
+          "claim": "Adjust: finans uygulamalarında ilk gün 1,48 oturum; 1. gün %12, 7. gün %6, 30. gün %2 geri dönüş",
+          "status": "corrected",
+          "correct_value": "1. gün %12, 7. gün %6, 30. gün %2 (2025 verisi, Adjust Mobile App Trends 2026) doğrulandı; '1,48 oturum' bulunamadı. Adjust Finance App Insights 2026 (Kasım 2026): 2026'da 1. gün %11,5 (bankacılık %20,3), her organik kuruluma 1,83 reklamlı kurulum, ortalama oturum 8,09 dakika.",
+          "url": "https://ppc.land/adjusts-2026-mobile-app-report-finance-sessions-up-21-gaming-cpi-jumps-30/"
+        },
+        {
+          "claim": "Türkiye'de mobilin yaklaşık %74-77'si Android",
+          "status": "confirmed",
+          "correct_value": "StatCounter mobil işletim sistemi payı: Ekim 2026 Android %76,78, Temmuz 2026 %74,18 (web trafiği ölçümü).",
+          "url": "https://gs.statcounter.com/os-market-share/mobile/turkey"
+        },
+        {
+          "claim": "SPK kripto lisansı 2026 asgari sermaye: platform 250 milyon TL, saklama 630 milyon TL",
+          "status": "confirmed",
+          "correct_value": "Doğru (SPK 2025/68 bülteniyle %25,49 yeniden değerleme; ilk tebliğdeki 150/500 milyon TL eskidi). İkincil hukuk kaynakları; resmi bülten ayrıca kontrol edilmeli.",
+          "url": "https://hukukcularevi.com/kripto-varlik-hizmet-saglayici-spk-lisansi-7518/"
+        },
+        {
+          "claim": "Dijital kıymetli maden tebliği 29 Temmuz 2026'da yürürlüğe girdi; Borsa İstanbul'da işlem için Hazine görüşü gerekli",
+          "status": "confirmed",
+          "correct_value": "Doğru (33324 sayılı Resmi Gazete). Darphane veya Borsa İstanbul'da saklanan maden blokzincirle dijitalleşebiliyor; kripto varlık veya sermaye piyasası aracı sayılmıyor; serbest tokenizasyon alanı değil, kamu gözetimli çerçeve.",
+          "url": "https://www.forbes.com.tr/para-yatirim/yastik-altindaki-altinlar-dijitallesiyor-mu-yeni-duzenleme-ne-getiriyor"
+        },
+        {
+          "claim": "MoneyFellows (Mısır): 8,5 milyon kullanıcı, 60 milyon $ üzeri yatırım",
+          "status": "confirmed",
+          "correct_value": "Şirket beyanı olarak doğru (Mayıs 2025, 13 milyon $ ön-C turu; Mısır'da kârlılık beyanı). Dikkat: 2022'de 3,5 milyon indirme ve 301 bin aktif kullanıcı bildirilmişti (Forbes Middle East); 8,5 milyon kayıtlı kullanıcı olabilir, aktif değil.",
+          "url": "https://techpoint.africa/news/moneyfellows-pre-series-c/"
+        },
+        {
+          "claim": "Jar (Hindistan): 2025 mali yılı faaliyet geliri 208 crore ₹, 35 milyon+ kullanıcı, iki çeyrek kârlı",
+          "status": "confirmed",
+          "correct_value": "Doğru (TechCrunch, Eylül 2025): çekirdek altın uygulaması geliri 2,08 milyar ₹, 35 milyon+ kayıtlı kullanıcı, günde 10 ₹'den birikim. SEBI 8 Kasım 2025'te düzenlenmemiş dijital altın için uyarı yayımladı.",
+          "url": "https://techcrunch.com/2025/09/18/indian-fintech-jar-turns-profitable-by-helping-millions-save-in-gold/"
+        },
+        {
+          "claim": "ILO 2026: 2,1 milyar kayıt dışı çalışan, 408 milyon iş açığı, yaklaşık 300 milyon aşırı yoksul çalışan",
+          "status": "unverified",
+          "correct_value": "2,1 milyar kayıt dışı (%57,7), günde 3 $ altında kazanan yaklaşık 300 milyon çalışan ve %4,9 işsizlik doğrulandı; '408 milyon iş açığı' bu oturumda bulunamadı, kullanılmamalı.",
+          "url": "https://www.ilo.org/resource/news/global-job-quality-stagnates-despite-resilient-growth"
+        },
+        {
+          "claim": "TÜİK Eylül 2026: işsizlik %8,4, atıl işgücü %31,2, genç işsizliği %14,8",
+          "status": "corrected",
+          "correct_value": "İşsizlik %8,4 ve genç işsizliği %14,8 (genç kadın %23,3) doğru. %31,2 atıl işgücü değil, kadın istihdam oranı; atıl işgücü oranı Ağustos 2026'da %31,0.",
+          "url": "https://www.timeturk.com/issizlik-eylulde-yuzde-84e-yukseldi-issiz-sayisi-2-milyon-967-bin"
+        },
+        {
+          "claim": "Papara'nın e-para lisansı Ekim 2025'te iptal edildi; sonraki durumu belirsiz",
+          "status": "confirmed",
+          "correct_value": "TCMB lisansı 30-31 Ekim 2025'te iptal etti; TMSF Ocak 2026'da satış ihalesi açtı (asgari 4,27 milyar TL), Emlak Katılım'a geçtiği bildiriliyor. Kasım 2025'te Ininal, Payfix ve Aypara lisansları da iptal edildi. Bir haberde iptalin kaldırıldığı geçiyor; doğrulanmadı.",
+          "url": "https://webrazzi.com/2025/10/31/papara-nin-elektronik-para-lisansi-iptal-edildi-sirketten-ilk-aciklama-geldi/"
+        },
+        {
+          "claim": "Dünyada yaklaşık 850 milyon kişi dönen gün gruplarında (WSCC); 500 milyon kişi gayriresmi gruplarla biriktiriyor (WEF, Findex'e atıfla)",
+          "status": "unverified",
+          "correct_value": "WSCC yöntem göstermiyor; WEF sayfası açılamadı (403). Bu iki sayı kullanılmamalı; yerine Findex 2025'teki %31 aile-arkadaş borcu ve %5 tasarruf kulübü borcu kullanılmalı.",
+          "url": "https://wsccouncil.org/savings-clubs/roscas"
+        }
+      ],
+      "candidates": [
+        {
+          "rank": 1,
+          "name_tr": "Gün ve Borç Defteri: eş-dost arasındaki para işlerine güven ve kayıt",
+          "pain_tr": "Düşük ve orta gelirli ülkelerde her 10 yetişkinden yaklaşık 3'ü bankadan değil aile-arkadaştan borç alıyor; milyonlar da altın günü, para günü gibi gruplarla birikim yapıyor. Ama ortada kayıt yok. Kim ödedi, sıra kimde, altının bugünkü değeri ne, arkadaşa verilen borç ne zaman dönecek belli değil. Sonuç: unutulan borçlar, küslükler, geciken ödemeler, bazen de parayla ortadan kaybolan organizatörler. Bu gayriresmi para düzeni, bankaya erişimi zayıf olanların asıl finans sistemi.",
+          "who_and_how_many": "Dünya Bankası Findex 2025 (2024 anketi): düşük ve orta gelirli ülkelerde yetişkinlerin %59'u borç aldı; %24'ü resmi kurumdan, %31'i aile-arkadaştan aldı, %21'i yalnızca aile-arkadaşa dayandı, %5'i tasarruf kulübü veya dönen gün grubundan borçlandı. Sahra Altı Afrika, Güney Asya ve Orta Doğu-Kuzey Afrika'da yetişkinlerin %45'ten fazlası yalnızca gayriresmi yoldan borçlanıyor. Aynı ülkelerde yetişkinlerin yalnızca %56'sı 30 gün içinde acil para bulabiliyor. Türkiye: Findex 2025 mikro verisinde (2024, 1.000 kişi, ağırlıksız sayım) acil para için ana kaynak %41,6 ile aile-akraba-arkadaş, %21,6 ile birikim; %5,5 'bulamam' diyor. Meksika'da birikim yapanların yaklaşık %20'si tanda kullanıyor (ENIF 2024, basın aktarımı). Türkiye'de altın günü yaygınlığına dair ulusal bir sayı bulamadık; kültürel yaygınlık nitel kanıta dayanıyor (düşük güven).",
+          "daily_return_reason": "Grubun içinde olanlar insanları geri getirir: bu ay kim ödedi, dekont yüklendi mi, sıra kimde, hatırlatma geldi mi, onay bekleyen bir borç kaydı var mı. Altın günlerinde kasanın bugünkü altın ve TL karşılığı her gün değişir. Gerçekçi hedef günde bir kısa bakış ve olay olunca bildirim. Finans uygulamalarında 30. gün geri dönüş oranı yalnızca %2 (Adjust, 2025 verisi); buna karşılık 10 kişilik aylık bir gün 10 ay sürdüğü için uygulamaya uzun süre dönmenin doğal bir nedeni var. Şans ödülü, kayıp korkusu gibi kumar mekaniklerine gerek yok.",
+          "concept": "Bir 'dijital gün defteri': 1) Gün kur: üyeler, tutar (TL, gram altın, çeyrek altın veya döviz), tarih ve sıra; sıra kurası herkesin gözü önünde şeffaf çekilir. 2) Her ödeme için dekont fotoğrafı ve iki taraflı onay; geciken olursa nazik otomatik hatırlatma. 3) Altın günlerinde kasanın canlı altın ve TL değeri. 4) Eş-dost borç defteri: iki tarafın onayladığı borç kaydı, vade, kısmi ödeme ve kibar hatırlatma; kimse kimseye laf söylemek zorunda kalmaz. 5) Ortak harcama bölüşme (ev, tatil, aile). 6) Kişinin zamanında ödeme geçmişi, yalnızca kendi gruplarında görünür. Para uygulamada durmaz: herkes kendi bankasından FAST/havale ile veya elden öder, uygulama sadece kayıt tutar.",
+          "users_earn_save_spend": "Biriktirir: gün, düzenli birikim disiplini sağlar; sırası gelen kişi faizsiz toplu para alır (bir çeşit faizsiz kredi). Korur: altın cinsinden günde birikim enflasyona karşı değer korur; borçlar unutulmaz. Harcar: sırası gelen kişi beyaz eşya, düğün, okul gibi büyük harcamasını borçlanmadan yapar. Uygulama içinde doğrudan para kazanma yok; ileride lisanslı ortakla kasa dijital altında tutulabilir.",
+          "founder_revenue": "1) Ücretsiz temel kullanım + 'Organizatör Plus' aboneliği: birden fazla grup, otomatik hatırlatma, dönem sonu döküm, sözleşme şablonu, grup istatistikleri. 2) İkinci aşamada lisanslı ortaklarla: 'garantili gün' (bir üye ödemezse ortak kurum boşluğu doldurur, karşılığında ücret alınır; MoneyFellows'un Mısır'daki modeli), dijital altın alımında ortaklık payı, gurbetçiler için döviz günleri. 3) Banka veya katılım bankası altın hesabı açtırma ortaklıkları (reklam ve tavsiye kurallarına uyarak). Uyarı: ilk yıl gelir küçük olabilir.",
+          "license_free_first_version": "Evet, lisanssız başlar. Uygulama hiç para tutmaz, toplamaz, göndermez; sadece kayıt, hatırlatma, sıra ve değer gösterir. Ödemeler kullanıcıların kendi bankasından veya elden yapılır. Gerekenler: kişisel verilerin korunması kanunu (KVKK) uyumu, kullanım şartlarında 'uygulama ödeme aracısı değildir' ifadesi, Google Play'de finans özellikleri beyanı. Bir hukukçuyla kısa bir kontrol önerilir.",
+          "later_regulated_expansion": "Para toplamak, havuzda tutmak veya üye adına ödemek Türkiye'de TCMB ödeme/e-para lisansı ister; bu yüzden şu adımlar lisanslı banka veya e-para kuruluşu ortaklığıyla yapılır: 1) Otomatik tahsilat ve garantili gün. 2) Altın günü kasasının dijital altında tutulması (29 Temmuz 2026 tebliği; Borsa İstanbul'da işlem için Hazine onayı ve lisanslı aracı gerekir). 3) Gurbetçiler için euro/dolar cinsinden günler (lisanslı transfer ortağıyla). 4) Diğer gün kültürlerine açılma: Meksika (tanda), Endonezya (arisan), Filipinler (paluwagan), Mısır (gameya), Nijerya (ajo/esusu); her ülkenin kuralları ayrıca incelenmeli.",
+          "competitors_and_gap": "Dünyada: MoneyFellows (Mısır; şirket beyanı 8,5 milyon kullanıcı, 60 milyon $ üzeri yatırım; 2022'de Mısır Merkez Bankası'nın düzenleyici deneme ortamında izin aldı). Ortak harcamada Tricount (17 milyon+ kullanıcı; kullanıcılar 2025'te 23,43 milyar € harcamayı bölüştü; bunq bankasına ait) ve Splitwise. Türkiye'de öne çıkan bir altın günü uygulaması bulamadık (arama sınırlı); asıl rakip WhatsApp grubu, defter ve Excel. Boşluk: Türk kültürünün 'altın günü' dilini konuşan, altını canlı değerleyen, borç defteri ile güven geçmişini birleştiren ve para tutmadığı için güvenilir bir araç.",
+          "first_market": "Türkiye: önce altın/para günü düzenleyen 25-55 yaş kadın organizatörler (her biri kendi grubunu getirir) ve ev, tatil, borç-alacak işlerini birlikte yürüten 22-35 yaş gençler. Sonra Almanya'daki Türk diasporası, ardından tanda, arisan, paluwagan gibi gün kültürü olan ülkeler.",
+          "biggest_risks": "1) Alışkanlık direnci: 'WhatsApp yetiyor' denebilir; organizatöre gerçekten zaman ve dert kazandırmazsa yayılmaz. 2) Türkiye'de pazar büyüklüğü verisi yok; kodlamadan önce sahada doğrulama şart. 3) İlk aşamada gelir zayıf; asıl gelir lisanslı ortaklarla gelir ve ortak bulmak zaman alır. 4) Grup içi anlaşmazlıkta uygulamanın taraf sanılması; açık kurallar ve 'biz sadece kayıt tutarız' dili gerekir. 5) Kişisel veri (rehber, dekont) güvenliği; tek bir sızıntı güveni bitirir. 6) Ödeme veya para toplama özelliğini lisanssız eklemek yasal risktir; kestirme yol yok.",
+          "vision_fit": "Yüksek: altın günü doğrudan altınla birikim; ileride döviz ve dijital altın eklenir; insanlar 'grubumda ne oluyor' merakıyla açar; kasanın dolması, şeffaf sıra kurası, biriken altın çubukları gibi animasyonlar AAA görsellik için çok uygun; 'insanlara kaynak sağlamak' hedefiyle örtüşür (faizsiz toplu para). Eksik: uygulama içinde para kazanma; bu ancak lisanslı ortak aşamasında gelir.",
+          "universality": "Çok yüksek: dönen gün grupları her kıtada ve dinde var (Türkiye'de altın günü, Meksika'da tanda, Endonezya'da arisan, Hindistan'da chit fund, Mısır'da gameya, Nijerya'da ajo/esusu, Filipinler'de paluwagan). Aile-arkadaştan borç alma düşük-orta gelirli ülkelerde yetişkinlerin %31'inde var (Findex 2025).",
+          "scores": {
+            "severity": 3,
+            "frequency": 3,
+            "universality": 5,
+            "monetization": 3,
+            "feasibility": 4,
+            "regulatory_ease": 4,
+            "defensibility": 4,
+            "vision_fit": 4
+          },
+          "key_sources": [
+            {
+              "claim": "Findex 2025: düşük-orta gelirli ülkelerde yetişkinlerin %31'i aile-arkadaştan, %24'ü resmi kurumdan borç aldı; %21'i yalnızca aile-arkadaşa dayandı; %5'i tasarruf kulübü/dönen gün grubundan (2024 verisi)",
+              "url": "https://nairametrics.com/2025/07/18/world-bank-59-of-adults-in-nigeria-and-others-borrowed-in-2024/"
+            },
+            {
+              "claim": "Findex 2025 Türkiye mikro verisi: acil para için ana kaynak aile-akraba-arkadaş %41,6 (1.000 kişi, ağırlıksız, 2024)",
+              "url": "https://microdata.worldbank.org/catalog/7990/variable/F1/V82?name=fin24"
+            },
+            {
+              "claim": "Findex 2025: düşük-orta gelirli ülkelerde yetişkinlerin yalnızca %56'sı 30 gün içinde acil para bulabiliyor",
+              "url": "https://www.cgap.org/blog/findex-2025-why-financial-inclusion-needs-to-be-more-responsible"
+            },
+            {
+              "claim": "MoneyFellows Mayıs 2025'te 13 milyon $ aldı; toplam yatırım 60 milyon $ üstü; şirket beyanına göre 8,5 milyon kullanıcı ve Mısır'da kârlılık",
+              "url": "https://techpoint.africa/news/moneyfellows-pre-series-c/"
+            },
+            {
+              "claim": "MoneyFellows Mısır Merkez Bankası'nın düzenleyici deneme ortamında faaliyet izni aldı (2022)",
+              "url": "https://500.co/theglobalvc/egypt-s-money-fellows-uses-an-old-school-lending-tool-to-drive-fintech-innovation"
+            },
+            {
+              "claim": "Meksika'da birikim yapanların yaklaşık %20'si tanda kullanıyor (ENIF 2024 aktarımı)",
+              "url": "https://www.milenio.com/sociedad/tandas-la-forma-de-ahorrar-que-trasciende-generaciones"
+            },
+            {
+              "claim": "Finans uygulamalarında 1. gün %12, 7. gün %6, 30. gün %2 geri dönüş (Adjust, 2025 verisi)",
+              "url": "https://ppc.land/adjusts-2026-mobile-app-report-finance-sessions-up-21-gaming-cpi-jumps-30/"
+            },
+            {
+              "claim": "Tricount kullanıcıları 2025'te dünyada 20,2 milyar £ (23,43 milyar €) harcamayı bölüştü",
+              "url": "https://press.bunq.com/260369-shared-expenses-in-the-uk-hit-1-16-billion-as-social-spending-dominates"
+            },
+            {
+              "claim": "Tricount uygulama sayfası: 17 milyon+ kullanıcı",
+              "url": "https://apps.apple.com/us/app/-/id349866256"
+            },
+            {
+              "claim": "29 Temmuz 2026 kıymetli maden tebliği: dijital kıymetli maden Borsa İstanbul'da Hazine onayıyla işlem görebilecek",
+              "url": "https://www.forbes.com.tr/para-yatirim/yastik-altindaki-altinlar-dijitallesiyor-mu-yeni-duzenleme-ne-getiriyor"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "name_tr": "Gerçek Servet: evdeki altının, dövizin ve birikimin gerçek değerini görmek",
+          "pain_tr": "Türkiye'de ve yüksek enflasyonlu ülkelerde insanlar parası erimesin diye altına, dolara, euroya ve kriptoya kaçıyor; çoğu da bunu evde, yastık altında tutuyor. Ama elindeki varlığın bugün gerçekte ne ettiğini, enflasyona karşı kazanıp kazanmadığını, kuyumcuda alıp satarken makas ve işçilikte ne kaybettiğini bilmiyor. Birikim dağınık, görünmez ve plansız; karar anında panik veya kulaktan dolma bilgi devreye giriyor.",
+          "who_and_how_many": "Türkiye: ING Türkiye-NielsenIQ 2026 3. çeyrek araştırmasına göre yetişkinlerin %53'ü birikim yapıyor; birikim yapanların %42'si altını ve kıymetli madeni evde, %38'i döviz ve TL nakdini evde tutuyor; %24'ü TL vadeli mevduat, %20'si altın hesabı, %19'u borsa kullanıyor. TCMB Hanehalkı Beklenti Anketi Kasım 2026: yatırım tercihi olarak altın %41,8 ile ilk sırada (gayrimenkul %36,5). TCMB Başkanı Karahan'a göre (Şubat 2026) yastık altı altın yaklaşık 600 milyar $ (tahmin, resmi sayım yok). Yıllık enflasyon Kasım 2026'da TÜİK'e göre %30,08, bağımsız ENAG'a göre %44,57. Dünyada: yüksek enflasyonlu ülkelerde aynı kaçış davranışı var; Chainalysis 2025 kripto benimseme endeksinde Pakistan 3., Nijerya 6., Türkiye 14., Arjantin 20.",
+          "daily_return_reason": "Altın ve kur her gün değişir ve Türkiye'de insanlar zaten her gün fiyata bakıyor. Uygulama tik tik fiyat yerine sabah tek bir özet verir: 'bugünkü gerçek servetin', hedefe ne kadar yaklaştın, bu ay enflasyona karşı durumun. Sağlıklı hedef günde bir bakış; kaygı yaratan anlık fiyat bildirimlerinden kaçınılır, çünkü sık fiyat kontrolü kumar benzeri bir alışkanlığa dönüşebilir.",
+          "concept": "1) Varlık defteri: gram altın, çeyrek/yarım/tam altın, bilezik (ayarı ve gramıyla), USD/EUR/GBP nakit, TL mevduat, gümüş ve bitcoin; elle girilir, fotoğrafla kolaylaştırılır. 2) Canlı değer ve gerçek getiri: aldığın günden bu yana enflasyona göre kazandın mı, kaybettin mi. 3) Hedefler: 'düğüne 50 gram altın', 'araba için 10 bin dolar' gibi; ilerleme çubuğu. 4) Adil fiyat hesaplayıcı: kuyumcuda alış-satış makasını ve işçilik farkını gösterir; 'bu bileziği bugün satsam eline ne geçer' sorusunu cevaplar. 5) Aile kasası: eş ve çocuklarla ortak görünüm. 6) Tavsiye vermez, işlem yapmaz; gösterir ve basitçe öğretir.",
+          "users_earn_save_spend": "Asıl kazanç kayıptan korunmak: yanlış zamanda ve yüksek makasla alım-satımı önlemek, birikimi bir hedefe bağlamak. Harcama tarafında düğün, ev, araba gibi büyük alımlar için ne kadar biriktiği net görünür. İleride lisanslı ortaklar üzerinden altın, döviz ve kripto alım-satımı uygulamadan başlatılabilir.",
+          "founder_revenue": "1) Ücretsiz temel + 'Aile Kasası Plus' aboneliği: sınırsız varlık, aile paylaşımı, ayrıntılı raporlar, sakin fiyat alarmları. 2) İkinci aşamada lisanslı ortaklardan aracılık geliri: banka altın hesabı, lisanslı kıymetli maden aracısı, SPK lisanslı kripto platformu (reklam ve yatırım danışmanlığı kurallarına uyarak). 3) Açıkça etiketlenmiş sponsorluk. Uyarı: lisanssız aşamada gelir sınırlıdır.",
+          "license_free_first_version": "Evet: elle girilen varlıkların değerini gösteren bir takip ve eğitim uygulaması lisans gerektirmez. Dikkat: kişiye özel 'şunu al, bunu sat' demek SPK kapsamında yatırım danışmanlığına girebilir; içerik genel bilgi olarak kalmalı. Banka hesaplarını otomatik bağlamak 'hesap bilgisi hizmeti' sayılır ve TCMB izni ister; ilk sürüm elle girişle yapılmalı. Fiyat verisinin kullanım izni ve maliyeti kontrol edilmeli.",
+          "later_regulated_expansion": "Lisanslı ortaklarla: 1) Uygulamadan dijital altın alım-satımı (29 Temmuz 2026 tebliği; Borsa İstanbul'da işlem için Hazine onayı). 2) Banka altın/döviz hesabına yönlendirme. 3) SPK lisanslı kripto platformuna bağlantı; kendi platformu için 2026'da asgari sermaye 250 milyon TL, saklama için 630 milyon TL olduğundan ortaklık şart. 4) Lisanslı hesap bilgisi hizmeti sağlayıcısıyla banka hesaplarının otomatik bağlanması. 5) Hindistan'daki Jar gibi günlük küçük altın birikimi yalnızca lisanslı ortakla; Hindistan'da SEBI'nin 8 Kasım 2025'te düzenlenmemiş dijital altın uyarısı bu ürünün düzenleyici riskini gösterdi.",
+          "competitors_and_gap": "Türkiye'de çok kalabalık: doviz.com, Bigpara, Investing, Harem Altın gibi fiyat uygulamaları; Altın Yastık, Altın Cüzdan gibi altın takip uygulamaları; bankaların altın hesapları; 3,5-4 milyon kullanıcılı ve 80 milyon $ yatırım almış Midas gibi yatırım uygulamaları. Boşluk: evdeki altını ve nakdi de içine alan, enflasyona göre gerçek değeri ve hedefleri gösteren, kuyumcu makasını şeffaflaştıran, aile odaklı ve sakin tasarımlı tek ekran. Bu boşluk kolay kopyalanabilir; tek başına savunması zayıf.",
+          "first_market": "Türkiye (güçlü altın kültürü, yüksek enflasyon, mobil trafiğin yaklaşık %74-77'si Android). Sonra döviz ve altına kaçışın güçlü olduğu Arjantin, Mısır, Nijerya, Pakistan.",
+          "biggest_risks": "1) Kalabalık ve bedava rakipler; fark yaratmazsa pazarlama pahalı (Adjust 2026: finans uygulamalarında her organik kuruluma 1,83 reklamlı kurulum). 2) Finans uygulamalarında 30. gün geri dönüş %2 (2025). 3) SPK yatırım danışmanlığı sınırı ve finans reklam kuralları. 4) Fiyat verisinin lisansı ve doğruluğu; yanlış fiyat güveni yıkar. 5) Altın düştüğünde uygulama 'kötü haber' kaynağı gibi algılanabilir. 6) Lisanssız aşamada gelir zayıf.",
+          "vision_fit": "En yüksek: USD, EUR, GBP, altın, gümüş ve bitcoin aynı ekranda; ekonomik özgürlük ve kontrol hissi; parlayan altın, 3B grafikler ve hedef animasyonlarıyla AAA görsellik için ideal. Eksik: uygulama içinde kazanma ve harcama ancak lisanslı ortak aşamasında gelir.",
+          "universality": "Orta: yüksek enflasyonlu ülkelerde çok güçlü; istikrarlı ülkelerde net servet takibi ihtiyacı var ama acil değil.",
+          "scores": {
+            "severity": 4,
+            "frequency": 4,
+            "universality": 3,
+            "monetization": 3,
+            "feasibility": 4,
+            "regulatory_ease": 4,
+            "defensibility": 2,
+            "vision_fit": 5
+          },
+          "key_sources": [
+            {
+              "claim": "ING Türkiye-NielsenIQ 2026 3. çeyrek: birikim sahipliği %53; birikim yapanların %42'si altını evde, %38'i döviz/TL nakdi evde tutuyor",
+              "url": "https://www.memurlar.net/haber/1186000/turkiye-nin-tasarruf-haritasi-aciklandi-yastik-alti-altin-ilk-sirada.html"
+            },
+            {
+              "claim": "TCMB Hanehalkı Beklenti Anketi Kasım 2026: altın %41,8 ile ilk yatırım tercihi, gayrimenkul %36,5",
+              "url": "https://www.politikam.com/tcmb-kasim-2026-yatirim-tercihleri-altin-gayrimenkul-dolar"
+            },
+            {
+              "claim": "TCMB Başkanı Karahan (Şubat 2026): yastık altı altın yaklaşık 600 milyar $",
+              "url": "https://www.politikam.com/tcmb-baskani-fatih-karahan-yastik-alti-altin-miktari-600-milyar-dolar"
+            },
+            {
+              "claim": "Kasım 2026 yıllık enflasyon: TÜİK %30,08, ENAG %44,57",
+              "url": "https://www.yeniankara.com.tr/guncel/enag-kasim-2026-enflasyonunu-acikladi-yillik-artis-geriledi-192432"
+            },
+            {
+              "claim": "Midas 80 milyon $ Seri B yatırım aldı; 3,5 milyon+ kullanıcı",
+              "url": "https://www.forbes.com.tr/fintek/midas-a-80-milyon-dolarlik-yatirim"
+            },
+            {
+              "claim": "Dijital kıymetli maden tebliği 29 Temmuz 2026; Borsa İstanbul'da işlem için Hazine onayı",
+              "url": "https://www.forbes.com.tr/para-yatirim/yastik-altindaki-altinlar-dijitallesiyor-mu-yeni-duzenleme-ne-getiriyor"
+            },
+            {
+              "claim": "SPK kripto platform asgari sermayesi 2026: 250 milyon TL, saklama 630 milyon TL",
+              "url": "https://hukukcularevi.com/kripto-varlik-hizmet-saglayici-spk-lisansi-7518/"
+            },
+            {
+              "claim": "Adjust 2026: finans uygulamalarında her organik kuruluma 1,83 reklamlı kurulum; 1. gün geri dönüş %11,5",
+              "url": "https://ppc.land/finance-apps-now-pay-for-1-83-installs-for-every-free-one-adjust-finds/"
+            },
+            {
+              "claim": "Chainalysis 2025 kripto benimseme endeksi: Türkiye 14., Pakistan 3., Nijerya 6., Arjantin 20.",
+              "url": "https://www.chainalysis.com/blog/2025-global-crypto-adoption-index/"
+            },
+            {
+              "claim": "SEBI 8 Kasım 2025'te düzenlenmemiş dijital altın ürünleri için yatırımcı uyarısı yaptı",
+              "url": "https://www.business-standard.com/markets/news/sebi-warns-against-investing-in-digital-gold-says-it-may-contain-risks-125110801211_1.html"
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "name_tr": "Akıllı Sepet: market ve günlük harcamada kişisel enflasyonu görmek ve düşürmek",
+          "pain_tr": "Fiyatlar her hafta değişiyor; maaş aynı kalırken sepet küçülüyor. İnsanlar aynı ürünü hangi markette daha ucuza bulacağını, kendi ailesinin gerçek enflasyonunun ne olduğunu ve paranın nereye gittiğini bilmiyor. Resmi enflasyona güven düşük; herkes 'benim enflasyonum daha yüksek' diyor ama ölçemiyor.",
+          "who_and_how_many": "Dünyada: Gallup'un 107 ülkedeki 2025 anketinde insanların ortanca %23'ü ülkesinin en önemli sorunu olarak ekonomiyi (geçim, fiyatlar, ücretler) söylüyor; Kuzey Amerika dışındaki her bölgede birinci. Türkiye: TÜİK Yaşam Memnuniyeti 2025'te en önemli sorun %31,3 ile hayat pahalılığı (yoksulluk %16,5). Kasım 2026'da gıda fiyatları yıllık %31,50, konut %39,82 arttı. Türk-İş Kasım 2026: 4 kişilik ailenin açlık sınırı 39.508 TL, yoksulluk sınırı 128.690 TL; 2026 net asgari ücreti 28.075,50 TL ile açlık sınırının yaklaşık %71'i. Şubat 2025'te aynı markalı ürün zincir marketler arasında %112'ye varan farkla satılıyordu (örnek: 16'lı tuvalet kâğıdı 89 TL'ye karşı 189,95 TL).",
+          "daily_return_reason": "Market alışverişi haftada birkaç kez yapılır: liste hazırlarken, markette karar verirken ve fişi okuturken açılır. 'Bu hafta listen için en ucuz market', 'bu ay senin enflasyonun', 'sık aldığın ürün ucuzladı' bildirimleri gerçek bir ihtiyaca dayanır. Günde bir açılış gerçekçi; kumar mekaniği gerekmez.",
+          "concept": "1) Fişini fotoğrafla; yapay zeka ürünleri ve fiyatları okur. 2) 'Senin enflasyonun': kendi aldığın ürünlere göre aylık fiyat artışın, resmi rakamla yan yana. 3) Akıllı liste: listeni yaz, hangi markette veya hangi iki market kombinasyonunda daha ucuz olduğunu gör (kamunun açık fiyat verisi ve kullanıcı fişleri). 4) Fiyat düşüş uyarısı ve muadil ürün önerisi. 5) Aile ortak listesi ve aylık bütçe. 6) Merak katmanı: 'sepetin bugün kaç gram altın, kaç dolar ediyor'.",
+          "users_earn_save_spend": "Tasarruf: aynı ürün için zincirler arası fark büyük olduğu için doğru yerden almak doğrudan para kazandırır. Harcama: liste ve bütçe ile kontrollü harcama. Kazanç: ikinci aşamada markaların ödediği indirim ve para iadesi (ABD'deki Ibotta modeli).",
+          "founder_revenue": "1) Markaların ödediği 'bu ürünü al, X TL geri kazan' teklifleri. Referans: ABD'de Ibotta 2025'te 342,4 milyon $ gelir ve 18,2 milyon ortalama ödül alan kullanıcıya ulaştı, ama net kârı yalnızca 3,6 milyon $ (model ince kârlı). 2) İndirim akışında etiketli reklam. 3) Kullanıcı izniyle, kimseyi tanıtmayan toplu fiyat ve enflasyon içgörüleri (araştırma şirketleri, medya). 4) Online market siparişlerinden ortaklık komisyonu. 5) Aile Plus aboneliği.",
+          "license_free_first_version": "Evet: fiş okuma, kişisel enflasyon, liste ve fiyat karşılaştırma lisans gerektirmez. Dikkat: fiş verisi kişisel veridir, KVKK uyumu ve açık rıza şart. Ödülü nakit olarak uygulama cüzdanında biriktirmek e-para sorununa yol açabilir; ilk sürümde ödül olmamalı veya marka hediye kodu gibi ortak üzerinden verilmeli. TÜBİTAK, Fiyat Açık Veri Platformu verisini CimriMarkette ve MarketTamam gibi uygulamalarla paylaşıyor; erişim şartları ayrıca sorulmalı.",
+          "later_regulated_expansion": "1) Para iadesinin nakit ödenmesi lisanslı e-para/ödeme kuruluşu ortaklığıyla. 2) Kart harcamalarının otomatik okunması için TCMB izinli hesap bilgisi hizmeti ortağı. 3) Bankalarla kart bağlantılı kampanyalar. 4) Biriken iadenin kullanıcının isteğiyle dijital altına çevrilmesi (lisanslı ortakla); çok varlıklı vizyona köprü.",
+          "competitors_and_gap": "Türkiye: devletin Market Fiyatı uygulaması (TÜBİTAK, 7 zincirde yaklaşık 50 bin ürün, Şubat 2025), aynı veriyi kullanan CimriMarkette ve MarketTamam, Cimri ve Akakçe, fiş yükleyip puan veren Çek Kazan, Qumpara ve Hayat Pay, marketlerin kendi uygulamaları. Boşluk: kendi fişlerinden kişisel enflasyon, tüm liste için en ucuz rota, aile bütçesi ve marka teklifleriyle gerçek tasarruf raporu. Ama ücretsiz devlet uygulaması aynı özellikleri ekleyebilir.",
+          "first_market": "Türkiye (büyük zincirlerin fiyat verisi açık, gıda enflasyonu yüksek). Sonra gıda enflasyonu yüksek diğer gelişmekte olan ülkeler; her ülkede fiyat verisine erişim ayrıca kontrol edilmeli.",
+          "biggest_risks": "1) Ücretsiz devlet uygulaması ve benzerleriyle rekabet; savunma zayıf. 2) Marka bütçesi çekmek için büyük ölçek ve satış ekibi gerekir; tek kişi için zor. 3) Fiş okuma hataları ve eskiyen fiyat verisi güveni bozar. 4) KVKK ve 'verimi satıyorlar' algısı. 5) Ibotta örneğinde model büyük ölçekte bile ince kârlı (2025'te gelir %7 düştü). 6) Nakit ödül sistemi lisans riski yaratır.",
+          "vision_fit": "Orta: harcama ve tasarruf güçlü, kazanç ikinci aşamada marka iadeleriyle; 'sepetin kaç gram altın' gibi çok varlıklı merak katmanı eklenebilir; fiyat haritası ve fiyat dalgası animasyonlarıyla görsellik iyi. Ama döviz, altın, kripto ile ekonomik özgürlük hissi zayıf.",
+          "universality": "Çok yüksek: fiyatlar 107 ülkede bir numaralı dert ve her kültürde market alışverişi var; fiyat verisinin açıklığı ülkeden ülkeye değişir.",
+          "scores": {
+            "severity": 4,
+            "frequency": 4,
+            "universality": 5,
+            "monetization": 3,
+            "feasibility": 3,
+            "regulatory_ease": 4,
+            "defensibility": 2,
+            "vision_fit": 3
+          },
+          "key_sources": [
+            {
+              "claim": "Gallup 2025: 107 ülkede ortanca %23 ekonomiyi en önemli sorun sayıyor; Kuzey Amerika dışında her bölgede birinci",
+              "url": "https://news.gallup.com/poll/701438/economic-anxiety-global-problem.aspx"
+            },
+            {
+              "claim": "TÜİK Yaşam Memnuniyeti 2025: en önemli sorun hayat pahalılığı %31,3",
+              "url": "https://www.dunya.com/ekonomik-veriler/tuik-acikladi-mutluluk-endeksi-yukseldi-hayat-pahaliligi-ilk-sirada-haberi-815322"
+            },
+            {
+              "claim": "Türk-İş Kasım 2026: açlık sınırı 39.508 TL, yoksulluk sınırı 128.690 TL, aylık gıda artışı %3,90",
+              "url": "https://www.bloomberght.com/turk-is-yoksulluk-siniri-128-bin-690-tlye-yukseldi-3796049"
+            },
+            {
+              "claim": "2026 net asgari ücret 28.075,50 TL",
+              "url": "https://www.qnbinvest.com.tr/investodak/qnbarastirma/2026-asgari-ucret-aciklandi-net-28075-tl"
+            },
+            {
+              "claim": "TÜFE Kasım 2026: gıda yıllık %31,50, konut %39,82; Aralık kira tavanı %31,13",
+              "url": "https://www.alomaliye.com/?p=195111"
+            },
+            {
+              "claim": "Aynı markalı ürün zincir marketler arasında %112'ye varan fiyat farkıyla satılıyor (Şubat 2025)",
+              "url": "https://www.ekonomigazetesi.com/ekonomi/ayni-urunde-fiyat-farki-2-59382"
+            },
+            {
+              "claim": "Market Fiyatı: TÜBİTAK, 7 zincirde yaklaşık 50 bin ürün; veri CimriMarkette ve MarketTamam ile paylaşılıyor",
+              "url": "https://tubitak.gov.tr/tr/haber/zincir-market-fiyatlarina-aninda-erisimin-onu-acildi"
+            },
+            {
+              "claim": "Ibotta 2025: gelir 342,4 milyon $ (-%7), ortalama 18,2 milyon ödül alan kullanıcı, net kâr 3,6 milyon $",
+              "url": "https://www.businesswire.com/news/home/20260225755258/en/Ibotta-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results"
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "name_tr": "Dolandırıcılık Kalkanı: parayı göndermeden önce sor",
+          "pain_tr": "Telefonda polis veya savcı taklidi, sahte yatırım teklifleri, sahte altın ve ikinci el ilanları, oltalama linkleri, kiralık IBAN'lar... İnsanlar bir anda yıllarca biriktirdiği parayı ya da altını kaybediyor ve çoğu zaman geri alamıyor. Utanç yüzünden olayların çoğu bildirilmiyor bile.",
+          "who_and_how_many": "Dünyada: GASA-Outseer Global State of Scams 2026 (19 Kasım 2026; 42 ülkede 58.900 yetişkin): yetişkinlerin %64'ü son 12 ayda dolandırıcılık girişimiyle karşılaştı, %9'u para kaybetti; kaybedenlerin %51'i bunu birden fazla yaşadı (yöntem değiştiği için 2025 raporundaki %57 karşılaşma ve %23 kayıpla karşılaştırılamaz). ABD'de FBI IC3 2025: yaklaşık 20,9 milyar $ bildirilen kayıp, 11,4 milyar $'ı kriptoyla ilgili. Türkiye: TÜİK'in ilk Suç Mağduriyeti Araştırması (2025 saha, 18.378 kişi): 15 yaş üstü nüfusun %3,5'i son bir yılda bilişim suçu, %2,8'i tüketici dolandırıcılığı, %2,3'ü banka dolandırıcılığı mağduru; tüketici dolandırıcılığının yalnızca %26,9'u resmi makamlara bildirildi. 2026 haberlerinde yaşlıların altınını 'polis/savcı' taklidiyle kaptırdığı çok sayıda olay var (nitel).",
+          "daily_return_reason": "Değerin çoğu arka planda çalışır (gelen aramada uyarı). Aktif kullanım, şüpheli bir mesaj, link, IBAN veya ilan geldiğinde 'paylaş ve kontrol et' anıdır. Ek olarak günde bir kısa 'yeni dolandırıcılık türleri' bülteni ve aile uyarıları. Günde birkaç kez açılma gerekmez ve hedeflenmemeli; güven sakinlikten gelir.",
+          "concept": "1) Paylaş-kontrol et: link, telefon numarası, IBAN, mesaj ekran görüntüsü, yatırım teklifi veya Instagram satıcısını uygulamaya paylaş; yapay zeka, topluluk ihbarları ve açık kara listelerle saniyeler içinde 'riskli / temiz görünüyor / emin değiliz' notu ve nedeni. 2) Android'in arama tarama özelliğiyle gelen aramada 'olası dolandırıcı' uyarısı. 3) 'Ailem' modu: anne-babanın telefonunda riskli bir arama veya durum olursa çocuğa bildirim; 'polis telefonla altın istemez' gibi basit uyarılar. 4) Türkçe dolandırıcılık bülteni. 5) Mağdur olunca adım adım ne yapılır rehberi (banka, savcılık, operatör).",
+          "users_earn_save_spend": "Kaybı önler; çoğu insan için en büyük tasarruf tek bir dolandırıcılığı engellemektir. Harcama tarafında ikinci el ve sosyal medya alışverişini daha güvenli yapar. Doğrudan kazanç yok.",
+          "founder_revenue": "1) Ücretsiz temel kontrol + 'Aile Koruması' aboneliği (ebeveyn telefonlarını koruma, öncelikli uyarı). 2) İşletmelere ücretli sorgulama hizmeti: bankalar, ikinci el siteleri, e-ticaret ve kargo şirketleri. 3) Banka ve operatör ortaklıkları. Referans: Truecaller 2025'te aylık 450 milyonu aşan kullanıcıya ve 4 milyonu aşan ücretli aboneye ulaştı; abonelik geliri %53 arttı, reklam geliri %22 düştü.",
+          "license_free_first_version": "Evet, lisans gerekmez. Dikkat: 1) Google Play, SMS ve arama kaydı izinlerini arayan kimliği/spam uygulamalarına yalnızca istisnayla ve vaka bazında veriyor; ilk sürüm 'paylaş-kontrol et' ve Android'in arama tarama özelliğiyle kurulmalı. 2) Telefon numarası ve IBAN kişisel veridir (KVKK). 3) Birini haksız yere 'dolandırıcı' diye etiketlemek iftira riski taşır; ihbar doğrulama ve itiraz yolu şart.",
+          "later_regulated_expansion": "1) Bankalarla gerçek zamanlı 'bu alıcı riskli' uyarısı (bankanın kendi lisansı ve altyapısıyla). 2) Lisanslı sigorta şirketiyle dolandırıcılık sigortası (acentelik lisansı veya ortak). 3) Operatörlerle şebeke düzeyinde numara doğrulama. 4) 1 ve 2 numaralı adayların içine güven katmanı olarak eklenmesi.",
+          "competitors_and_gap": "Truecaller (450 milyon+ aylık kullanıcı, 4 milyon+ ücretli abone), Google ve Samsung telefonlarındaki yerleşik spam koruması, operatörler (Turkcell'in Türk Telekom ve Vodafone ile BTK destekli sahte numara engelleme çalışması GSMA tarafından örnek gösterildi), bankaların uygulama içi uyarıları. Boşluk: Türkçe, tek yerden 'göndermeden önce sor' asistanı; link, IBAN, yatırım teklifi, sosyal medya satıcısı ve sahte altın ilanı için; yaşlı ebeveynleri koruyan aile modu.",
+          "first_market": "Türkiye (Türkçe dolandırıcılık kalıpları, TÜİK verisi, evde altın tutan yaşlılar hedefte). Sonra dolandırıcılığın yoğun olduğu Endonezya, Hindistan, Brezilya.",
+          "biggest_risks": "1) Google, Samsung, Truecaller, operatörler ve bankalar aynı özelliği ücretsiz ekleyebilir. 2) Yanlış alarm ve haksız etiketleme hukuki risk doğurur. 3) Topluluk veritabanı başta boştur; değer kullanıcı arttıkça gelir. 4) Türkiye'de güvenlik uygulamasına ödeme isteği belirsiz. 5) Play izin kuralları SMS taramayı zorlaştırır. 6) Dolandırıcılar sistemi kandırmaya çalışır.",
+          "vision_fit": "Düşük-orta: para kazanma, harcama ve çok varlık hissi yok; ama ekonomik özgürlüğün ön şartı olan güvenliği sağlar ve ileride bir para uygulamasının güven katmanı olur. Görsellik: kalkan ve risk haritası animasyonları.",
+          "universality": "Çok yüksek: 42 ülkede yetişkinlerin %64'ü dolandırıcılıkla karşılaştı (GASA 2026); kalıplar ülkeye göre değişse de ihtiyaç evrensel.",
+          "scores": {
+            "severity": 4,
+            "frequency": 3,
+            "universality": 5,
+            "monetization": 3,
+            "feasibility": 3,
+            "regulatory_ease": 4,
+            "defensibility": 3,
+            "vision_fit": 2
+          },
+          "key_sources": [
+            {
+              "claim": "GASA-Outseer 2026: 42 ülkede 58.900 yetişkin; %64 dolandırıcılıkla karşılaştı, %9 para kaybetti",
+              "url": "https://www.habergazetesi.com.tr/global-anti-scam-alliance-ve-outseer-global-state-of-scams-2026-raporunu-yayimladi"
+            },
+            {
+              "claim": "GASA 2025: %57 karşılaştı, %23 para kaybetti (46.000 yetişkin, 42 ülke)",
+              "url": "https://gasa.org/knowledge-base/blog/global-scams-on-the-rise-over-half-of-adults-worldwide-report-scam-encounters"
+            },
+            {
+              "claim": "FBI IC3 2025: yaklaşık 20,9 milyar $ kayıp; kriptoyla ilgili 11,4 milyar $",
+              "url": "https://www.theblock.co/post/397134/fbi-says-crypto-related-fraud-losses-hit-record-11-4-billion-in-2025-with-seniors-bearing-the-brunt"
+            },
+            {
+              "claim": "TÜİK Suç Mağduriyeti 2025: bilişim suçu %3,5, tüketici dolandırıcılığı %2,8, banka dolandırıcılığı %2,3; tüketici dolandırıcılığında bildirim %26,9",
+              "url": "https://medyascope.tv/2026/05/20/tuikin-ilk-suc-magduriyeti-arastirmasi-cinsel-taciz-en-az-bildirilen-suc/"
+            },
+            {
+              "claim": "Truecaller: 450 milyon+ aylık kullanıcı, 4 milyon+ ücretli abone (2026)",
+              "url": "https://techcrunch.com/2026/04/26/truecaller-faces-mounting-pressures-as-its-growth-matures/"
+            },
+            {
+              "claim": "Google Play: SMS ve arama kaydı izinleri arayan kimliği/spam uygulamalarına yalnızca vaka bazında istisnayla",
+              "url": "https://support.google.com/googleplay/android-developer/answer/9047303"
+            },
+            {
+              "claim": "Turkcell, Türk Telekom ve Vodafone'un BTK destekli sahte numara (CLI spoofing) engelleme çalışması GSMA örneği",
+              "url": "https://www.gsma.com/solutions-and-impact/technologies/security/scams/gsma_study/turkcell-tackling-cli-spoofing-scams/"
+            },
+            {
+              "claim": "Yaşlı kadının polis taklidiyle yaklaşık 2 milyon TL'lik altınını kaptırdığı olay (örnek haber, 2026)",
+              "url": "https://www.milliyet.com.tr/7559104"
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "name_tr": "Dürüst Ek Gelir: becerisini ve boş zamanını güvenle paraya çevirmek",
+          "pain_tr": "Maaş yetmiyor, iş bulmak zor; özellikle gençler ve kadınlar için. İnsanlar ek gelir arıyor ama 'evden para kazan' ilanlarının çoğu tuzak. Gerçek iş bulanlar da ödemesini alamama, güvenilmez müşteri ve kayıtsız gelir sorunları yaşıyor.",
+          "who_and_how_many": "Dünyada: ILO 2026'ya göre yaklaşık 2,1 milyar kişi kayıt dışı çalışıyor (çalışanların %57,7'si); günde 3 $'ın altında kazanan yaklaşık 300 milyon çalışan var; küresel işsizlik %4,9. Türkiye: TÜİK Eylül 2026'da işsizlik %8,4, genç (15-24) işsizliği %14,8, genç kadınlarda %23,3; atıl işgücü oranı Ağustos 2026'da %31,0. 2026 net asgari ücreti (28.075,50 TL) Türk-İş açlık sınırının (39.508 TL, Kasım 2026) altında.",
+          "daily_return_reason": "İş arayan için her gün yeni iş ve mesaj gelir; işi olan için takvim ve ödeme takibi. Ama 22-60 yaş genel kitle için bu düzenli değil, ihtiyaç anında kullanılır; günlük merak döngüsü zayıf.",
+          "concept": "Tek şehirde tek bir nişle başla (ör. üniversite öğrencilerinin özel ders ve ev yardımı ya da evdeki kadınların el emeği siparişleri). 1) Kimliği doğrulanmış profil ve örnek işler. 2) İş tanımı, fiyat ve takvim. 3) Ödeme lisanslı ödeme kuruluşunun emanet hizmetiyle: para iş bitene kadar kuruluşta bekler, iş onaylanınca çalışana geçer. 4) Puanlama ve gelir kaydı (ileride birikim ve finansa erişime yardım eder). 5) Abartılı vaat yok; gerçekçi kazanç göstergesi.",
+          "users_earn_save_spend": "Doğrudan kazanç: çalışan para kazanır; hizmet alan güvenle harcar; gelir kaydı ileride birikim ve finansa erişim için kullanılabilir.",
+          "founder_revenue": "1) Tamamlanan iş başına komisyon. 2) Öne çıkarma ücreti. 3) Hizmet verenlere ajanda, fatura gibi profesyonel araç aboneliği.",
+          "license_free_first_version": "Kısmen: pazar yerinin kendisi finans lisansı istemez, ama güvenli ödeme için ilk günden lisanslı bir ödeme kuruluşunun pazar yeri/emanet hizmeti gerekir (lisans onlarda; sizin şirket kurmanız gerekir). Vergi, e-ticaret ve tüketici mevzuatı uygulanır. 'Para kazan' iddiaları Google Play'in yanıltıcı iddia kurallarına takılabilir; dil ölçülü olmalı.",
+          "later_regulated_expansion": "1) Anında ödeme ve kazancın dijital altına veya dövize çevrilmesi (lisanslı ortaklarla). 2) Gelir kaydına dayalı mikro sigorta (lisanslı sigortacıyla). 3) Gelir geçmişini lisanslı kredi kuruluşlarıyla paylaşma; borç tuzağı yaratmadan, çok dikkatli.",
+          "competitors_and_gap": "Türkiye: Armut (Habertürk'e göre Türkiye'de yaklaşık 2 milyon hizmet veren; Aralık 2025'te kısa süreli erişim engeli yaşadı), Bionluk, Fiverr, Upwork, sahibinden ilanları, kurye uygulamaları. Boşluk: ilk kez para kazanacak gençler ve evdeki kadınlar için ödeme güvenceli küçük ve yerel işler. Boşluk dar, rakipler güçlü.",
+          "first_market": "Türkiye'de tek bir büyükşehir ve tek bir niş (ör. bir üniversite şehrinde öğrenciler).",
+          "biggest_risks": "1) Hem iş veren hem çalışan tarafını aynı anda büyütmek tek kişi için çok zor. 2) Güçlü rakipler. 3) Ev içi hizmette güvenlik ve dolandırıcılık. 4) Vergi, sigorta ve iş hukuku sorumlulukları. 5) 'Para kazan' uygulamalarına genel güvensizlik. 6) Ödeme kuruluşu ortaklığına bağımlılık.",
+          "vision_fit": "Yüksek: uygulama içinde gerçek kazanma ve harcama, 'insanlara kaynak sağlamak' hedefi. Çok varlık hissi ileride kazancın altına veya dövize çevrilmesiyle gelir. Ama günlük merak döngüsü zayıf ve AAA görselliğin etkisi sınırlı.",
+          "universality": "İhtiyaç çok evrensel, ama iş türleri ve yasalar ülkeden ülkeye çok değişir; küresel ölçek zor.",
+          "scores": {
+            "severity": 5,
+            "frequency": 3,
+            "universality": 5,
+            "monetization": 3,
+            "feasibility": 2,
+            "regulatory_ease": 3,
+            "defensibility": 2,
+            "vision_fit": 4
+          },
+          "key_sources": [
+            {
+              "claim": "ILO 2026: yaklaşık 2,1 milyar kayıt dışı çalışan, yaklaşık 300 milyon çalışan günde 3 $'ın altında, işsizlik %4,9",
+              "url": "https://www.ilo.org/resource/news/global-job-quality-stagnates-despite-resilient-growth"
+            },
+            {
+              "claim": "TÜİK Eylül 2026: işsizlik %8,4, genç işsizliği %14,8, genç kadın %23,3",
+              "url": "https://www.timeturk.com/issizlik-eylulde-yuzde-84e-yukseldi-issiz-sayisi-2-milyon-967-bin"
+            },
+            {
+              "claim": "Armut: Türkiye'de yaklaşık 2 milyon hizmet veren etkilendi (erişim engeli haberi, Aralık 2025)",
+              "url": "https://www.haberturk.com/armutcom-a-erisim-engeli-3844059-teknoloji"
+            },
+            {
+              "claim": "Türk-İş Kasım 2026: açlık sınırı 39.508 TL",
+              "url": "https://www.bloomberght.com/turk-is-yoksulluk-siniri-128-bin-690-tlye-yukseldi-3796049"
+            },
+            {
+              "claim": "2026 net asgari ücret 28.075,50 TL",
+              "url": "https://www.qnbinvest.com.tr/investodak/qnbarastirma/2026-asgari-ucret-aciklandi-net-28075-tl"
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "name_tr": "Gıda Kurtarma: gün sonu fazlasını indirimle almak",
+          "pain_tr": "Bir yanda fiyatlar yüzünden sofrası küçülen aileler, öbür yanda her akşam çöpe giden ekmek, yemek, meyve ve sebze. İşletme zarar ediyor, aile pahalı alıyor, dünya da israfın iklim yükünü taşıyor.",
+          "who_and_how_many": "Dünyada: UNEP Gıda İsrafı Endeksi 2024'e göre 2022'de 1,05 milyar ton gıda israf edildi (kişi başı 132 kg; tüketiciye ulaşan gıdanın yaklaşık beşte biri); bunun %60'ı hanelerde, %28'i yemek hizmetlerinde, %12'si perakendede. Too Good To Go 2025'te yaklaşık 157 milyon öğün kurtardığını açıkladı. Türkiye: TİSVA 2025 İsraf Raporu kişi başı yıllık 102 kg gıda israfı tahmin ediyor (STK tahmini, orta güven); gıda fiyatları Kasım 2026'da yıllık %31,50 arttı.",
+          "daily_return_reason": "Her gün kapanışa doğru yeni paketler çıkar; 'yakınımda bugün ne var' merakı gerçek ve sağlıklıdır. Paket sayısı gerçek stok kadar sınırlı; fiyat ve ürün türü önceden görünür, şans oyunu değil.",
+          "concept": "Fırın, pastane, restoran, manav ve marketler gün sonu fazlalarını indirimli paket olarak listeler; kullanıcı haritada görür, ayırtır, belirtilen saatte gidip alır. Kurtarılan yemek ve tasarruf sayacı; mahalle katkı panosu.",
+          "users_earn_save_spend": "Kullanıcı indirimli yemek alarak tasarruf eder (Türk uygulamaları genellikle yarı fiyat veya daha ucuz söz veriyor); işletme çöpe gidecek üründen para kazanır.",
+          "founder_revenue": "Satılan paket başına komisyon ve/veya işletme aboneliği; ileride işletmelere israf azaltma raporları.",
+          "license_free_first_version": "Evet: ilk sürümde ödeme mağazada (nakit veya kart) yapılırsa finans lisansı gerekmez; uygulama içi online ödeme için lisanslı ödeme kuruluşu kullanılır. Gıda güvenliği sorumluluğu satan işletmededir; sözleşme ve tüketici mevzuatına uyum gerekir.",
+          "later_regulated_expansion": "Lisanslı ödeme kuruluşuyla uygulama içi ödeme ve iade; zincir marketlerle entegrasyon; gıda bankalarıyla bağış eşleştirme.",
+          "competitors_and_gap": "Too Good To Go Türkiye'de yok; ama Türkiye'de Fazla (Migros 'Sürpriz Kutu' ile), Paketten, Kırıntı ve SonPaket gibi en az dört benzer uygulama var; Migros kendi çalışmalarıyla yaklaşık 180 milyon öğün kurtardığını açıkladı. Boşluk: açık bir lider görünmüyor ama pazar kalabalık ve sahada güçlü olan kazanır.",
+          "first_market": "İstanbul'da fırın ve restoran yoğunluğu yüksek tek bir ilçe.",
+          "biggest_risks": "1) Saha satışı ağır: işletmeleri tek tek ikna etmek gerekir. 2) Türkiye'de en az dört rakip ve Migros-Fazla iş birliği. 3) Gıda güvenliği şikayetleri. 4) Paket fiyatı düşük olduğu için komisyon küçük. 5) İşletmelerin her gün paket koymaması.",
+          "vision_fit": "Düşük-orta: harcama ve tasarruf var, işletmeler kazanıyor; insanlığın bugünü (geçim) ve geleceği (iklim) için gerçek fayda; harita ve günlük yeni paket merakı. Ama döviz, altın, kripto vizyonuyla ilgisi yok.",
+          "universality": "Yüksek ama şehir odaklı: yoğun şehirlerde çalışır, kırsalda zayıf.",
+          "scores": {
+            "severity": 3,
+            "frequency": 4,
+            "universality": 4,
+            "monetization": 3,
+            "feasibility": 2,
+            "regulatory_ease": 4,
+            "defensibility": 2,
+            "vision_fit": 2
+          },
+          "key_sources": [
+            {
+              "claim": "UNEP 2024: 2022'de 1,05 milyar ton gıda israfı; kişi başı 132 kg; %60 hanelerde",
+              "url": "https://www.unep.org/resources/publication/food-waste-index-report-2024"
+            },
+            {
+              "claim": "Too Good To Go 2025'te yaklaşık 157 milyon öğün kurtardı",
+              "url": "https://www.toogoodtogo.com/nl/press/too-good-to-go-redt-in-2025-meer-dan-157-miljoen-maaltijden-van-verspilling"
+            },
+            {
+              "claim": "Migros, Fazla uygulamasında Sürpriz Kutu'ları %50 indirimle sunuyor",
+              "url": "https://www.aa.com.tr/tr/sirkethaberleri/perakende/migros-gida-israfini-azaltmak-icin-surpriz-kutu-projesini-hayata-gecirdi/666969"
+            },
+            {
+              "claim": "SonPaket gibi Türk gıda kurtarma uygulamaları fırın, restoran ve kafelerin kapanış fazlasını %50+ indirimle satıyor",
+              "url": "https://www.sonpaket.app/"
+            },
+            {
+              "claim": "Migros yaklaşık 180 milyon öğün kurtardığını açıkladı (2026)",
+              "url": "https://www.yeniasir.com.tr/ekonomi/2026/04/10/migros-180-milyon-ogunu-kurtardi"
+            },
+            {
+              "claim": "TİSVA 2025 İsraf Raporu: kişi başı yıllık 102 kg gıda israfı",
+              "url": "https://www.gzt.com/ekonomi/milyonlarca-ton-gida-turkiyede-cope-gidiyor-o-rapor-aciklandi-3802904"
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "name": "Gerçek parayla şans oyunu, bahis, tahmin piyasası",
+          "reason": "Türkiye'de yasa dışı; Google Play yalnızca onaylı ülkelerde lisanslı operatöre izin veriyor; kurucunun istemediği bağımlılık modelini besler."
+        },
+        {
+          "name": "Oyna-kazan / token ödüllü 'para kazan' uygulaması",
+          "reason": "Axie Infinity ve StepN gibi örneklerde ödemeler yeni gelenlerin parasına dayandığı için büyüme durunca çöktü; ödül uygulamalarında ödeme güveni sorunları yaygın."
+        },
+        {
+          "name": "Kendi kripto borsası veya saklama hizmeti",
+          "reason": "SPK lisansı şart; 2026 asgari sermaye 250 milyon TL (platform), 630 milyon TL (saklama); sermayesiz tek kişi için imkânsız, yalnızca lisanslı ortak üzerinden olur."
+        },
+        {
+          "name": "Kendi cüzdanı / e-para / günlük ödeme uygulaması",
+          "reason": "TCMB lisansı gerekir; günlük ödeme alışkanlığının sahibi bankalar ve FAST; Papara (Ekim 2025) ile Ininal, Payfix, Aypara (Kasım 2025) lisans iptalleri denetimin sertliğini gösteriyor."
+        },
+        {
+          "name": "Kredi, nakit avans, 'şimdi al sonra öde' uygulaması",
+          "reason": "Lisans gerekir; kullanıcıyı borç sarmalına sokma riski yüksek; Google Play kredi uygulamalarına ek kurallar uyguluyor; 'sağlıklı alışkanlık' hedefiyle çelişiyor."
+        },
+        {
+          "name": "Yurt dışı para transferi (veya transfer karşılaştırma)",
+          "reason": "Transfer lisans ister ve Wise gibi güçlü, ucuz rakipler var; Türkiye'de günlük bir dert değil, gurbetçilerin aylık işlemi."
+        },
+        {
+          "name": "Bankasızlara hesap açma uygulaması",
+          "reason": "Dünyada hesap sahipliği %79'a çıktı ve kalan 1,3 milyar kişinin yarısından fazlası sekiz ülkede (Findex 2025); lisans gerekir; Türkiye'de ana dert değil."
+        },
+        {
+          "name": "İlk günden günlük dijital altın biriktirme (Jar tipi)",
+          "reason": "Lisanslı ortak şart; Hindistan'da SEBI 8 Kasım 2025'te düzenlenmemiş dijital altına uyarı yaptı; Türkiye'de yeni tebliğ Hazine onayı istiyor. 2 numaralı adayın ileri aşaması olabilir, başlangıç ürünü değil."
+        },
+        {
+          "name": "Tek başına borç koçu / bütçe uygulaması",
+          "reason": "Türkiye'de kart borcu yaklaşık 3,5 trilyon TL ile gerçek bir dert, ama kullanım aylık, ödeme isteği düşük ve banka verisini otomatik çekmek TCMB izinli hesap bilgisi hizmeti ister; 2 veya 3 numaralı adayın içinde modül olarak daha iyi."
+        },
+        {
+          "name": "Finansal okuryazarlık kurs uygulaması",
+          "reason": "Tek başına zayıf iş modeli; kurslar tek seferlik ve sıkıcı; diğer adayların içinde kısa öğretici katman olarak kullanılmalı."
+        },
+        {
+          "name": "Yapay zeka kaynaklı iş kaybı için yeniden beceri platformu",
+          "reason": "Sinyal en çok zengin ülkelerde; Türkiye'de bugünkü dert daha zayıf; kurslar işe dönüşmüyor ve pazar kalabalık."
+        },
+        {
+          "name": "Düğün/bayram altını ve hediye para kaydı",
+          "reason": "Yılda birkaç kez kullanılır ve veri zayıf; en fazla 1 numaralı adayın küçük bir özelliği olabilir."
+        },
+        {
+          "name": "Sürekli fiyat ve portföy takip uygulaması",
+          "reason": "Kaygıyla sık bakmaya dayanır, kumar benzeri alışkanlık riski taşır; bedava rakiplerle dolu; sağlıklı versiyonu 2 numaralı adayda."
+        },
+        {
+          "name": "Yalnızlık ve ruh sağlığı uygulaması",
+          "reason": "Gerçek ve evrensel (WHO 2025: yaklaşık 6 kişiden 1'i yalnız), ama kurucunun para vizyonunun dışında ve sağlık alanı ayrı uzmanlık ve sorumluluk ister."
+        },
+        {
+          "name": "Kira ve konut adaleti uygulaması",
+          "reason": "Türkiye'de konut yıllık %39,82 arttı (Kasım 2026), ama kira işlemleri yılda bir-iki kez olur ve ilan devlerinin sahası; günlük kullanım yok."
+        }
+      ],
+      "recommendation": "Önerim: 1 numaralı aday 'Gün ve Borç Defteri' ile başlamak ve 2 numaralı adayın 'Gerçek Servet' ekranını ilk günden aynı uygulamaya günlük katman olarak koymak. İlk pazar Türkiye. İlk kullanıcılar: altın veya para günü düzenleyen 25-55 yaş kadınlar ile ev, tatil ve borç-alacak işlerini birlikte yürüten 22-35 yaş gençler. Android önce: StatCounter'a göre 2026'da Türkiye'de mobil trafiğin yaklaşık %74-77'si Android.\n\nNeden: 1) Gerçek ve kültürler arası bir dert. Düşük-orta gelirli ülkelerde yetişkinlerin %31'i aile-arkadaştan borç alıyor ve yalnızca %56'sı 30 gün içinde acil para bulabiliyor (Findex 2025). Türkiye'de acil para için ilk başvurulan yer aile-akraba-arkadaş (%41,6; Findex 2025 mikro verisi, ağırlıksız). Gün; tanda, arisan, gameya, ajo adlarıyla her kültürde var. 2) Lisanssız başlar: uygulama para tutmaz, toplamaz, göndermez; sadece kayıt, sıra, hatırlatma ve değer gösterir. 3) Sermayesiz büyüme: her organizatör kendi grubunu davet eder. Finans uygulamalarında kurulumların çoğu reklamla geliyor (Adjust 2026: her organik kuruluma 1,83 reklamlı kurulum); grup daveti bu maliyeti düşürür. 4) Doğal bağlılık: finans uygulamalarında 30. gün geri dönüş %2 iken, 10 kişilik aylık bir gün 10 ay sürer. 5) Vizyona köprü: altın günü zaten altınla birikimdir. 'Gerçek Servet' katmanı evdeki altın, dolar, euro, sterlin ve bitcoinin bugünkü değerini gösterir (Türkiye'de birikim yapanların %42'si altını, %38'i nakit ve dövizi evde tutuyor; ING-NielsenIQ 2026). Sonra lisanslı banka veya e-para ortaklarıyla garantili gün, 29 Temmuz 2026 tebliğiyle gelen dijital altın kasası ve gurbetçiler için döviz günleri eklenir; Mısır'daki MoneyFellows bu yolun mümkün olduğunu gösteriyor (şirket beyanı 8,5 milyon kullanıcı, 60 milyon $ üzeri yatırım). 6) Savunma: grup ağı ve güven geçmişi kolay kopyalanmaz; Türkiye'de öne çıkan bir altın günü uygulaması bulamadık. AAA görsellik en çok şu anlarda fark yaratır: kasanın dolması, şeffaf sıra kurası, evdeki altının parlayan gerçek servet ekranı.\n\nDürüst uyarılar: Türkiye'de altın günü yaygınlığına dair ulusal veri yok. Kod yazmadan önce 2-4 hafta doğrulama yapın: 30-50 organizatörle konuşun ve 10 gerçek grubu WhatsApp ile basit bir tabloyla elle yönetin. Ölçütler: grubun tamamı katılıyor mu, iki tur sonra hâlâ kullanıyorlar mı, organizatör küçük bir ücret öder mi. 'Günde birkaç kez açılma' finans uygulamaları için gerçekçi değil; hedef günde bir kısa bakış ve olay olunca bildirim olmalı. Şans ödülü, kayıp korkusu gibi kumar mekanikleri kullanılmamalı. İlk yıl gelir küçük olabilir; asıl gelir lisanslı ortaklarla gelecek ikinci aşamada.\n\nAlternatifler: Vizyona en yakın ürünü istiyorsanız 2 numarayla başlayın, ama kalabalık pazarda pazarlama maliyetine hazır olun. En geniş insani etkiyi istiyorsanız 4 numara (Dolandırıcılık Kalkanı) güçlü bir ikinci üründür ve 1 numaranın içine güven katmanı olarak da eklenebilir.",
+      "missing_categories": [
+        "Yalnızlık ve ruh sağlığı: WHO'nun 30 Haziran 2025 raporuna göre dünyada yaklaşık 6 kişiden 1'i (%15,8) yalnız; 2014-2019 arasında yılda 871 binden fazla ölümle ilişkili. Hiçbir araştırmacı kapsamadı; gerçek ve evrensel ama para vizyonu dışında olduğu için reddedildi (kaynak: https://www.who.int/news-room/commentaries/detail/loneliness-and-isolation-the-hidden-threat-to-global-health-we-can-no-longer-ignore).",
+        "Gıda israfı ve gıda güvencesi: UNEP 2024'e göre 2022'de 1,05 milyar ton gıda israf edildi. Kapsanmamıştı; kısaca araştırıldı ve 6. aday olarak eklendi (Türkiye'de en az dört rakip olduğu için alt sırada).",
+        "Konut ve kira yükü: Türkiye'de Kasım 2026'da konut yıllık %39,82 arttı, Aralık kira artış tavanı %31,13. Yalnızca enflasyon kalemi olarak geçmişti; düşük kullanım sıklığı nedeniyle aday yapılmadı.",
+        "Sağlık harcamaları ve ilaca erişim: kapsanmadı; bu oturumda sayı doğrulanmadı.",
+        "Enerji ve fatura yükü, iklim uyumu: kapsanmadı.",
+        "Hukuki haklara ve bürokrasiye erişim (tüketici hakları, kira uyuşmazlığı, resmi işlemler): kapsanmadı.",
+        "Yaşlı bakımı ve bakım yükü: kapsanmadı; yaşlıları hedefleyen altın dolandırıcılıkları 4 numaralı adaya bağlandı."
+      ]
+    },
+    "lenses": {
+      "A": {
+        "pains": [
+          {
+            "name": "1. Cost of living and prices eating income and savings (broad, across cultures)",
+            "plain_description": "People's wages and savings buy less every year, and prices are the most frequently named worry. In high-inflation countries the loss is visible month by month. In rich countries it is felt as a feeling of falling behind.",
+            "who": "Almost all adults 22-60. Most acute in Turkey, Argentina, Nigeria, Egypt and Pakistan, but also the US and Europe.",
+            "scale": "Gallup World Poll 2025 (107 countries): the 'economy' (living standards, prices, wages) is the top national problem, a median 23% of respondents, and work/jobs is second at 10%. Turkey official CPI 30.08% y/y in Nov 2026; independent ENAG says 44.57%. TUIK life-satisfaction survey (2025 data): cost of living is the top problem at 31.3%. Argentina 2025 inflation 31.5%, 33.5% y/y in June 2026. Nigeria 15.39% (Aug 2026). Pakistan 10.26% (Sep 2026). Egypt about 12.7-14.9% (2026, sources conflict). US Fed SHED (Oct 2025 survey): 91% cite prices as a major or minor concern. APA 2026: 77% of US adults say cost of living is a significant stressor.",
+            "frequency": "Daily to weekly: every shop visit, rent, utilities, fuel. Turkey food prices rose 3.9% in one month (Nov 2026, Turk-Is Ankara basket).",
+            "universality": "Strong. Top-ranked problem in Gallup's 107-country median, and the Fed and APA show it in a rich country too. Specific inflation numbers vary widely by country.",
+            "money_angle": "Users who can see real purchasing power, protect part of income in a stable store of value, and find cheaper baskets or extra income would see direct monetary benefit. Savings or income-protection features are the natural revenue hook (subscription, partner fees). Must be built through licensed partners.",
+            "current_workarounds": "Buying USD, gold or USDT; informal savings groups; extra jobs; price comparison and bulk buying; borrowing on credit cards.",
+            "why_existing_solutions_fail": "Banks pay deposit rates often near or below inflation in many markets, official CPI is distrusted (Turkey ENAG gap, Argentina index criticism), and no app shows 'my personal inflation' and what to do about it.",
+            "evidence": [
+              {
+                "claim": "Economy (living standards, prices, wages) is the top problem named worldwide, median 23% across 107 countries; work/employment 10% (World Poll 2025)",
+                "source": "Gallup World's Most Important Problem Report",
+                "year": "2025",
+                "url": "https://www.gallup.com/analytics/701519/worlds-most-important-problem-report.aspx",
+                "confidence": "high"
+              },
+              {
+                "claim": "Turkey annual CPI 30.08% in Nov 2026; housing 39.82%, food 31.50%; ENAG independent estimate 44.57%; CBRT year-end forecast raised to 29.5%",
+                "source": "TurkStat via Turkish Minute",
+                "year": "2026",
+                "url": "https://www.turkishminute.com/2026/12/03/turkeys-annual-inflation-rises-back-above-30-percent-in-november/",
+                "confidence": "high"
+              },
+              {
+                "claim": "Turkey TUIK: cost of living is the most important problem at 31.3%, poverty 16.5%",
+                "source": "Euronews Turkish on TUIK life satisfaction survey",
+                "year": "2026",
+                "url": "https://tr.euronews.com/2026/02/17/tuik-arastirmasi-turkiyenin-yaridan-fazlasi-mutlu-en-buyuk-sorun-hayat-pahaliligi",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Argentina inflation 31.5% in 2025 (117.8% in 2024); 33.5% y/y in June 2026",
+                "source": "INDEC via Itau / BA Times",
+                "year": "2026",
+                "url": "https://www.itau.com.br/itaubba-pt/analises-economicas/latam/argentina-inflation-fell-significantly-to-31-5-in-2025-from-117-8-in-2024-but-it-accelerated-at-the-margin",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Nigeria headline inflation 15.39% in Aug 2026, 15.93% in May",
+                "source": "NBS via AllAfrica",
+                "year": "2026",
+                "url": "https://allafrica.com/stories/202609160090.html",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Pakistan CPI 10.26% in Sep 2026 (11.15% Aug), 5.8% in Jan 2026",
+                "source": "PBS via ProPakistani",
+                "year": "2026",
+                "url": "https://propakistani.pk/2026/10/01/inflation-remains-high-after-3-months/amp/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Egypt urban inflation 12.7% in Oct 2026; IMF projects 16.7% in H2 2026 (secondary sources disagree on monthly values)",
+                "source": "Arab News / Trading Economics",
+                "year": "2026",
+                "url": "https://www.arabnews.pk/business/egypts-annual-urban-inflation-eases-to-127-in-october-3006638",
+                "confidence": "low"
+              },
+              {
+                "claim": "US: 91% say prices are a major or minor concern; 73% doing okay or comfortable (survey Oct 2025)",
+                "source": "Federal Reserve press release",
+                "year": "2026",
+                "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20260513a.htm",
+                "confidence": "high"
+              }
+            ]
+          },
+          {
+            "name": "2. Financial stress and no buffer for emergencies",
+            "plain_description": "A large share of adults say money is a major source of stress and could not easily raise emergency money. This is the felt version of 'lack of control over money'.",
+            "who": "Adults in all income bands, worst in low- and middle-income economies, women, gig and informal workers.",
+            "scale": "Findex 2025 (surveyed 2024): only about 56% of adults in low- and middle-income economies can access emergency funds within 30 days (CGAP summary; other secondary summaries give 55% or 48%, so the exact number is unsettled). South Asia about 69% would struggle. APA Stress in America 2026: 71% of US adults say money is a significant stressor (63% in 2023). PwC (2026 edition, about 3,500 US employees): 59% financially stressed, 49% say pay is not keeping up with costs. Fed SHED (Oct 2025): 63% cover a $400 emergency with cash, so 37% do not.",
+            "frequency": "Weekly to monthly, spikes at bill dates; PwC found 55% of stressed employees were distracted 3+ hours at work.",
+            "universality": "Strong. Same pattern in a rich country (APA, PwC, Fed) and in LMICs (Findex).",
+            "money_angle": "Emergency-buffer tools, round-up saving, bill calendars and small earning opportunities are monetizable (partner interest share, subscription). Lending to this group is the dangerous path and should be avoided.",
+            "current_workarounds": "Borrowing from family or friends, rotating savings groups, credit cards, payday or app loans, selling gold or assets.",
+            "why_existing_solutions_fail": "Budgeting apps show what happened but do not create buffers; formal credit is expensive; most savings products require a bank account and minimums.",
+            "evidence": [
+              {
+                "claim": "About 56% of adults can access emergency funds within 30 days (LMICs); Findex 2025 sample 148,000 adults, 141 economies, surveyed in 2024",
+                "source": "CGAP on Findex 2025; World Bank Findex page",
+                "year": "2025",
+                "url": "https://www.cgap.org/blog/findex-2025-why-financial-inclusion-needs-to-be-more-responsible",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Findex 2025 sample and timing confirmed: about 148,000 adults, 141 economies, calendar year 2024",
+                "source": "World Bank Global Findex 2025 page",
+                "year": "2025",
+                "url": "https://www.worldbank.org/en/publication/globalfindex/report",
+                "confidence": "high"
+              },
+              {
+                "claim": "71% of US adults say money is a significant stressor, up from 63% in 2023; 77% cite cost of living",
+                "source": "APA Stress in America 2026 (via news summaries)",
+                "year": "2026",
+                "url": "https://www.apa.org/pubs/reports/stress-in-america/2026/full-report.pdf",
+                "confidence": "medium"
+              },
+              {
+                "claim": "59% of employees financially stressed; 49% say pay not keeping up; 76% say it hurt productivity",
+                "source": "PwC survey via HR Katha",
+                "year": "2026",
+                "url": "https://www.hrkatha.com/features/research/59-of-employees-are-financially-stressed-most-hr-dashboards-cannot-see-it/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "63% of US adults can cover $400 with cash or equivalent (unchanged from 2024)",
+                "source": "Federal Reserve SHED",
+                "year": "2026",
+                "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20260513a.htm",
+                "confidence": "high"
+              }
+            ]
+          },
+          {
+            "name": "3. Scams and fraud draining ordinary people",
+            "plain_description": "People get phished, tricked into fake investments or hit by impersonation scams on phones and messaging apps, and often cannot recover the money.",
+            "who": "All ages and countries. Young adults report losing money more often; older people lose larger sums. Heavy in India, Indonesia, Turkey, Brazil, US.",
+            "scale": "GASA Global State of Scams 2025 (46,000 adults, 42 countries): 57% encountered a scam in the past year, 23% lost money, estimated $442 billion lost. 27% of Gen Z and 26% of millennials victims lost money. FBI IC3 2025 (US only): $20.877 billion reported losses, crypto-related $11.4 billion, investment fraud about $8.6 billion. India MHA (to Supreme Court, 27 Nov 2026): 22,151 digital-arrest complaints, about Rs 850 crore lost. Indonesia IASC: 702,342 scam reports to 30 Sep 2026, Rs 825.2 billion blocked. Findex 2025: 19% of phone owners in LMICs received a scam or extortion message.",
+            "frequency": "Weekly exposure: a majority of adults in GASA's sample saw a scam in a year, and many see scam calls or messages weekly.",
+            "universality": "Very strong across 42 countries; highest exposure in Oceania (73%) and South America (72%).",
+            "money_angle": "A trust layer (verify a payee, link or investment pitch; recovery guidance) is valuable but hard to monetize directly; works as a retention hook and for partner or bank integration. Note: a money app also becomes a scam target, so security is a core requirement.",
+            "current_workarounds": "Asking family, checking Google, bank SMS alerts, reporting after the fact.",
+            "why_existing_solutions_fail": "Reporting is after the loss; banks and platforms warn generically; irreversible payments (crypto, instant transfers) leave no recovery.",
+            "evidence": [
+              {
+                "claim": "57% of adults encountered a scam in 12 months, 23% lost money; 46,000 adults, 42 markets",
+                "source": "GASA",
+                "year": "2025",
+                "url": "https://gasa.org/knowledge-base/blog/global-scams-on-the-rise-over-half-of-adults-worldwide-report-scam-encounters",
+                "confidence": "high"
+              },
+              {
+                "claim": "About $442 billion lost across 42 countries; 74% of victims report the scam; 27% Gen Z and 26% millennials victims lost money",
+                "source": "Feedzai summary of GASA report",
+                "year": "2025",
+                "url": "https://www.feedzai.com/blog/gasa-global-state-of-scams-report/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "FBI IC3 2025: $20.877B total reported losses; crypto-related $11.366B; investment fraud about $8.6B",
+                "source": "The Block / press coverage of IC3 report",
+                "year": "2026",
+                "url": "https://www.theblock.co/post/397134/fbi-says-crypto-related-fraud-losses-hit-record-11-4-billion-in-2025-with-seniors-bearing-the-brunt",
+                "confidence": "medium"
+              },
+              {
+                "claim": "India: 22,151 digital-arrest complaints, about Rs 850 crore lost by 27 Nov 2026; cases falling from 2024 peak",
+                "source": "AajTak citing MHA report to Supreme Court",
+                "year": "2026",
+                "url": "https://www.aajtak.in/crime/news/story/digital-arrest-scam-22151-complaints-850-crore-fraud-home-ministry-report-ntc-pvzs-rpti-2710816-2026-11-30",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Indonesia: 702,342 scam reports to IASC by 30 Sep 2026; Rp825.2B blocked, about Rp207B returned; OJK got 40,965 complaints in 2026, 36,546 about illegal lending",
+                "source": "Kompas / Infonasional",
+                "year": "2026",
+                "url": "https://money.kompas.com/read/2026/11/07/172905526/1489-aktivitas-keuangan-ilegal-dihentikan-ojk-mayoritas-pinjol",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Findex: about 1 in 5 phone owners received a scam message, nearly 30% in SSA and LAC; 2% of SSA phone owners lost money",
+                "source": "CGAP on Findex 2025",
+                "year": "2025",
+                "url": "https://www.cgap.org/blog/findex-2025-why-financial-inclusion-needs-to-be-more-responsible",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Turkey: no national annual loss total found; only operation-level figures (e.g. 327 detained, 464M TL victim losses in one operation). Evidence is qualitative.",
+                "source": "Hurriyet",
+                "year": "2026",
+                "url": "https://www.hurriyet.com.tr/gundem/27-5-milyar-liralik-vurgun-yapmislar-cok-sayida-magdur-var-dolandiricilik-sebekelerine-operasyon-327-gozalti-43365652",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "4. Consumer debt and predatory or unaffordable credit",
+            "plain_description": "Households carry debt, often on high-interest cards and instant loan apps, and some lenders harass borrowers. Debt is common even when people are paying on time.",
+            "who": "Brazil, Turkey, Kenya, Nigeria, Indonesia, India, US; low and middle income borrowers and young adults.",
+            "scale": "Brazil CNC Peic 2026: 80-82% of families in debt (record 82% in July 2026), 29.8% with overdue debt; 84.9% of households earning up to 3 minimum wages have debt; cards are the main debt for about 83.6% (April). Turkey BDDK (13 Nov 2026): card receivables 3.537 trillion TL (record), overdue about 218.5 billion TL; monthly card rate caps 3.08% to 3.58% from 1 Dec 2026; KONDA cites consumer loans plus card debt of 7.205 trillion TL. IIF: global household debt $64.6 trillion at end-2025, about 57% of GDP (a falling ratio, so not a global crisis in aggregate). Predatory loan apps: a 2026 study of 434 apps found 39.4% of approved Kenyan apps and 48.2% of Nigerian approved apps violated local policy. Indonesia: 1,199 illegal lenders stopped Jan-Oct 2026. US BNPL: Fed says 24% of users paid late (up from 18% in 2023).",
+            "frequency": "Monthly (payment dates); constant for revolving card users.",
+            "universality": "Strong in cards and app loans. Household debt-to-GDP overall is stable, so pain is concentrated in lower-income and high-rate countries.",
+            "money_angle": "Repayment planning, rate comparison and debt-restructuring help; licensed lender referral fees are possible but create a conflict of interest. Do not become a lender.",
+            "current_workarounds": "Paying only minimums, rolling cards, borrowing from relatives, informal lenders, debt restructuring programs.",
+            "why_existing_solutions_fail": "Lenders profit from rollover; loan apps are optimized for fast approval; borrowers cannot see the true cost; regulation lags.",
+            "evidence": [
+              {
+                "claim": "Brazil: 82% of families indebted in July 2026 (series high since 2010); 29.8% overdue; card main debt for over 85% of indebted",
+                "source": "Agencia Brasil / CNC Peic",
+                "year": "2026",
+                "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-08/cnc-endividamento-das-familias-sobe-para-82-mas-inadimplencia-cai",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Turkey: card receivables 3.537 trillion TL record (13 Nov 2026), overdue 218.5B TL; max card rates cut to 3.08% / 3.58% monthly from 1 Dec",
+                "source": "Takvim / BDDK data",
+                "year": "2026",
+                "url": "https://www.takvim.com.tr/guncel/2026/11/25/kredi-karti-faiz-oranlari-dustu-yeni-donem-1-aralikta-basliyor",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Global household debt $64.6T end-2025, about 57% of GDP",
+                "source": "IIF Global Debt Monitor via US News",
+                "year": "2026",
+                "url": "https://money.usnews.com/investing/news/articles/2026-02-25/government-spending-lifts-global-debt-to-a-record-348-trillion-in-2025-says-iif",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Study of 434 loan apps in 5 countries: 39.4% (Kenya) and 48.2% (Nigeria) of approved apps violate policy",
+                "source": "arXiv 'Cost of Convenience'",
+                "year": "2026",
+                "url": "https://arxiv.org/pdf/2601.12634",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Fed: 24% of BNPL users made a late payment, up from 18% in 2023; surveys range 7-56% by definition",
+                "source": "AOL / Bloomberg Law summaries",
+                "year": "2025",
+                "url": "https://www.aol.com/articles/bnpl-usage-rises-alongside-payments-163008618.html",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "5. No easy, trusted way to hold a stable store of value (USD, gold, hard assets)",
+            "plain_description": "People in weak-currency countries want to keep part of their wealth in dollars, gold or stablecoins, but access is awkward, expensive, risky or restricted.",
+            "who": "Savers in Turkey, Argentina, Nigeria, Pakistan, Egypt and similar economies; migrants' families.",
+            "scale": "Argentina INDEC Q2 2026: about USD 221 billion held outside the financial system ('under the mattress'). Turkey: FX deposits about $229 billion in 2026 (up $24.2B YTD), household share about 42% (Goldman, secondary). Turkey gold per WGC 2025: bar and coin demand 71.1 t (down 37%), jewellery 32.8 t (down 20%), then bar/coin rebound in Q1 2026 (secondary figure). Chainalysis 2025 index (12 months to June 2025): India 1, Pakistan 3, Nigeria 6, Turkey 14, Argentina 20; stablecoin data are mostly secondary (e.g. Argentina 61.8% stablecoin share).",
+            "frequency": "Monthly to weekly for active savers (watching the rate or gold price), daily in volatile periods.",
+            "universality": "Medium-strong: clear in high-inflation economies, much weaker in stable ones. Turkey is a strong anchor market.",
+            "money_angle": "A licensed-partner gateway to gold, FX and tokenized assets can earn spread or referral fees. This is the user's stated vision but is heavily regulated (CMB/SPK licensing, Law 7518; custody; AML). Should be built only via licensed partners.",
+            "current_workarounds": "Physical gold at jewellers, cash dollars, bank FX deposits, USDT on exchanges or peer-to-peer, informal money changers.",
+            "why_existing_solutions_fail": "Local premiums and spreads (WGC notes up to $300/oz Turkish premiums), capital controls and bank limits, hard-to-trust P2P counterparties, and high scam risk.",
+            "evidence": [
+              {
+                "claim": "Argentines held USD 221.055B outside the system at Q2 2026 (INDEC balance of payments)",
+                "source": "Infobae citing INDEC",
+                "year": "2026",
+                "url": "https://www.infobae.com/economia/2026/09/29/cuantos-dolares-tienen-los-argentinos-debajo-del-colchon-y-como-cambio-el-monto-desde-la-llegada-de-milei/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Turkey FX deposits about $229B, up $24.2B YTD 2026; Goldman: household share 42%, recent increase about 90% from companies",
+                "source": "10haber / Goldman coverage",
+                "year": "2026",
+                "url": "https://10haber.net/ekonomi/dolarizasyon-geri-mi-donuyor-yabanci-para-mevduat-yil-basindan-bu-yana-242-milyar-dolar-artti-758344/",
+                "confidence": "low"
+              },
+              {
+                "claim": "Turkey 2025 gold: bars and coins 71.1 t (down 37%), jewellery 32.8 t (down 20%), local premiums up to $300/oz",
+                "source": "World Gold Council Gold Demand Trends FY2025",
+                "year": "2025",
+                "url": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/investment",
+                "confidence": "high"
+              },
+              {
+                "claim": "Chainalysis 2025 index ranks India 1, Pakistan 3, Nigeria 6, Turkiye 14, Argentina 20 (12 months to June 2025)",
+                "source": "Chainalysis",
+                "year": "2025",
+                "url": "https://www.chainalysis.com/blog/2025-global-crypto-adoption-index/",
+                "confidence": "high"
+              },
+              {
+                "claim": "Stablecoins described as a savings product in Argentina, Nigeria, Turkey; Argentina 61.8% stablecoin share (secondary, unverified)",
+                "source": "Spark / Venture Magazine",
+                "year": "2025",
+                "url": "https://www.spark.money/research/stablecoin-emerging-market-adoption",
+                "confidence": "low"
+              },
+              {
+                "claim": "TUIK real-return bulletin shows TL deposits only +0.39% real vs CPI in Oct 2026 (+4.11% in Sep): savers' real returns are volatile",
+                "source": "A Haber / Alparslan Diyari citing TUIK",
+                "year": "2026",
+                "url": "https://www.ahaber.com.tr/ekonomi/2026/10/08/tuik-eylul-2026-yatirim-araclari-reel-getiri-borsa-doviz-altin",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "6. Income and job insecurity: informality, jobs gap, working poor",
+            "plain_description": "Hundreds of millions of people cannot get a stable, paid job, or work informally with no protection and unpredictable pay.",
+            "who": "Informal and low-wage workers in Africa, South Asia, Latin America; young people and women everywhere.",
+            "scale": "ILO Employment and Social Trends 2026 (Jan 2026): 2.1 billion informal workers; 408 million jobs gap; nearly 300 million workers in extreme working poverty; global youth unemployment 12.4%; about 260 million youth (20%) NEET. World Bank (Oct 2026): 811 million people under $3/day; about 3.7 billion under $8.30/day. Turkey Sep 2026 TUIK: unemployment 8.4%, broad underutilization 31.2%, youth (15-24) unemployment 14.8%, young women 23.3%; NEET 15-24 reported 23.6-28.8% depending on source.",
+            "frequency": "Daily for informal workers: income depends on finding work each day or week.",
+            "universality": "Very strong globally (ILO, World Bank).",
+            "money_angle": "Earning tools (verified micro-tasks, skills-to-income matching, payment protection) address earning directly. Reachable monetization: take rate on completed work or partner fees. Risk: the 'earn money in app' space has many scams.",
+            "current_workarounds": "Social networks and WhatsApp groups, family businesses, day labour, second jobs, migrating.",
+            "why_existing_solutions_fail": "Job boards target formal roles; informal workers have no record of income; platforms pay little and take fees.",
+            "evidence": [
+              {
+                "claim": "2.1B informal workers; jobs gap 408M; unemployment 4.9%; youth unemployment 12.4%; NEET 20% (about 260M); nearly 300M extreme working poor",
+                "source": "ILO Employment and Social Trends 2026",
+                "year": "2026",
+                "url": "https://www.ilo.org/publications/flagship-reports/employment-and-social-trends-2026",
+                "confidence": "high"
+              },
+              {
+                "claim": "811M people under $3/day, 3.7B under $8.30/day; jobs central to poverty reduction",
+                "source": "World Bank press release 26 Oct 2026",
+                "year": "2026",
+                "url": "https://www.worldbank.org/en/news/press-release/2026/10/26/more-and-better-jobs-key-to-putting-poverty-reduction-back-on-track",
+                "confidence": "high"
+              },
+              {
+                "claim": "Turkey Sep 2026: unemployment 8.4%, underutilization 31.2%, youth unemployment 14.8% (young women 23.3%); NEET figures vary 23.6-28.8%",
+                "source": "Haber61 / DISK-AR / TUIK coverage",
+                "year": "2026",
+                "url": "https://www.haber61.net/gundem/turkiyede-issizlik-yukseldi-genc-issizligi-yuzde-148e-cikti/647526",
+                "confidence": "medium"
+              }
+            ]
+          },
+          {
+            "name": "7. Wages not keeping up: real income squeeze, minimum wage below subsistence (Turkey case)",
+            "plain_description": "Pay rises lag behind prices, so workers fall below basic cost-of-living lines even when employed. Turkey is a clear, well-measured example.",
+            "who": "Wage earners in Turkey and other high-inflation markets; advanced-economy workers during 2022-23.",
+            "scale": "Turk-Is Nov 2026 (Ankara, 4-person family): hunger line 39,508 TL, poverty line 128,690 TL; single worker living cost about 50,998 TL; net minimum wage 28,075.5 TL is about 71.1% of the hunger line (Endeks24 calculation). ILO Global Wage Report 2024-25: global real wages fell 0.9% in 2022, grew 1.8% in 2023, 2.7% projected for 2024; advanced G20 real wages fell 2.8% (2022) and 0.5% (2023); ILO says most economies have not closed the gap from the cost-of-living crisis. Eurostat-based Turkish report: 76.8% of Turkish households had difficulty making ends meet in 2024 (30.3% in 2018) (secondary).",
+            "frequency": "Monthly (pay day), with annual wage negotiations as flashpoints.",
+            "universality": "Strong in Turkey and emerging markets; real-wage dips documented globally in 2022-23.",
+            "money_angle": "Side-income, savings and cost-cutting tools; benchmarking wages. Employers are not a natural customer for a consumer app.",
+            "current_workarounds": "Second jobs, remittances from relatives, credit cards, delaying purchases, cutting food quality.",
+            "why_existing_solutions_fail": "Official wage statistics hide household reality; apps do not turn spare time or skills into income reliably.",
+            "evidence": [
+              {
+                "claim": "Turk-Is Nov 2026: hunger line 39,508 TL, poverty line 128,690 TL; single-worker cost 50,998 TL; net minimum wage about 71% of hunger line (secondary calc)",
+                "source": "BloombergHT / CNBC-e / Endeks24 via search summary",
+                "year": "2026",
+                "url": "https://www.bloomberght.com/turk-is-yoksulluk-siniri-128-bin-690-tlye-yukseldi-3796049",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Global real wages -0.9% (2022), +1.8% (2023), +2.7% projected (2024); gap from cost-of-living crisis not closed in most economies",
+                "source": "ILO Global Wage Report 2024-25 via UN Geneva",
+                "year": "2024",
+                "url": "https://www.ungeneva.org/en/news-media/news/2024/11/100793/wages-are-recovering-after-negative-shift-2022-says-un-labour-agency",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Turkish households reporting difficulty making ends meet 76.8% in 2024 vs 30.3% in 2018 (Eurostat series per Turkish press)",
+                "source": "Antakya Gazetesi",
+                "year": "2025",
+                "url": "https://antakyagazetesi.com/gecim-sikintisi-buyuyor-borclanma-gunluk-hayatin-parcasi-oldu/",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "8. Unbanked and underbanked adults",
+            "plain_description": "Adults who have no formal account, or an account they cannot really use, are shut out of savings, safe payments and credit.",
+            "who": "Mostly women, rural and low-income adults in South Asia, Sub-Saharan Africa, MENA; also immigrants and informal workers.",
+            "scale": "Findex 2025 (surveyed 2024): about 79% of adults have an account (74% in 2021); roughly 1.3 billion remain unbanked (World Bank page cites 1.4B; sources differ); women are about 55% of the unbanked (secondary); 15% hold mobile money; 86% of adults own a mobile phone (84% in LMICs).",
+            "frequency": "Daily in effect: affects every payment, receipt of wages and saving decision, but the 'felt' frequency is not measured.",
+            "universality": "Medium. Strongest in low-income regions; the account gap is narrowing, so a pure 'bank account' app is less differentiated. Usage and trust now matter more than access.",
+            "money_angle": "Mobile-first wallets via licensed partners; revenue from payments and partner services. Strictly licence-dependent.",
+            "current_workarounds": "Cash, mobile money agents, informal savings groups, a relative's account.",
+            "why_existing_solutions_fail": "Cost, distance, documents, lack of trust; many have accounts but remain inactive.",
+            "evidence": [
+              {
+                "claim": "79% of adults have an account (74% in 2021); about 1.3B unbanked; 148,000 adults in 141 economies surveyed in 2024",
+                "source": "BIIA / Findex summary and World Bank",
+                "year": "2025",
+                "url": "https://www.biia.com/financial-inclusion-at-record-high-but-1-3-billion-still-unbanked-world-bank-global-findex-2025-report/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "World Bank financial inclusion page cites 1.4B unbanked adults (conflicts with 1.3B in other summaries)",
+                "source": "World Bank",
+                "year": "2025",
+                "url": "https://www.worldbank.org/financialinclusion",
+                "confidence": "medium"
+              },
+              {
+                "claim": "86% of adults own a phone (84% in LMICs); poorer adults 8 points less likely, women 9 points less likely in LMICs",
+                "source": "Findex 2025 Digital Connectivity Tracker via search summary",
+                "year": "2025",
+                "url": "https://www.uasb.edu.ec/observatorio-pyme/wp-content/uploads/sites/6/2025/11/the-global-findex.pdf",
+                "confidence": "medium"
+              }
+            ]
+          },
+          {
+            "name": "9. Expensive cross-border money transfers (remittances)",
+            "plain_description": "Migrants send part of their pay home and lose several percent to fees and poor exchange rates, a recurring cost for poor families.",
+            "who": "Migrant workers and their families, especially into South Asia, Africa, Latin America, Egypt, Turkey-linked corridors.",
+            "scale": "Global average cost of sending $200 about 6.36% in Q3 2025 (World Bank RPW, per secondary sites; weighted average 5.04%); banks about 14.99%, digital 4.59%, Sub-Saharan Africa 8.46%; UN/G20 target is 3% by 2030. Formal remittances to LMICs: about $704B (World Bank data) to $729B (IFAD) in 2025; the figures differ by method.",
+            "frequency": "Monthly for most senders.",
+            "universality": "Strong for migrant corridors; not a pain for non-migrants.",
+            "money_angle": "A low-fee transfer product is a clear paid use case, but it is a crowded market (Wise, Remitly, WorldRemit, Western Union) and requires money-transmitter licences or a partner.",
+            "current_workarounds": "Informal hawala-style networks, cash carriers, mobile money, crypto stablecoins.",
+            "why_existing_solutions_fail": "Cash-out costs, agent availability and FX spread; digital products still hit onboarding and ID problems at the receiving end.",
+            "evidence": [
+              {
+                "claim": "Global average cost of sending $200: 6.36% (Q3 2025), weighted 5.04%; digital 4.59%, banks 14.99%, SSA 8.46%; target 3% by 2030 (secondary; World Bank site returned 403)",
+                "source": "RemitRoutes citing World Bank RPW",
+                "year": "2025",
+                "url": "https://remitroutes.com/blog/world-bank-remittance-cost-report-2026",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Remittances to LMICs: $728.6B (IFAD, 2025) vs $703.6B (World Bank-based summary)",
+                "source": "IFAD Sending Money Home 2026 (via search summary)",
+                "year": "2026",
+                "url": "https://www.ifad.org/documents/48415603/51629918/SendingMoneyHome-2026_e.pdf/1573723c-230f-5d4f-3942-2fe8953f6790?t=1788879391329",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "10. Job and income insecurity from AI automation (emerging, entry-level hit first)",
+            "plain_description": "AI is reducing hiring in the occupations most exposed to it, starting with young entry-level workers, and many adults fear skills will be outdated.",
+            "who": "Young graduates and white-collar workers in advanced economies first; later emerging markets.",
+            "scale": "Stanford Digital Economy Lab (revised 12 Aug 2026): employment of ages 22-25 in the most AI-exposed occupations is 19% below the path of less exposed peers (13% in the 2025 version); descriptive, not causal. IMF chief (Oct 2026): AI could touch about 40% of jobs worldwide; about 60% in advanced economies vs 23-26% in low-income countries; this is exposure, not job loss. WEF Future of Jobs 2025: 170 million jobs created, 92 million displaced by 2030 (net +78M); 39% of skills to change by 2030; 63% of employers cite skills gaps as top barrier.",
+            "frequency": "Weekly in the news and in job search; hard to separate from general hiring conditions.",
+            "universality": "Medium: strong signal in rich countries, uncertain in the target emerging markets for now.",
+            "money_angle": "Reskilling and AI-assisted earning (freelance, micro-business) are monetizable; but 'AI will give you income' claims are a common scam pattern, so claims must be modest.",
+            "current_workarounds": "Online courses, freelancing, side projects, switching sectors.",
+            "why_existing_solutions_fail": "Courses do not lead to jobs; platforms reward volume not skill; no income guarantee.",
+            "evidence": [
+              {
+                "claim": "Ages 22-25 in AI-exposed occupations 19% below trend (revision Aug 2026); employment down about 11% Nov 2022 to Jun 2026 while least-exposed up about 10%",
+                "source": "Stanford Digital Economy Lab 'Canaries in the Coal Mine'",
+                "year": "2026",
+                "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+                "confidence": "high"
+              },
+              {
+                "claim": "IMF: AI could affect about 40% of jobs; about 60% in advanced economies, 23-26% in low-income countries; young entry-level most exposed",
+                "source": "CNBC on IMF/World Bank meetings, Oct 2026",
+                "year": "2026",
+                "url": "https://www.cnbc.com/2026/10/12/imf-world-bank-ai-jobs-inflation-.html",
+                "confidence": "medium"
+              },
+              {
+                "claim": "WEF: 170M jobs created, 92M displaced by 2030, 39% of skills change",
+                "source": "World Economic Forum Future of Jobs 2025",
+                "year": "2025",
+                "url": "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/?pp=env",
+                "confidence": "high"
+              }
+            ]
+          },
+          {
+            "name": "11. Irregular income, gig and side work with no safety net",
+            "plain_description": "Many people's pay swings from month to month, and online or gig work adds income but with low pay, no protection and unpredictable payment.",
+            "who": "Gig, freelance and hourly workers worldwide; online platform workers in India, Pakistan, Nigeria, Philippines, Kenya.",
+            "scale": "World Bank 'Working Without Borders' (2023): 154 million (registered, data-science estimate) to 435 million (survey-based) online gig workers, about 4.4-12% of the global labour force; most gig jobs offer little or no protection. JPMorgan Chase Institute (US, older data): 55% of individuals regularly see income change over 30% month to month; a middle-income household needs about $4,800 to absorb swings versus about $3,000 typical liquid assets. The claim that about half of online platform workers earn under $2/hour is secondhand and unverified.",
+            "frequency": "Monthly (income swings), with weekly pay timing risk.",
+            "universality": "Medium-strong but measured mostly in the US and in platform data; no clean global income-volatility number found.",
+            "money_angle": "Income smoothing, tax and invoicing tools, instant payout and micro-insurance are monetizable; earned wage access is regulated and ethically delicate.",
+            "current_workarounds": "Multiple platforms, savings in cash, family support, delaying bills.",
+            "why_existing_solutions_fail": "Platforms optimize for their own take; no tool treats unpredictable income as the normal case.",
+            "evidence": [
+              {
+                "claim": "154M-435M online gig workers; most gigs lack protection; 4.4%-12% of global workforce",
+                "source": "World Bank 'Working Without Borders'",
+                "year": "2023",
+                "url": "https://documents1.worldbank.org/curated/en/099071923115013066/pdf/P17730201d8fe10800a0ad0f78d07ce7d23.pdf",
+                "confidence": "high"
+              },
+              {
+                "claim": "55% of individuals have >30% month-to-month income change; buffer needed about $4,800 vs about $3,000",
+                "source": "JPMorgan Chase Institute (US)",
+                "year": "2024",
+                "url": "https://www.jpmorganchase.com/institute/all-topics/household-financial-health/report-weathering-volatility-2-a-monthly-stress-test-to-guide-saving",
+                "confidence": "medium"
+              },
+              {
+                "claim": "About half of online platform workers earn under $2/hour (secondhand, not confirmed in World Bank text)",
+                "source": "UNDP Asia-Pacific blog",
+                "year": "2024",
+                "url": "https://www.undp.org/asia-pacific/blog/gig-economy-reshaping-work-asia-and-pacific-can-governance-keep-pace",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "12. Financial literacy gap and retirement saving gap",
+            "plain_description": "Many adults do not understand interest, inflation and risk, and many are not saving enough to retire; neither is felt daily, but they cause costly mistakes.",
+            "who": "Adults everywhere; women and low-income adults especially; informal workers have no pension.",
+            "scale": "OECD/INFE 2023 (39 countries): average financial literacy 60/100, knowledge 63/100, digital financial literacy 53/100 with only 29% reaching the minimum target. S&P Global FinLit (Gallup data collected 2014, so old): 33% of adults worldwide financially literate; men 35%, women 30%. WEF: retirement savings gap in 8 large systems about $400 trillion by 2050 (date of the underlying study unclear; one secondary source says $428T). Mercer CFA Global Pension Index 2025 covers 52 systems; only 5 earn an A grade.",
+            "frequency": "Rarely felt directly; shows up at big decisions (loans, investments, scams) and in old age.",
+            "universality": "Strong on literacy (39 countries plus 140 in the 2014 data); retirement gap is concentrated in ageing and informal-labour economies.",
+            "money_angle": "Education alone is a weak business, but it increases trust and reduces scam losses; works as an engagement layer in a savings product, not as the product.",
+            "current_workarounds": "Social media finance influencers (a scam risk), family advice, trial and error.",
+            "why_existing_solutions_fail": "Courses are boring and one-off; advice is generic and often sales-driven.",
+            "evidence": [
+              {
+                "claim": "OECD/INFE 2023: average financial literacy score 60/100 across 39 countries; digital financial literacy 53/100; 29% reach target",
+                "source": "OECD/INFE 2023 survey",
+                "year": "2023",
+                "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/oecd-infe-2023-international-survey-of-adult-financial-literacy_8ce94e2c/56003a32-en.pdf",
+                "confidence": "high"
+              },
+              {
+                "claim": "33% of adults financially literate (Gallup 2014 data, 140+ countries); men 35% vs women 30%",
+                "source": "S&P Global FinLit via WEF",
+                "year": "2015",
+                "url": "https://www.weforum.org/stories/economic-growth/how-financially-literate-is-your-country/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Combined retirement savings gap of 8 countries about $400T by 2050 (replacement target 70%)",
+                "source": "World Economic Forum",
+                "year": "2017",
+                "url": "https://www.weforum.org/media/global-pension-timebomb-funding-gap-set-to-dwarf-world-gdp/",
+                "confidence": "low"
+              },
+              {
+                "claim": "Mercer CFA Global Pension Index 2025: 52 systems; A grades for Netherlands, Iceland, Denmark, Singapore, Israel",
+                "source": "Mercer / CFA Institute",
+                "year": "2025",
+                "url": "https://www.cfainstitute.org/about/press-room/2025/mercer-cfa-institute-global-pension-index-2025",
+                "confidence": "high"
+              }
+            ]
+          }
+        ],
+        "cross_cutting_insights": [
+          "Strongest, broadest, best-measured pain: prices and cost of living (Gallup 107-country median 23% name the economy as top problem; Turkey 30% CPI, TUIK cost of living 31.3%). It is felt daily and across cultures, and it links directly to savings, stable-asset access, wages and debt.",
+          "Pains cluster into one theme: 'my money loses value, I can't see or control it, and I'm exposed to being cheated'. Inflation (1), no buffer (2), scams (3), debt (4), store of value (5), wages (7) are all facets of that single theme, which is more defensible as a product vision than several unrelated products.",
+          "Trust and safety is the most under-served layer. Scam exposure is 57% of adults in 42 countries and 23% lost money (GASA 2025), and money apps (crypto, 'earn' apps, loan apps) are the very places where fraud happens. A product that makes people safer in money decisions has a daily-use argument without requiring custody of funds.",
+          "Most of the 'earn and spend with USD/gold/BTC' vision needs licences: custody, FX/gold dealing, crypto services (Turkey CMB, Law 7518), remittance and lending. Pains 1, 2, 3, 12 (awareness, tracking, scam checking, planning, education) can start licence-free; pains 5, 8, 9 need licensed partners; pain 4 (lending) should be avoided as a business.",
+          "Highest-risk categories for harm or addiction: 'earn money' tasks (scam-prone), loan referrals, and trading-style crypto features. The founder's stated goal of healthy daily habits fits better with low-frequency-but-daily-glance tools (personal inflation, savings progress, safety checks) than with gamified earning.",
+          "Turkey is a well-evidenced first market for pains 1, 4, 5, 6 and 7: official inflation 30.08%, Turk-Is hunger line 39,508 TL vs net minimum wage 28,075 TL, record card debt 3.5 trillion TL, FX deposits about $229B, and youth NEET 23.6-28.8%. Caveat: Turkish gold demand fell in 2025 (WGC), and inflation is easing from earlier peaks, so the 'crisis' framing should be used with care.",
+          "Data quality caution: many 2026 figures here come from news summaries rather than primary releases (World Bank RPW and the Findex executive summary returned 403; Egypt monthly inflation figures conflicted across sources; Findex emergency-fund share is reported as 48%, 55% or 56% in different summaries; 1.3B vs 1.4B unbanked). The retirement-gap and financial-literacy numbers are old (2014-2017 vintages) and should be refreshed before use in any pitch.",
+          "Aggregate household debt is not rising globally (IIF about 57% of GDP, falling), and global account ownership is at a record 79%, so 'unbanked' and 'global debt crisis' are weaker headline claims than 2018-era narratives; the sharper, current problems are usability, safety, and real purchasing power."
+        ]
+      },
+      "B": {
+        "pains": [
+          {
+            "name": "Borrowing from family and friends because formal credit is out of reach",
+            "plain_description": "Across emerging economies, the first place people turn for money in a pinch is relatives, friends and community, not a bank. It is trust-based, unrecorded and often awkward.",
+            "who": "Adults in low- and middle-income economies, strongest in MENA, South Asia and Sub-Saharan Africa. Turkey too: in the 2021 Findex, 33% of Turks named family and friends as their main emergency source.",
+            "scale": "Findex 2025 (survey year 2024): of the 59% of adults in low- and middle-income economies who borrowed, 24% borrowed formally and an extra 35% used informal sources such as family or friends. Reported globally, 31% borrowed from family or friends and 21% did so only that way. Borrowing only informally exceeds 45% of adults in MENA, South Asia and Sub-Saharan Africa versus 19% in East Asia and Pacific. Turkey 2021: 65% borrowed in the past 12 months. The 31% vs 35% denominators are not reconciled in the sources I found.",
+            "frequency": "Episodic (emergencies, school fees, rent), not daily. Borrowing is a yearly event for most adults.",
+            "universality": "Very high. Present in nearly every culture and income level, and the most universal money behaviour in this lens.",
+            "money_angle": "No licence-free lending product exists. Lending needs a credit licence, and consumer-credit rules apply. Licence-free angles: a ledger or reminder tool for personal loans, trust and reputation records for groups, and referrals to licensed lenders for a fee.",
+            "current_workarounds": "Verbal promises, WhatsApp messages, paper notebooks, social pressure.",
+            "why_existing_solutions_fail": "Banks and credit-scoring apps reject thin-file borrowers. Microloan apps are expensive and often predatory. Nobody serves the social layer of who owes whom, so awkwardness and disputes remain. Nothing I found measures how often informal loans go unpaid, so default rates are a gap.",
+            "evidence": [
+              {
+                "claim": "Findex 2025: of 59% of adults in LMICs who borrowed in 2024, 24% formal and 35% informal (family/friends); 31% of adults overall borrowed from family or friends, 21% only this way; over 45% borrow only informally in MENA, South Asia and Sub-Saharan Africa vs 19% in East Asia Pacific",
+                "source": "World Bank Global Findex 2025 (via Nairametrics summary and Findex Arab-world note; second-hand)",
+                "year": "2024 survey, published 2025",
+                "url": "https://nairametrics.com/2025/07/18/world-bank-59-of-adults-in-nigeria-and-others-borrowed-in-2024/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Turkey 2021: family and friends are the most common emergency funding source (33% of adults); 65% borrowed in the past 12 months; only 20% saved",
+                "source": "World Bank Findex 2021 Turkiye country brief",
+                "year": "2021",
+                "url": "https://documents1.worldbank.org/curated/en/099061823142539385/txt/P174648035765d0d40b24608ae3104b4868.txt",
+                "confidence": "medium"
+              }
+            ]
+          },
+          {
+            "name": "Protecting savings from inflation and currency collapse with gold and hard currency",
+            "plain_description": "Where the local currency keeps losing value, households move savings into gold, dollars and euros, often outside the banking system. They watch prices constantly because their wealth depends on them.",
+            "who": "Turkish households first. The same is true in Argentina, Egypt, Nigeria and India (gold).",
+            "scale": "TURKEY: CPI inflation was 30.89% y/y in Dec 2025. The 2025 average was 34.88% and the 2024 average 58.51%. The official 2024 year-end figure was about 44%, and some outlets doubt the official data. TurkStat rebased the index in Jan 2026. Gold was about 11% of Turkish bank deposits at end-Q3 2025, up from about 8% (secondary source citing BDDK). FX deposits rose from USD 188bn to USD 238bn in 2025, of which gold was USD 31bn (central bank blog). The central bank household survey (Nov 2025) found 41.8% pick gold as the best investment, 36.5% property, 7.2% time deposits and 4.4% FX. Gold under the pillow is estimated at USD 311bn (TCMB, Q3 2024 data), about 3,100 tonnes or USD 363bn (QNB, Sept 2025), USD 500bn (energy minister) and about USD 600bn (central bank governor). Figures vary widely. ARGENTINA: INDEC counts roughly USD 218bn-279bn held outside the financial system at end-2025, and sources disagree. INDIA: household gold is estimated at about 25,000 t (HSBC) to 31,000 t (WGC estimate). Gold loans were 11.1% of retail credit by Dec 2025, up from 5.9% in Mar 2022.",
+            "frequency": "A buy or hold decision happens monthly or when paid. Price checking can be daily or more often, and nothing I found measures it directly.",
+            "universality": "High in high-inflation economies. Gold is also a store of value in India, the Middle East and East Asia.",
+            "money_angle": "Physical gold, bank gold accounts and crypto custody are licensed (CMB/SPK, BDDK, Law 7518). Licence-free first steps: a live gold, FX and inflation tracker, a personal real-return calculator, and savings-goal tracking in gold grams. Execution can go through licensed partners such as banks, jewellers and exchanges for referral fees. Do not hold funds yourself.",
+            "current_workarounds": "Quarter-gold coins, bracelets, bank gold accounts, dollars at home, jeweller visits, finance news sites and price apps.",
+            "why_existing_solutions_fail": "Jewellery carries a high premium. WGC reports local premiums up to about USD 300/oz in Q4 2025. Gold under the pillow is idle and unrecorded. Bank apps are not built around gold and FX as a daily-view experience. People rarely see their net worth in real, inflation-adjusted terms.",
+            "evidence": [
+              {
+                "claim": "Turkey CPI 30.89% y/y in Dec 2025; 2025 average 34.88% vs 2024 average 58.51% (TurkStat via Anadolu)",
+                "source": "Anadolu Agency",
+                "year": "2025",
+                "url": "https://www.aa.com.tr/en/economy/turkiyes-year-end-annual-inflation-eases-to-3089-/3789877",
+                "confidence": "high"
+              },
+              {
+                "claim": "Official 2024 year-end inflation about 44%; widespread concern about reliability of Turkish data",
+                "source": "bne IntelliNews",
+                "year": "2025",
+                "url": "https://www.intellinews.com/turkey-releases-official-end-2025-inflation-at-31-y-y-in-line-with-guidance-418229/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "FX deposits up USD 50bn in 2025 (188 to 238bn), gold USD 31bn of it; KKM balance down USD 29bn to below USD 4bn",
+                "source": "Central Bank of Turkey blog (fetched)",
+                "year": "2025",
+                "url": "https://tcmbblog.org/wps/wcm/connect/blog/en/main+menu/analyses/recent+developments+in+foreign+currency+deposits",
+                "confidence": "high"
+              },
+              {
+                "claim": "Gold about 11% of bank deposits at end-Q3 2025 (from about 8%); household survey: gold top pick at 41.8%, property 36.5%, time deposits 7.2%, FX 4.4%",
+                "source": "Medium post citing BDDK, as summarised by search; TCMB survey also summarised",
+                "year": "2025",
+                "url": "https://moneymetalsexchange.medium.com/gold-deposit-accounts-surge-in-turkey-as-people-try-to-cope-with-runaway-inflation-8bdcd2c52871",
+                "confidence": "low"
+              },
+              {
+                "claim": "Gold under the pillow: TCMB USD 311bn (Q3 2024 data); QNB about 3,100 t / USD 363bn; energy minister USD 500bn; central bank governor about USD 600bn; wide range, no official census",
+                "source": "TCMB Inflation Report 2025-I and Turkish press",
+                "year": "2025",
+                "url": "https://www.tcmb.gov.tr/wps/wcm/connect/2021974c-75f5-4c0d-82d7-d2e6dfd2d398/Kutu_2.5_25_i..pdf?MOD=AJPERES&CACHEID=ROOTWORKSPACE-2021974c-75f5-4c0d-82d7-d2e6dfd2d398-pjvuQX5",
+                "confidence": "medium"
+              },
+              {
+                "claim": "World Gold Council: Turkey jewellery demand 2025 fell 20% to 32.8 t and investment demand fell 37% to 71.1 t on high prices and local premiums",
+                "source": "Forbes Turkiye / Ekonomim summaries of WGC",
+                "year": "2025",
+                "url": "https://www.forbes.com.tr/para-yatirim/dunya-altin-konseyi-turkiye-de-altin-talebi-dustu-merkez-bankasi-alima-devam-etti",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Argentina: INDEC estimates USD 218bn-279bn held outside the financial system end-2025 (sources disagree); about 48.5% of financial assets",
+                "source": "BAE Negocios / La Nacion / Bloomberg Linea",
+                "year": "2025",
+                "url": "https://www.baenegocios.com/economia/el-indec-estimo-que-los-argentinos-guardaron-usd-254-898-millones-fuera-del-sistema-bancario/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "India household gold about 25,000 t (HSBC) to 31,000 t; gold loans 11.1% of retail credit Dec 2025 vs 5.9% Mar 2022",
+                "source": "Business Standard (HSBC) and Substack analyses",
+                "year": "2025",
+                "url": "https://www.business-standard.com/finance/news/india-s-household-gold-holdings-surpass-reserves-of-top-10-central-banks-125032801144_1.html",
+                "confidence": "medium"
+              }
+            ]
+          },
+          {
+            "name": "Rotating savings circles (altin gunu, tanda, arisan, chit fund, gameya, ajo/esusu, paluwagan): forced saving plus social trust",
+            "plain_description": "Friends or relatives each pay a fixed sum on a schedule and take turns collecting the whole pot. It works as a savings discipline, an interest-free loan and a social event at once. It is one of the most widespread informal money systems in the world.",
+            "who": "Women especially, in Turkey (altin gunu, typically 8-15 people), Mexico, Indonesia, India, Egypt, Nigeria, Kenya, the Philippines, diaspora communities and others.",
+            "scale": "No authoritative global count. A savings-groups council (WSCC) estimates about 850 million participants and USD 1.5tn a year, but explains no method (low confidence). The WEF cites Findex 2025 for 500 million people saving and repaying through informal groups (second-hand, page not opened). Mexico ENIF 2024: 36.6% of adults saved only informally and 8.2% only formally. Among informal savers, 74% keep cash at home and 22% use tandas, but another outlet gives 18%, and the denominators are unclear. Egypt: an AUC study (2018) found 43% of savers or Egyptians in gameyas, with the base unclear. India (CMIE, Sept 2023): 14% of households had a chit fund account and 11% were in a savings group. Indonesia: a Jakpat-style survey of 941 women aged 23-45 found 46.87% join arisan (a small non-representative sample). Turkey: I found no national participation figure, only small studies on group sizes.",
+            "frequency": "Monthly or weekly contribution and payout. Meetings are often monthly. This is a periodic ritual, not a daily one.",
+            "universality": "Very high. It appears on every inhabited continent and across religions and ethnicities. Its core need is cheap, trusted forced saving.",
+            "money_angle": "Pooling and paying out other people's money is regulated. Egypt requires central-bank authorisation. India requires chit-fund registration. Turkey's rules for pooled funds would need legal advice. Licence-free version: an organiser tool (schedule, reminders, ledger, turn order, proof-of-payment notes) where money moves outside the app via bank transfer or cash. Monetise through subscription or tiers by group size, as Kenyan chama apps do.",
+            "current_workarounds": "WhatsApp groups, notebooks, gold coins as the pot, Instagram or Telegram organisers.",
+            "why_existing_solutions_fail": "Weak or no recourse when a member defaults or the organiser disappears. There are no records. In India low-value chits have left the registered market (Dvara Research). Digital operators charge fees and add legal contracts, which some commentators say removes the free trust that made the ritual work.",
+            "evidence": [
+              {
+                "claim": "WSCC estimates about 850m ROSCA participants and USD 1.5tn annual flows; no authoritative count exists because most are informal",
+                "source": "Search summary of WSCC page (method not shown)",
+                "year": "undated",
+                "url": "https://wsccouncil.org/savings-clubs/roscas",
+                "confidence": "low"
+              },
+              {
+                "claim": "WEF citing Findex 2025: 500 million people already save and repay through informal groups; twice as many adults borrow informally as from banks in LMICs",
+                "source": "World Economic Forum (page returned 403; read via search summary only)",
+                "year": "2026",
+                "url": "https://weforum.org/stories/2026/06/informal-economies-solutions-recognition",
+                "confidence": "low"
+              },
+              {
+                "claim": "Mexico ENIF 2024: 36.6% saved only informally vs 8.2% only formally; tandas reported as 22% or 18% of informal savers depending on outlet",
+                "source": "INEGI ENIF 2024 and press summaries",
+                "year": "2024",
+                "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enif/ENIF2024_RR.pdf",
+                "confidence": "medium"
+              },
+              {
+                "claim": "India: 14% of households held a chit fund account and 11% were in a savings group (Sept 2023); chit accounts declining; low-value schemes left the registered market",
+                "source": "Dvara Research (CMIE data)",
+                "year": "2023",
+                "url": "https://dvararesearch.com/chit-fund-research-the-way-forward/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Typical altin gunu group is 8-15 people; no national Turkish participation figure found",
+                "source": "Academic studies and dostpara.app via search",
+                "year": "various",
+                "url": "https://dergipark.org.tr/tr/download/article-file/2275809",
+                "confidence": "low"
+              },
+              {
+                "claim": "Egypt: 43% in gameyas (AUC 2018, base unclear)",
+                "source": "Egyptian Streets / Channels TV",
+                "year": "2018 study, 2025 article",
+                "url": "https://egyptianstreets.com/2025/11/23/el-gameya-remains-a-financial-lifeline-for-many-egyptians/",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "Digital ROSCA apps: the proof that the ritual can be digitised, and where it is still hard",
+            "plain_description": "Startups turn the savings circle into an app with guaranteed payouts and reminders. Egypt is the leading example.",
+            "who": "Egyptian and North African savers (MoneyFellows, ElGameya), Nigerian ajo users (WeSpare, 2026), Kenyan chama users, Indian chit users (myPaisaa).",
+            "scale": "MoneyFellows (Egypt): raised USD 13m pre-Series C in May 2025, over USD 60m raised in total, about 8.5m users, and USD 1.5bn in transactions (company claims). ElGameya: seven-figure round, about 1m registered users, 50% monthly growth (company claim). Kenya: ChamaGo claims 200,000+ members (vendor claim). India myPaisaa claims over Rs 600 crore committed (promotional). Nigeria: about 14.6m adults rely on ajo/esusu (conflicting attribution, unverified).",
+            "frequency": "Monthly or weekly contributions. Daily opening is not documented.",
+            "universality": "Medium to high. The model works wherever trust in the informal group is the main friction.",
+            "money_angle": "Regulated in Egypt and similar markets. MoneyFellows says it is regulated by the Central Bank of Egypt and works with Banque Misr. Competing as a payment or guarantee operator needs licences or a bank partner. Without a licence, the tool-only approach in the item above is the way in.",
+            "current_workarounds": "See the previous item.",
+            "why_existing_solutions_fail": "Defaults on early payout slots are the key risk. MoneyFellows says unfilled slots stay under 10% and new users usually cannot take early slots, but I found no audited default rate. Local trust varies by country, and each market needs its own regulation, language and rail.",
+            "evidence": [
+              {
+                "claim": "MoneyFellows USD 13m pre-Series C, USD 60m+ total, 8.5m users, 350+ partners (May 2025)",
+                "source": "Fintech trade press",
+                "year": "2025",
+                "url": "https://meatechwatch.com/2025/05/06/moneyfellows-raises-13-million-to-expand-digital-rosca-model-across-africa-and-beyond/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "ElGameya about 1m registered users, 50% MoM growth, seven-figure round",
+                "source": "Launch Base Africa / Fintech Global",
+                "year": "2025",
+                "url": "https://launchbaseafrica.com/2025/05/20/after-moneyfellows-elgameya-joins-egypts-digital-rosca-funding-rush/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "MoneyFellows says unfilled ROSCA slots stay under 10%; no independent default audit found; earlier payout slots carry higher default risk",
+                "source": "Axios-linked / 500 Global / commentary",
+                "year": "2025",
+                "url": "https://500.co/content/egypt-s-money-fellows-uses-an-old-school-lending-tool-to-drive-fintech-innovation",
+                "confidence": "low"
+              },
+              {
+                "claim": "Nigeria: new digital ajo platform WeSpare launched Nov 2026; about 14.6m adults rely on ajo/esusu (attribution conflicting)",
+                "source": "Vanguard / Economy Actually",
+                "year": "2026",
+                "url": "https://www.vanguardngr.com/2026/11/wespare-launches-digital-ajo-platform-in-nigeria-guarantees-payouts/",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "Fraud and no recourse inside group-money schemes",
+            "plain_description": "Savings circles and gold days run on WhatsApp or Instagram. The organiser can disappear with the pot, or the circle can be a Ponzi scheme dressed as an arisan, and victims have no records to prove anything.",
+            "who": "Mostly women in Indonesia and similar markets. Turkey is expected to have the same pattern, but I found no case data.",
+            "scale": "Indonesia 2025: a Malang case saw about 350 of 500 WhatsApp-group members defrauded, around Rp 6bn lost. Jakarta Ponzi-style arisan: 85 victims, a 425-member group. Kediri: Rp 5bn lost. The national fraud centre IASC had 128,281 fraud reports, 208,333 accounts reported and Rp 2.6tn reported losses by 23 May 2025 (all digital fraud, not only arisan). OJK warns that illegal online arisan targets housewives and young people. Turkey: the search for altin gunu fraud found no direct results. Related fake-gold-investment scams exist.",
+            "frequency": "Case reports weekly in the Indonesian press.",
+            "universality": "Medium to high wherever groups run on trust and chat apps.",
+            "money_angle": "Trust-and-verification tooling has value: identity checks, payment proofs, organiser reputation, transparent ledgers. It must not take custody of funds. Trust and safety is the selling point, not a cost.",
+            "current_workarounds": "Only join people you know, screenshots of transfers.",
+            "why_existing_solutions_fail": "Chat apps have no ledger or identity. Police reports come too late and the sums are small relative to the cost of pursuing them.",
+            "evidence": [
+              {
+                "claim": "2025 Indonesian cases: Malang 350 victims about Rp 6bn; Jakarta Ponzi arisan 85 victims; Kediri Rp 5bn; IASC 128,281 fraud reports and Rp 2.6tn losses by 23 May 2025; OJK warning",
+                "source": "Metro TV / Kompas / Bisnis.com via search",
+                "year": "2025",
+                "url": "https://finansial.bisnis.com/read/20250531/90/1881332/ojk-minta-masyarakat-waspadai-arisan-online-ilegal-sasar-ibu-rumah-tangga-kaum-muda",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Turkey: no altin gunu fraud dataset found; only general gold-related social-media scams (sell your gold and buy shares, half-price gold ads)",
+                "source": "Haber Hurriyeti / Turkiye Gazetesi via search",
+                "year": "2025",
+                "url": "https://www.turkiyegazetesi.com.tr/ekonomi/dolandiricilarin-yeni-oyunu-altinda-yari-fiyat-tuzagi-1786749",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "Sending money to family at home and abroad",
+            "plain_description": "Migrants and urban workers regularly send money to relatives. It is a ritual of obligation and love. Banks charge a lot for it.",
+            "who": "Migrants and recipients, with India, Mexico, the Philippines, Egypt and Pakistan the largest recipients. Turkey is more a receiving and diaspora market.",
+            "scale": "Officially recorded remittances to low- and middle-income countries were about USD 685bn in 2024, up 5.8% (World Bank). India received about USD 129bn and Mexico about USD 68bn (secondary aggregators). Average cost of sending USD 200 was 6.36% in Q3 2025, bank transfers 14.99% and digital-only providers 3.54% (World Bank Remittance Prices Worldwide issue 54, via aggregator).",
+            "frequency": "Monthly typical, with spikes at festivals (Eid, Lunar New Year).",
+            "universality": "High. Roughly one in nine people lives in a remittance-linked household (my inference from the volumes, not a sourced figure).",
+            "money_angle": "Money transmission is licensed, so the practical route is a front-end or comparison layer in partnership with licensed remitters, or an affiliate fee. A comparison tool is licence-free.",
+            "current_workarounds": "Western Union and money-transfer shops, bank wires, hawala, crypto stablecoins for some corridors.",
+            "why_existing_solutions_fail": "Costs are still above the 3% UN target. Corridors and apps differ widely. Hidden FX margins make comparison hard.",
+            "evidence": [
+              {
+                "claim": "Recorded remittances to LMICs about USD 685bn in 2024 (+5.8%); India USD 129bn, Mexico USD 68bn; global average cost of USD 200 transfer 6.36% (Q3 2025), banks 14.99%, digital 3.54%",
+                "source": "Aggregators citing World Bank (not opened directly)",
+                "year": "2024-2025",
+                "url": "https://bankverse.ch/cross-border-money-statistics/",
+                "confidence": "medium"
+              }
+            ]
+          },
+          {
+            "name": "Saving tiny amounts daily into gold (micro-savings habit)",
+            "plain_description": "People who cannot save a lump sum put a small amount away every day, often in gold, because gold feels safe and familiar. The app makes the decision disappear.",
+            "who": "Young and lower-income Indians first. The pattern is relevant to Turkey, where gold is the culture's saving language.",
+            "scale": "Jar (India): about 35 million users, daily plans from Rs 10, run on UPI Autopay, profitable for two quarters in 2025 and FY25 operating revenue about Rs 208 crore on the old basis (company-reported; the site claims a higher user count). Retention is described as the hard part. On Nov 8, 2025 SEBI said digital gold sits outside its remit, and one analysis reports withdrawals rose sharply.",
+            "frequency": "Daily deposit, but automatic. The user does not need to open the app.",
+            "universality": "Medium. Needs low-friction rails (UPI in India). Turkey has FAST and bank gold accounts, but I did not research equivalent rails.",
+            "money_angle": "A gold product is a regulated activity. Licensed partners are required, and the Indian regulatory shock shows the risk. Licence-free: savings-goal and streak tracking plus partner referral.",
+            "current_workarounds": "Coin jars, buying a gram or quarter coin when cash allows, bank gold accounts.",
+            "why_existing_solutions_fail": "Auto-saving removes the need to open the app, which hurts daily engagement. Regulatory status of digital gold is unclear in some markets.",
+            "evidence": [
+              {
+                "claim": "Jar: 35m+ users, daily saving from Rs 10, FY25 operating revenue Rs 208 crore on old basis, profitable two quarters; SEBI Nov 2025 said digital gold is outside its remit",
+                "source": "Business Standard and Substack analyses",
+                "year": "2025",
+                "url": "https://www.business-standard.com/companies/news/jar-fy25-results-revenue-surges-profitability-gold-savings-125091900587_1.html",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Retention is the hard part for Jar despite tiny tickets",
+                "source": "Whitespacee Substack",
+                "year": "2025",
+                "url": "https://whitespacee.substack.com/p/the-98-problem-jar-made-saving-feel",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "Holding cash at home with no record or growth",
+            "plain_description": "Many adults keep savings as cash at home or on a friend's list because they distrust banks or are excluded. They cannot see, protect or grow it.",
+            "who": "Mexico, the Philippines, Argentina (dollars under the mattress), Turkey (gold under the pillow) and many Findex low-account economies.",
+            "scale": "Mexico ENIF 2024: 74% of informal savers keep money at home (secondary report). Philippines (older BSP survey, year not confirmed): 68.3% of savers keep savings at home. Philippines 2025: only 50% of adults have a formal account, down from 56% in 2021. Global: 1.3bn adults remain outside the formal financial system (Findex 2025).",
+            "frequency": "Continuous. It is a state, not an event.",
+            "universality": "High in lower-income economies. It overlaps with the gold item.",
+            "money_angle": "A record-keeping and goal tool is licence-free. A wallet is not.",
+            "current_workarounds": "Envelopes, coin jars, gold, trusted relatives.",
+            "why_existing_solutions_fail": "Bank accounts have fees, minimums and distrust. Cash at home loses value with inflation.",
+            "evidence": [
+              {
+                "claim": "Mexico ENIF 2024: 36.6% saved only informally; 74% of informal savers keep money at home",
+                "source": "INEGI ENIF 2024 via Diario Presente / Financera",
+                "year": "2024",
+                "url": "https://es-us.finanzas.yahoo.com/noticias/tandas-guardaditos-trucos-dominan-ahorro-141849711.html",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Philippines: 2025 BSP survey shows account ownership 50% (from 56%); older BSP survey: 68.3% of savers keep savings at home",
+                "source": "GMA / Inquirer / BSP via search",
+                "year": "2025",
+                "url": "https://www.gmanetwork.com/news/money/economy/984131/bsp-filipino-account-ownership-down-to-50-in-2025-household-access-up-to-85/story/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "1.3bn adults outside the formal financial system (Findex 2025)",
+                "source": "World Bank Findex 2025 via search",
+                "year": "2025",
+                "url": "https://www.worldbank.org/en/news/feature/2023/02/02/latest-global-findex-data-chart-10-years-of-progress-in-financial-inclusion",
+                "confidence": "medium"
+              }
+            ]
+          },
+          {
+            "name": "Crypto as an inflation hedge and a way to move value",
+            "plain_description": "In countries with weak currencies, people buy crypto both to speculate and to hold something that is not the lira. Turkey is a world leader by volume, though it is mainly speculative.",
+            "who": "Young urban adults in Turkey, Nigeria, India, Indonesia, Brazil and Argentina.",
+            "scale": "Chainalysis 2025 index: India 1, Brazil 5, Nigeria 6, Indonesia 7, Turkey 14, Argentina 20. Turkey is about USD 200bn in annual volume and Chainalysis calls it speculation-driven (altcoin trading rose and stablecoin trading fell in 2025). Turkish capital markets depository MKK (first release): about 5.6m investors have ever traded and about 3.2m are active. Industry guesses of 10-12m and a 22m claim conflict with MKK. A separate survey-based claim says crypto transactors rose from 27% (2024) to 31% (2025) (unverified).",
+            "frequency": "Traders check prices often, but I found no measured crypto app-open frequency. An unsourced '8-12 times a day' claim is unverified.",
+            "universality": "Medium. It is concentrated among under-40s, and its adoption is uneven by country.",
+            "money_angle": "Crypto custody and exchange are licensed under Law 7518 (CMB/SPK). A data, education and portfolio-view layer is licence-free. A licensed exchange could partner via affiliate.",
+            "current_workarounds": "Local exchanges (BtcTurk, Paribu and others), Binance P2P and Telegram groups.",
+            "why_existing_solutions_fail": "Volatility, scams and tax uncertainty. The user base is partly speculative and exposed to losses.",
+            "evidence": [
+              {
+                "claim": "Chainalysis 2025 index ranks: India 1, Brazil 5, Nigeria 6, Indonesia 7, Turkiye 14, Argentina 20 (fetched)",
+                "source": "Chainalysis",
+                "year": "2025",
+                "url": "https://www.chainalysis.com/blog/2025-global-crypto-adoption-index/",
+                "confidence": "high"
+              },
+              {
+                "claim": "Turkey about USD 200bn crypto volume; Chainalysis says speculation, not adoption; stablecoin share fell in 2025",
+                "source": "Cointelegraph reporting Chainalysis",
+                "year": "2025",
+                "url": "https://cointelegraph.com/news/turkey-s-200b-crypto-boom-is-built-on-speculation-not-adoption-chainalysis",
+                "confidence": "medium"
+              },
+              {
+                "claim": "MKK: about 5.6m crypto investors ever traded, about 3.2m active; industry estimates 10-12m",
+                "source": "T24 / Ekonomist via search (fetch failed)",
+                "year": "2025",
+                "url": "https://t24.com.tr/ekonomi/mkk-ilk-kez-acikladi-turkiyede-kripto-varlik-yatirimci-sayisi-56-milyona-ulasti,1336504",
+                "confidence": "medium"
+              }
+            ]
+          },
+          {
+            "name": "Young adults' income squeeze: side hustles and extra earning",
+            "plain_description": "Where prices rise faster than wages, young adults look for extra income. This is a need rather than a ritual, and its data is thin.",
+            "who": "Turkish under-30s; the same in Egypt, Nigeria and Argentina.",
+            "scale": "Turkey 2025: Youthall found 50.8% of job-seeking graduates live on 4,000 TL (about USD 97) a month or less, and about 77% of young adults live with parents. Habitat 2025: 67.9% of 18-29-year-olds earn 30,000 TL or less. I found no solid side-hustle share for Turkey, so the earning-side data is a gap.",
+            "frequency": "Continuous.",
+            "universality": "High in high-inflation, high-youth-unemployment economies.",
+            "money_angle": "Earning inside the app means labour-marketplace or ads economics (platform and tax rules) and is harder to do honestly. It is the weakest-evidenced of the items here.",
+            "current_workarounds": "Freelance platforms, gig apps, resale marketplaces, family help.",
+            "why_existing_solutions_fail": "Low pay and trust problems. No sourced data on which side hustles work.",
+            "evidence": [
+              {
+                "claim": "Youthall 2025: 50.8% of job-seeking graduates live on 4,000 TL (about USD 97) a month or less; about 77% of young adults live with parents",
+                "source": "Turkiye Today / P.A. Turkey",
+                "year": "2025",
+                "url": "https://www.turkiyetoday.com/business/half-of-young-job-seekers-in-turkiye-live-on-96-a-month-amid-rising-costs-report-3207231",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Habitat 2025: 67.9% of 18-29-year-olds earn 30,000 TL or less a month; about half are outside the workforce",
+                "source": "P.A. Turkey",
+                "year": "2025",
+                "url": "https://www.paturkey.com/news/2026/youth-employment-crisis-in-turkey-house-youth-despair-grows-29414/",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "Checking prices and portfolios compulsively (a daily habit that can be unhealthy)",
+            "plain_description": "Many people check gold, FX, stock and crypto prices often. This is the strongest existing daily-open behaviour around money, and also the riskiest if built on anxiety.",
+            "who": "Investors, especially under 30.",
+            "scale": "Survey claims: 49% of investors check performance once a day or more (Select/Dynata); Finder/Tastytrade: 26% daily and 17% several times a day, 31% weekly. By contrast Betterment's own data show 55% of customers log in less than once a week. E*TRADE (2020): 54% of under-30 investors check at least daily. The behavioural finance claim that frequent feedback lowers returns is cited from a QJE study but not verified. Turkey: doviz.com traffic estimates range from about 109,000 to 574,000 unique visitors a day (third-party, undated).",
+            "frequency": "Daily and multiple times a day for a quarter to a half of investors.",
+            "universality": "Medium to high among people who hold volatile assets.",
+            "money_angle": "Price information is licence-free and ad- or subscription-monetisable. It is also how to design healthy frequency: show real-rate context, not tick-by-tick noise.",
+            "current_workarounds": "doviz.com, Bigpara, Investing.com, Google, Telegram price channels.",
+            "why_existing_solutions_fail": "Price sites are ad-heavy and not personal. They do not connect to goals or real purchasing power.",
+            "evidence": [
+              {
+                "claim": "Select/Dynata: 49% check investments daily or more; Finder/Tastytrade: 26% daily, 17% several times a day; Betterment users: 55% log in less than weekly; E*TRADE 2020: 54% of under-30s check daily",
+                "source": "CNBC Select, Yahoo Finance, Benzinga via search",
+                "year": "2020-2024",
+                "url": "https://www.cnbc.com/select/how-often-should-you-check-your-investment-portfolio/",
+                "confidence": "low"
+              },
+              {
+                "claim": "doviz.com roughly 109k-574k daily unique visitors (third-party estimates), about 82% from Turkey",
+                "source": "Alestat / Ranksays (SimilarWeb-type estimates)",
+                "year": "2024",
+                "url": "http://alestat.com/www,doviz.com.html",
+                "confidence": "low"
+              }
+            ]
+          },
+          {
+            "name": "Payments and P2P transfers as the real daily money habit",
+            "plain_description": "The only money behaviour I found that is truly daily at national scale is instant payments. Brazil's Pix shows that when paying is quick and social, people use it dozens of times a month.",
+            "who": "Brazil (Pix); the model repeats with UPI in India. Turkey has FAST, not researched here.",
+            "scale": "Brazil: 63% of Brazilians used Pix at least once a month in 2024, with an average 32 transactions per user per month (FGV). Febraban counts over 60m people with 30+ Pix transactions a month (2024). Another outlet says 70m near-daily users at end-2025 and Pix about 80bn transactions in 2025 (+25%). Sources conflict on the totals. Nubank: monthly activity rate 83.2% in Q1 2025 and 83% in Q4 2025 (company reports), with no daily figure disclosed.",
+            "frequency": "Daily for heavy users.",
+            "universality": "High where instant rails exist.",
+            "money_angle": "Payments are licensed, and incumbents (banks, Pix, UPI, Nubank) own the habit. A new app cannot easily win here without a licence or bank partner.",
+            "current_workarounds": "Bank apps, cash, QR codes.",
+            "why_existing_solutions_fail": "They mostly do not fail, which is the lesson: the daily habit already has a strong owner.",
+            "evidence": [
+              {
+                "claim": "Pix: 63% of Brazilians used it monthly in 2024; 32 transactions per user per month (FGV)",
+                "source": "Tiinside reporting FGV",
+                "year": "2024",
+                "url": "https://tiinside.com.br/en/12/03/2025/in-2024--63%25-of-Brazilians-used-Pix-at-least-once-a-month/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Febraban: 60m+ people make at least 30 Pix a month",
+                "source": "Canaltech",
+                "year": "2024",
+                "url": "https://canaltech.com.br/mercado/60-milhoes-de-pessoas-fazem-pelo-menos-30-pix-por-mes-revela-febraban/",
+                "confidence": "medium"
+              },
+              {
+                "claim": "Nubank monthly activity rate 83.2% (Q1 2025) and 83% (Q4 2025); no daily metric published",
+                "source": "Nu Holdings results",
+                "year": "2025",
+                "url": "https://international.nubank.com.br/company/nu-holdings-ltd-reports-fourth-quarter-and-full-year-2025-financial-results/",
+                "confidence": "high"
+              }
+            ]
+          },
+          {
+            "name": "Gifting money and gold at weddings, festivals and rites of passage",
+            "plain_description": "Giving cash or gold at weddings, births and festivals (quarter gold in Turkey, Lunar New Year red envelopes, Eid money) is a universal ritual. It is a social obligation with little digital support or record.",
+            "who": "Turkey (wedding gold), China and diaspora (hongbao), Muslim world (Eid), India (wedding gold).",
+            "scale": "WeChat users sent about 46-47bn digital red packets in the Lunar New Year period in 2017 (old). I found no 2025 figure, and nothing quantifying Turkish wedding gold gifts. Turkish jewellery demand was 32.8 t in 2025 (-20%), which includes but does not isolate wedding gifting.",
+            "frequency": "A few times a year, with seasonal peaks.",
+            "universality": "High across cultures, but gift data is thin.",
+            "money_angle": "Low evidence and likely needs payment licences for cash. A reminder and registry of gifts given and received (so you reciprocate correctly) is licence-free.",
+            "current_workarounds": "Notebooks, memory, WeChat/Alipay red packets.",
+            "why_existing_solutions_fail": "No shared record of reciprocity. Digital red packets have been dominated by Tencent and Ant.",
+            "evidence": [
+              {
+                "claim": "WeChat users sent about 46bn digital red packets over Lunar New Year (Xinhua via Tech Wire Asia), 47bn in 2017 (Tencent); no 2025 total found",
+                "source": "Tech Wire Asia / SCMP",
+                "year": "2017",
+                "url": "https://techwireasia.com/?p=153673",
+                "confidence": "low"
+              },
+              {
+                "claim": "Turkey jewellery gold demand 32.8 t in 2025 (-20%); wedding-gift share not found",
+                "source": "Forbes Turkiye / WGC summary",
+                "year": "2025",
+                "url": "https://www.forbes.com.tr/para-yatirim/dunya-altin-konseyi-turkiye-de-altin-talebi-dustu-merkez-bankasi-alima-devam-etti",
+                "confidence": "low"
+              }
+            ]
+          }
+        ],
+        "cross_cutting_insights": [
+          "Frequency reality check: finance apps rarely get several opens a day. Adjust 2025 puts finance apps at 1.48 sessions per user on day 0, day-1 retention 12%, day-7 6% and day-30 2% (other sources 4.5-6% for day 30). UXCam's UK 2025 benchmark has a median 4 sessions per user per month and 6.09+ for the top quartile. The founder's 'several times a day' target is far above the finance-app norm. Source: https://ppc.land/adjusts-2026-mobile-app-report-finance-sessions-up-21-gaming-cpi-jumps-30/ and https://uxcam.com/blog/uk-finance-app-benchmarks/",
+          "Habit leaders are not savings apps. Duolingo had a DAU/MAU of about 37% in Q2 2025 and over 10m users on 365-day streaks (PocketGamer, Feb 2026), driven by streaks and a daily task (https://www.pocketgamer.biz/more-than-10-million-duolingo-users-have-a-365-day-streak). Brazil's Pix reaches 32 transactions per user per month, driven by a payment need. Nubank reaches 83% monthly activity. Daily habits come from a daily job to be done (pay, learn, check a price), not from the existence of money features.",
+          "Every ROSCA-style ritual is weekly or monthly, with a social deadline (your turn, someone's payout). That is a strong retention mechanism, but it creates monthly spikes, not daily opens. To add a daily loop you need a second layer, such as live gold and FX prices, group progress updates or streaks. Social apps' day-30 retention median is about 12% versus 4% for all apps (UXCam compilation of AppsFlyer, Adjust and data.ai figures; vendor-compiled, directional only).",
+          "The same few pains recur in every country: no trusted way to borrow, savings that inflation eats, no record of who paid whom, and costly transfers. The universal pain is 'trust plus records', not 'access to assets'. Gold, FX and crypto are the asset layer. The trust ledger is the social layer that people already use daily in WhatsApp groups.",
+          "Licensing is the fault line. Anything that holds, pools, lends or exchanges money (ROSCA payouts, gold custody, remittance, crypto) is regulated in Turkey, Egypt, India and elsewhere. Anything that records, reminds, informs and compares is not. The evidence supports starting with an information, ledger and organiser layer and adding licensed partners later. Examples of regulatory risk: SEBI's Nov 2025 digital-gold statement and Turkey's Law 7518 for crypto.",
+          "Healthy versus unhealthy checking: 17-26% of investors check several times a day or daily, and research cited by Betterment links frequent feedback to lower returns (unverified at the original). Frequent opens built on price anxiety are the gambling-adjacent pattern the founder wants to avoid. Safer daily hooks: real-rate (inflation-adjusted) view of savings, group progress, streaks for saving or learning, and a once-a-day digest.",
+          "Turkey is a strong first market for the gold-and-inflation pain: inflation averaged 58.51% in 2024 and 34.88% in 2025, households choose gold first (41.8% in the central bank survey), and estimates of gold outside banks run USD 311-600bn. But demand is price-sensitive: WGC shows 2025 jewellery demand down 20% and investment demand down 37% when gold prices jumped. Android is roughly 74-77% of mobile in Turkey (StatCounter, 2026 pages), which supports an Android-first launch.",
+          "Comparators: Turkey (gold and FX plus rising crypto), Argentina (dollars outside banks, about USD 218-279bn), India (gold 25,000-31,000 t, chit funds, daily micro-gold via Jar) and Egypt (gameya and funded digital ROSCAs). Egypt's MoneyFellows (8.5m users) is the best evidence that a ritual can be digitised at scale, but its user numbers are company-claimed and its regulation and bank partner are part of the model.",
+          "Data confidence: most national participation numbers for ROSCAs are not authoritative, and conflicting estimates are the norm. Treat the 850m and 500m figures as order-of-magnitude. Primary documents I could not open: the Findex 2025 report, the Dvara chit fund PDF, and the TCMB Financial Stability Report (compressed PDFs)."
+        ]
+      },
+      "C": {
+        "successes": [
+          {
+            "name": "Nubank (Nu Holdings)",
+            "category": "Neobank / emerging-market super app",
+            "what_it_does": "Fee-free card, account and savings in Brazil, Mexico, Colombia; now a licensed bank in Mexico (Q3 2026).",
+            "metrics": "Q3 2026: 143M customers (about 120M Brazil, 16.6M Mexico, 6.1M Colombia); monthly activity rate 83.6%; ARPAC about US$18/month; gross revenue $6.3B in the quarter (per CEO post); efficiency ratio 19%. FY2025 revenue about $16.3B (+45%) per secondary sources.",
+            "why_it_works": "Very low cost-to-serve, deposits as cheap funding, then lending and cross-sell to a base that opens the app almost every month. Licensed as a bank, not a partner front-end.",
+            "url": "https://www.businesswire.com/news/home/20261112222106/en/Nu-Holdings-Ltd.-Reports-Third-Quarter-2026-Financial-Results"
+          },
+          {
+            "name": "Revolut",
+            "category": "Neobank / FX / crypto / multi-currency super app",
+            "what_it_does": "Multi-currency accounts, FX, card spending, crypto, stocks, commodities; MiCA licence from CySEC in Oct 2025.",
+            "metrics": "2025: about $6B revenue (+46%), about $2.3B pre-tax profit, 68.3M retail customers (per secondary reports of the annual report published 24 Mar 2026; not opened at primary source).",
+            "why_it_works": "Many products on one daily-use card and account. It grew by adding licences (bank, MiCA) after traction, not before.",
+            "url": "https://www.readsignal.io/article/revolut-50m-users-never-won-a-market-growth-strategy"
+          },
+          {
+            "name": "Wise",
+            "category": "Cross-border money / FX",
+            "what_it_does": "Transparent low-fee international transfers and multi-currency account; also sells infrastructure (Wise Platform) to banks and apps.",
+            "metrics": "FY26 (year to 31 Mar 2026): 18.9M active customers (+21%), cross-border volume $243.5B (+31%), net revenue $2.50B (+19%), pre-tax income $660M, take rate 0.52% (down from 0.58%), customer holdings $39B. Primary listing moved to Nasdaq May 2026.",
+            "why_it_works": "Price transparency and lowering take rate in a verifiable way gives word-of-mouth growth. It is an example that a licensed payments firm can build a partner business too.",
+            "url": "https://owners.wise.com/news-releases/news-release-details/wise-group-plc-reports-full-year-2026-financial-results"
+          },
+          {
+            "name": "Cash App (Block)",
+            "category": "Social payments / bitcoin / consumer lending",
+            "what_it_does": "P2P payments, card, bitcoin buy/sell, Cash App Borrow and other financial solutions.",
+            "metrics": "Q3 2026: Cash App gross profit about $2.07B (+27% YoY); 60M monthly transacting actives (+4%); bitcoin gross profit -50% after Block cut bitcoin fees; Financial Solutions gross profit +32% (lending). FY2026 Block gross profit guidance $12.626B.",
+            "why_it_works": "Daily P2P habit funds cross-sell, and lending now earns more than bitcoin. Bitcoin is a low-margin feature, not the engine.",
+            "url": "https://www.sec.gov/Archives/edgar/data/0001512673/000162828026069524/xyz-20260930.htm"
+          },
+          {
+            "name": "Jar (India)",
+            "category": "Daily micro-saving in gold",
+            "what_it_does": "Round-ups and daily auto-savings into digital gold; distributes gold also via PhonePe.",
+            "metrics": "FY25 (to Mar 2025): operating revenue INR 208 crore, 35M+ registered users, profitable after tax for two consecutive quarters (CEO via TechCrunch, Sep 2025). Reports of larger gross 'revenue' figures reflect gold sold as principal, not earnings. Caveat: SEBI warned on 8 Nov 2025 against unregulated digital gold (Jar named by Groww's write-up) and withdrawals rose.",
+            "why_it_works": "Turns a culturally trusted habit (gold) into a tiny daily action. The risk is regulatory: product sat outside a regulator's framework.",
+            "url": "https://techcrunch.com/2025/09/18/indian-fintech-jar-turns-profitable-by-helping-millions-save-in-gold/"
+          },
+          {
+            "name": "MoneyFellows (Egypt)",
+            "category": "Digital ROSCA / savings circles",
+            "what_it_does": "Runs digital rotating savings groups, fills unfilled slots with working capital.",
+            "metrics": "2022: Series B $31M, 4.5M+ registered users. June 2025: $13M pre-Series C, total funding just over $60M; company says only 7-8% of slots need its working capital. No current active-user count found.",
+            "why_it_works": "Formalises a trusted offline habit; the company underwrites small gaps rather than holding a bank balance as the product.",
+            "url": "https://finance.yahoo.com/news/moneyfellows-raises-13m-group-savings-060500771.html"
+          },
+          {
+            "name": "Dave and Chime",
+            "category": "US consumer fintech with subscription and interchange",
+            "what_it_does": "Small-cash advance (Dave), no-fee banking and SpotMe overdraft (Chime), via partner banks.",
+            "metrics": "Dave: ARPU $200 in Q2 2025 (+42%), subscription fee rise $1 to $3 in June 2025 reported without materially hurting conversion or retention (10-K). Chime: ARPU $251 on 8.6M active members (S-1 analysis, Mar 2025).",
+            "why_it_works": "Partner-bank model, cheap service for an underserved paycheck-to-paycheck user with a recurring need.",
+            "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526085370/dave-20251231.htm"
+          },
+          {
+            "name": "Kalshi / Polymarket (prediction markets)",
+            "category": "Prediction markets",
+            "what_it_does": "Event contracts on sports, politics, economics.",
+            "metrics": "Secondary trackers only: Kalshi reported $98B October 2026 volume vs Polymarket US $14.8B; Kalshi valuation $22B (May 2026 round) to $40B (reported Oct 2026, unverified). CFTC vs state litigation ongoing with split courts.",
+            "why_it_works": "Fast growth driven by sports betting-like demand. Not a fit for a healthy-habit, licence-free start: heavy regulatory and gambling-adjacent exposure. Low confidence on numbers.",
+            "url": "https://explodingtopics.com/blog/kalshi-polymarket"
+          }
+        ],
+        "failures": [
+          {
+            "name": "Axie Infinity and StepN (play-to-earn)",
+            "what_happened": "Axie peaked at about 2.5-2.7M daily users in Nov 2021, lost 45% by Mar 2022 (Ronin hack added), and estimates for 2026 are about 88-99K. StepN reportedly fell from 700K+ monthly users (May 2022) to about 46K nine months later. Both depended on new entrants and token price.",
+            "lesson": "Earnings-first design where payouts come from new entrants collapses when growth stops. Do not make 'earn' the core loop funded by token inflation.",
+            "url": "https://beincrypto.com/axie-infinity-daily-active-users-drop-45-2021-peak/"
+          },
+          {
+            "name": "Synapse (BaaS middleware) and Evolve Bank",
+            "what_happened": "Synapse filed Chapter 11 in April 2024; reported shortfall up to $95M and about $265M deposits frozen for 100K+ people. Fed issued cease-and-desist to Evolve in June 2024.",
+            "lesson": "If you build on a BaaS partner, keep your own ledger reconciled, use a sponsor bank with direct customer-fund access, and avoid single-partner dependency.",
+            "url": "https://sdk.finance/blog/top-banking-as-a-service-companies/"
+          },
+          {
+            "name": "Papara (Turkey)",
+            "what_happened": "Placed under TMSF trusteeship in May 2025 with daily limits, central bank revoked its e-money licence around 30 Oct 2025 amid an illegal-betting money laundering probe. One 2026 guide says the revocation was later lifted and the group sold to Turkiye Emlak Katilim in April 2026; unverified.",
+            "lesson": "In Turkey, payment licences can be removed fast; any wallet-like product that facilitates betting flows invites AML action. Use licensed banks as partners and screen flows.",
+            "url": "https://www.turkishminute.com/2025/10/31/turkeys-central-bank-revokes-fintech-company-paparas-license-amid-illegal-betting-probe/"
+          },
+          {
+            "name": "Unregulated digital gold in India",
+            "what_happened": "SEBI cautioned on 8 Nov 2025 that digital gold sold by platforms falls outside its framework without investor protection; Business Standard reported a surge in withdrawals.",
+            "lesson": "Gold-saving apps can be popular yet hit by a regulator reclassification. In Turkey, a digital precious-metal tebligi took effect 29 Jul 2026 requiring Treasury opinion for trading on Borsa Istanbul, so build on licensed venues.",
+            "url": "https://www.business-standard.com/amp/markets/commodities/digital-gold-fintechs-face-scrutiny-amid-sebi-warning-125111101962_1.html"
+          },
+          {
+            "name": "Reward/earn apps (Mistplay, Freecash style)",
+            "what_happened": "Recurring complaints about account suspensions, ID checks before cash-out, unpaid milestones and redemption caps ($550/year at Mistplay). One unsourced-method analysis claims about a third of sampled reviews describe payout problems. Only affiliate and Trustpilot evidence, low confidence.",
+            "lesson": "Trust is the product: unclear cash-out rules and fraud-driven bans destroy retention and invite Play-policy scrutiny of misleading 'earn money' claims.",
+            "url": "https://www.finder.com/make-money-online/mistplay-review"
+          }
+        ],
+        "monetization_benchmarks": [
+          {
+            "model": "Neobank ARPU",
+            "benchmark": "Nubank ARPAC about $18 per active customer per month (about $216/yr), Q3 2026. Chime ARPU $251/yr on 8.6M actives (S-1, Mar 2025). Dave ARPU $200 (Q2 2025, +42%). Revolut about $6B revenue / 68.3M customers is about $88 per customer per year (my arithmetic on secondary figures).",
+            "year": "2025-2026",
+            "url": "https://www.businesswire.com/news/home/20261112222106/en/Nu-Holdings-Ltd.-Reports-Third-Quarter-2026-Financial-Results"
+          },
+          {
+            "model": "Cross-border / FX take rate",
+            "benchmark": "Wise take rate 0.52% on $243.5B volume in FY26 (0.58% prior year); net revenue $2.50B.",
+            "year": "2026",
+            "url": "https://owners.wise.com/news-releases/news-release-details/wise-group-plc-reports-full-year-2026-financial-results"
+          },
+          {
+            "model": "Crypto brokerage take rate",
+            "benchmark": "Estimates vary widely and are secondary: Robinhood crypto about 0.33-0.50%, Coinbase retail about 1.4% (my arithmetic from Q3 2025 figures). Cash App cut bitcoin fees and its bitcoin gross profit fell 50% in Q3 2026. Coinbase 2025 revenue $6.9B, Robinhood $4.5B.",
+            "year": "2025-2026",
+            "url": "https://insights4vc.substack.com/p/coinbase-robinhood-financial-performance"
+          },
+          {
+            "model": "Subscription conversion (all categories)",
+            "benchmark": "RevenueCat: hard paywall median Day-35 conversion about 10.7-12.1% (figures conflict across the report and commentary) vs freemium 2.1%; annual-plan year-one retention about 27-28%, monthly about 8-9%. Not finance-specific.",
+            "year": "2025-2026",
+            "url": "https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026"
+          },
+          {
+            "model": "Subscription fee price test",
+            "benchmark": "Dave raised new-member fee from $1 to $3 in June 2025; 10-K says conversion and retention not materially hurt.",
+            "year": "2025",
+            "url": "https://www.sec.gov/Archives/edgar/data/1841408/000119312526085370/dave-20251231.htm"
+          },
+          {
+            "model": "Digital gold savings",
+            "benchmark": "Jar operating revenue INR 208 crore on 35M+ registered users for FY25 (about INR 6 per registered user per year, my arithmetic; low confidence since registered not active users).",
+            "year": "2025",
+            "url": "https://bharatfast.com/english/start-up/jar-records-%E2%82%B9208-cr-revenue-in-fy25-turns-profitable-in-second-half/28986/"
+          },
+          {
+            "model": "Remittance/ROSCA working capital",
+            "benchmark": "MoneyFellows: only 7-8% of slots need company working capital, implying float risk is small relative to group volume.",
+            "year": "2025",
+            "url": "https://finance.yahoo.com/news/moneyfellows-raises-13m-group-savings-060500771.html"
+          },
+          {
+            "model": "Not found",
+            "benchmark": "No solid sourced figures found for interchange rates, ad revenue per user, or creator-payout take rates in this session; do not assume numbers.",
+            "year": "2026"
+          }
+        ],
+        "regulatory_map": [
+          {
+            "business_model": "In-app virtual economy with no cash-out (points/credits for features)",
+            "jurisdiction": "Turkey / EU / UK / US",
+            "requirement": "No financial licence if credits cannot be redeemed for money or transferred; must not be convertible. Loot-box odds disclosure on Google Play. Consumer-protection and advertising rules apply. (General legal knowledge, no source found this session.)",
+            "license_free_or_partner_path": "Fully licence-free. Easiest starting point.",
+            "changed_2025_2026": "Nothing specific found."
+          },
+          {
+            "business_model": "Crypto buy/sell and custody",
+            "jurisdiction": "Turkey",
+            "requirement": "CMB (SPK) licence under Law 7518 (Official Gazette 2 July 2024); Communiqués III-35/B.1 and B.2 of 13 Mar 2025. Minimum capital: TRY 150M platform / TRY 500M custody originally; several 2026 sources say TRY 250M / TRY 630M for 2026 (SPK Bulletin 2025/68). Counts of listed platforms conflict (about 39-43 platforms on the transitional list; 60 in liquidation per one source). First final custody licences reportedly issued to 3 banks in June 2026.",
+            "license_free_or_partner_path": "Cannot start licence-free. Partner path: embed a licensed CMB platform as a referral/white-label link; do not hold or route customer crypto yourself.",
+            "changed_2025_2026": "Law 7518 secondary rules Mar 2025; application deadline 30 Jun 2025 and authorisation deadline 30 Jun 2026 passed; capital thresholds revalued for 2026. Verify on SPK site.",
+            "cost_and_time": "Capital TRY 250M (approx) before any operating cost; verify.",
+            "url": "https://www.mondaq.com/turkey/fin-tech/1615204/secondary-legislation-regarding-crypto-asset-service-providers-has-been-published"
+          },
+          {
+            "business_model": "Crypto buy/sell and custody",
+            "jurisdiction": "EU",
+            "requirement": "MiCA CASP authorisation from a national authority; passports across the bloc. Minimum capital reported EUR 150,000 for exchange class in one consultancy source (varies by service class). Banks may notify instead.",
+            "license_free_or_partner_path": "Partner as distributor of a licensed CASP (e.g., a regulated exchange API). Non-custodial wallet is exempt on Google Play only.",
+            "changed_2025_2026": "MiCA transition ended 1 July 2026 with no extension (ESMA reportedly 17 Apr 2026). Register counts conflict (280 CASPs Jul 2026 vs 362 entries Sep 2026). Revolut got MiCA licence Oct 2025.",
+            "cost_and_time": "Processing time not reliably sourced.",
+            "url": "https://zyphe.com/resources/news/mica-transitional-period-ends-july-2026"
+          },
+          {
+            "business_model": "Crypto buy/sell and custody",
+            "jurisdiction": "UK",
+            "requirement": "FCA authorisation under new cryptoasset regime. Application window 30 Sep 2026 to 28 Feb 2027; regime starts 25 Oct 2027.",
+            "license_free_or_partner_path": "Partner with an FCA-authorised or registered firm.",
+            "changed_2025_2026": "New regime and gateway opened 30 Sep 2026; fee amounts not found.",
+            "cost_and_time": "FCA may take up to 12 months for incomplete applications (s55V per one source).",
+            "url": "https://www.fca.org.uk/firms/new-regime-cryptoasset-regulation/how-gateway-will-operate"
+          },
+          {
+            "business_model": "Crypto buy/sell and custody",
+            "jurisdiction": "US",
+            "requirement": "FinCEN MSB registration plus state money transmitter licences (per Google Play page); stablecoins under GENIUS Act, where OCC finalised its rule on 21 Oct 2026 and most other agency rules are still proposals.",
+            "license_free_or_partner_path": "Partner via licensed exchange/custodian APIs; state-by-state licence cost and time not found.",
+            "changed_2025_2026": "GENIUS Act implementation rules through 2026.",
+            "url": "https://www.gibsondunn.com/the-genius-act-occ-finalizes-its-payment-stablecoin-framework/"
+          },
+          {
+            "business_model": "Custodial savings in gold or FX / wallets and payments (e-money)",
+            "jurisdiction": "Turkey",
+            "requirement": "Payment institution or e-money licence from the central bank under Law 6493. Statutory capital TRY 2M (payment), TRY 5M (e-money) plus guarantees; newer own-funds floors reported at TRY 20-40M for payment institutions and about TRY 105M for e-money from 30 Jun 2026 (secondary sources only). Digital precious metals: tebligi in force 29 Jul 2026, Treasury opinion required for exchange trading; digital gold not treated as crypto per news.",
+            "license_free_or_partner_path": "Partner with a licensed bank, e-money institution or Borsa Istanbul gold broker; do not hold funds yourself. Account-information-only providers have no minimum capital.",
+            "changed_2025_2026": "Papara licence revoked Oct 2025 (later status disputed); own-funds floors raised Jun 2026; digital precious-metal rule Jul 2026.",
+            "cost_and_time": "Capital in the tens of millions TRY (unverified).",
+            "url": "https://prifinance.com/en/payments/turkey-payment-license/"
+          },
+          {
+            "business_model": "Custodial savings in gold or FX / wallets and payments (e-money)",
+            "jurisdiction": "EU / UK / US",
+            "requirement": "EU: payment/e-money institution licence (EMD2/PSD2; PSD3+PSR will merge EMIs into payment institutions, provisional deal Nov 2025, entry into force expected about 2027). UK: FCA authorisation (costs not found). US: state money transmitter licences; or work through a sponsor bank. Precious-metal custody typically via a vaulted-gold partner.",
+            "license_free_or_partner_path": "Banking-as-a-service or sponsor-bank front-end; examples named in sources: Stripe Treasury, Unit, Treasury Prime, Solaris, Treezor (verify current status; Synapse failed 2024).",
+            "changed_2025_2026": "PSD3/PSR agreement with stronger fraud-liability rules (platform and PSP reimbursement).",
+            "url": "https://www.europarl.europa.eu/news/en/press-room/20251121IPR31540/payment-services-deal-more-protection-from-online-fraud-and-hidden-fees"
+          },
+          {
+            "business_model": "Real-money gaming and prediction markets",
+            "jurisdiction": "Turkey / global",
+            "requirement": "Turkey: online gambling is illegal (given by task brief). Google Play real-money gambling only for licensed operators in approved countries; Play has a limited global pilot for prediction-market apps (requirements deadline 1 Jun 2026). US: CFTC vs states litigation, courts split.",
+            "license_free_or_partner_path": "No licence-free path. Avoid.",
+            "changed_2025_2026": "Play prediction-market pilot 2026; Google allowed US prediction-market ads from 21 Jan 2026; India online-gaming act removed real-money games from Play.",
+            "url": "https://support.google.com/googleplay/android-developer/answer/16902027?hl=en-GB"
+          },
+          {
+            "business_model": "Creator or peer payouts / digital ROSCA / remittances",
+            "jurisdiction": "Turkey / EU / UK / US",
+            "requirement": "Moving customer funds is regulated payment service almost everywhere; ROSCA with pooled funds is custodial. I did not find source-backed licence costs for ROSCA or remittance in these jurisdictions.",
+            "license_free_or_partner_path": "Use a licensed payout provider (Wise Platform, Stripe Connect, bank partner) so funds never touch your balance sheet; ROSCA as coordination/reminder tool where members pay each other directly (SUSU-style 'nobody holds anyone else's money' app exists).",
+            "changed_2025_2026": "EU PSD3/PSR fraud liability for platforms; no ROSCA-specific change found.",
+            "url": "https://apps.apple.com/us/app/the-susu-app-savings-circle/id6748971171"
+          },
+          {
+            "business_model": "Financial education or budgeting tools without custody",
+            "jurisdiction": "Turkey / EU / UK / US",
+            "requirement": "No payment licence if no funds are held or moved. Investment advice or personalised recommendations may trigger capital-markets licensing (Turkey SPK; EU MiFID; UK FCA; US adviser rules), so keep content general. Account-information (open banking) access needs AISP registration in EU/UK (PSD2); in Turkey account-information-only providers face no minimum capital per sources. Google Play: still must file Financial features declaration.",
+            "license_free_or_partner_path": "Licence-free for manual-entry and educational content; use a licensed aggregator for bank-data access.",
+            "changed_2025_2026": "PSD3/PSR strengthens open-banking rights.",
+            "url": "https://prifinance.com/en/payments/turkey-payment-license/"
+          }
+        ],
+        "play_policy_notes": [
+          {
+            "topic": "Financial features declaration",
+            "rule": "All developers must complete the declaration in Play Console (App content), including apps with no financial features, and including closed/open test tracks. Options include Banking, Personal loan direct lender, Loan facilitator, Payday loans, Line of credit, and crypto exchange/wallet.",
+            "url": "https://support.google.com/googleplay/android-developer/answer/13849271?hl=en"
+          },
+          {
+            "topic": "Crypto exchanges and software wallets",
+            "rule": "Policy effective 29 Oct 2025 (secondary coverage): apps must hold local licences in listed regions (examples from Google page: EU MiCA CASP; US FinCEN MSB plus state MTL; UK FCA; Japan FSA; HK SFC; UAE VARA/FSRA/CMA, etc.; Liechtenstein, Iceland, Norway added July 2026). Non-custodial software wallets are exempt via a declaration option. Turkey was not in the extracted list; unlisted countries may still publish but developers must follow local law. Regulatory-exemption claims need documentation.",
+            "url": "https://support.google.com/googleplay/android-developer/answer/16329703?hl=en"
+          },
+          {
+            "topic": "Real-money gambling and prediction markets",
+            "rule": "Real-money gambling apps prohibited unless licensed for a specific approved country with geo-blocking (secondary source says 70+ countries, unverified). Prediction-market apps only through Google's limited global pilot (requirements deadline 1 Jun 2026); those with a gambling licence follow the gambling policy. India online money games are barred.",
+            "url": "https://support.google.com/googleplay/android-developer/answer/16902027?hl=en-GB"
+          },
+          {
+            "topic": "Personal loans and earned wage access",
+            "rule": "Loan apps must use Finance category; loans due within 60 days disallowed; US APR of 36% or higher disallowed; India requires RBI licence; Nigeria and Kenya require declarations. Earned wage access is distinguished from loans.",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9876821?hl=en"
+          },
+          {
+            "topic": "Misleading 'earn money' claims",
+            "rule": "No dedicated 'earn money' policy found; Misleading Claims and Deceptive Behavior policies apply to false or misleading claims in title, description, icon and screenshots. Financial Services policy defines finance as management or investment of money and cryptocurrencies. Do not advertise guaranteed earnings.",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9888077"
+          },
+          {
+            "topic": "Loot boxes / randomized items",
+            "rule": "Apps offering randomized virtual items from a purchase must disclose odds clearly before and close to the purchase (snippet truncated; confirm full text).",
+            "url": "https://support.google.com/googleplay/android-developer/answer/9876821?hl=en"
+          },
+          {
+            "topic": "Data safety",
+            "rule": "Not verified for financial data specifically; Data safety form and privacy policy disclosing access, collection, use and sharing of sensitive data are required, especially for finance apps. Needs follow-up.",
+            "url": "https://support.google.com/googleplay/android-developer/answer/13438822"
+          }
+        ],
+        "user_complaint_gaps": [
+          {
+            "gap": "Account freezes and deactivations without explanation",
+            "evidence": "Revolut (Capterra, Reviews.io) and Wise (Trustpilot, about 288K reviews, 4.3 rating) reviewers complain of restrictions and frozen funds during compliance reviews with no reason given, sometimes for weeks. Frequency unknown; user-generated.",
+            "url": "https://www.trustpilot.com/review/wise.com?page=3"
+          },
+          {
+            "gap": "Chat-only, scripted customer support",
+            "evidence": "Revolut reviewers say support is webchat/chatbot only and hard to escalate to a human; Revolut's own page claims 24/7 support (conflict).",
+            "url": "https://www.producthunt.com/products/revolut/reviews"
+          },
+          {
+            "gap": "Unclear or blocked payouts in earn/reward apps",
+            "evidence": "Mistplay: suspensions, ID/selfie checks before cash-out, $550/yr redemption cap, limited gift cards outside US. Freecash: milestones not always credited. Evidence is affiliate/Trustpilot; low confidence.",
+            "url": "https://www.finder.com/make-money-online/mistplay-review"
+          },
+          {
+            "gap": "Trust in gold/FX saving custody and pricing",
+            "evidence": "Medium opinion piece claims Jar buy prices are above market (unverified); SEBI warned in Nov 2025 digital gold lacks investor protection, and withdrawals surged.",
+            "url": "https://www.business-standard.com/amp/markets/commodities/digital-gold-fintechs-face-scrutiny-amid-sebi-warning-125111101962_1.html"
+          },
+          {
+            "gap": "Speculation rather than real usage in Turkish crypto",
+            "evidence": "Chainalysis (via Cointelegraph/Cryptonews): Turkey about $200B annual crypto volume, mostly speculative; stablecoin share fell and altcoin trading rose in 2025. Earlier report: Turkey stablecoin buys 4.3% of GDP (Apr 2023-Mar 2024). Suggests demand for dollar protection exists but product-fit is unclear.",
+            "url": "https://cointelegraph.com/news/turkey-s-200b-crypto-boom-is-built-on-speculation-not-adoption-chainalysis"
+          },
+          {
+            "gap": "Many adults still lack accounts or savings tools",
+            "evidence": "Global Findex 2025 (World Bank, 2024 data): about 79% of adults have an account, 1.3B unbanked, 40% of adults in developing economies saved in a financial account (+16 points vs 2021). Secondary coverage; confirm at globalfindex.worldbank.org.",
+            "url": "https://impactdots.com/blog/global-findex-2025-financial-inclusion/"
+          },
+          {
+            "gap": "Nubank and Cash App complaints",
+            "evidence": "No reliable review analysis found for Nubank; not covered.",
+            "url": ""
+          }
+        ],
+        "insights": [
+          "The winners (Nubank, Revolut, Wise, Cash App, Chime, Dave) all make money from regulated activity (lending, interchange, FX spread, subscriptions) and nearly all hold or partner for licences. A licence-free start must monetise through subscription or referral, not spread, and should plan for a licensed partner by month 6-12.",
+          "Daily-habit evidence: Nubank 83.6% monthly activity and 60M Cash App monthly actives show daily money-app use is real, but built on having an account/card. A budgeting or goal-saving app without custody must create its own daily hook (streaks, reminders, shared circles) since it lacks payment frequency.",
+          "Earn-first models failed (Axie, StepN) and reward apps have payout-trust problems. 'Earn' should come from real value (partner payouts, cashback via licensed partners, referral commissions), not tokens or ad-funded points.",
+          "Strong licence-free candidates in the money lane: (1) budgeting/education with account-information via an aggregator, (2) ROSCA coordination where members pay each other directly, (3) price-comparison/referral for gold, FX and licensed crypto partners (Turkey gold under the Jul 2026 digital precious-metal rule; check marketing rules before any referral), (4) in-app virtual economy with no cash-out. Check each for 'investment advice' creep.",
+          "Custody is the cliff: Turkey payment/e-money own-funds floors are reportedly TRY 20-105M, CMB crypto platform capital about TRY 250M (2026), EU MiCA about EUR 150K but heavy compliance. Partner (bank/e-money/BaaS) instead, but Synapse showed partner risk is real; keep your own ledger reconciliation and choose a partner with direct account-holder access.",
+          "Turkey specifics: crypto and payment regulation tightened in 2025-2026 and Papara's licence action shows enforcement speed. Gambling is illegal, so any gambling-adjacent mechanic (prediction markets, paid chance games) should be excluded.",
+          "Play policy: every app must file Financial features declaration; crypto exchange/wallet apps need licences in listed regions except non-custodial wallets; no dedicated 'earn money' rule but misleading claims apply. Expect review friction for money-flavoured apps; make marketing claims conservative.",
+          "Subscription benchmarks are cross-category only (hard paywall 10.7-12.1% vs freemium 2.1% day-35, conflicting figures). Dave's $1 to $3 fee test is the best finance-specific evidence that low-cost subscriptions can be raised without churn.",
+          "Data quality warning: many numbers came from search summaries of secondary sources; Wise FY26, Nu Q3 2026, Block Q3 2026 and Dave 10-K were found via primary-source links but I did not open the primary pages myself. Items to verify before relying: Turkey capital figures (SPK/CBRT), Kalshi valuation and volumes, Revolut 2025 numbers, Play crypto policy effective dates, MiCA register counts."
+        ]
+      }
+    },
+    "missingLenses": []
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Keşif"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Sentez ve doğrulama"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "kesif:para-ve-gecim",
+      "phaseIndex": 1,
+      "phaseTitle": "Keşif",
+      "agentId": "a191360e892cf53e9",
+      "model": "claude-sonnet-5-5",
+      "state": "done",
+      "startedAt": 1796599094254,
+      "queuedAt": 1796599093795,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are doing READ-ONLY desk research for a founder. Do not create, edit or delete any files, and do not run any command that changes anything: only search and read. The session is in planning mode.\n\nToday is 2026-12-07. Prefer data from 2023-2026 and state the year of every number. Never invent statistics: every number must come from a source you actually found in this session, with its URL. If y…",
+      "promptFramed": true,
+      "lastProgressAt": 1796599370729,
+      "tokens": 147918,
+      "toolCalls": 62,
+      "durationMs": 276469,
+      "resultPreview": "{\"pains\":[{\"name\":\"1. Cost of living and prices eating income and savings (broad, across cultures)\",\"plain_description\":\"People's wages and savings buy less every year, and prices are the most frequently named worry. In high-inflation countries the loss is visible month by month. In rich countries it is felt as a feeling of falling behind.\",\"who\":\"Almost all adults 22-60. Most acute in Turkey, Arg…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "kesif:davranis-ve-ritueller",
+      "phaseIndex": 1,
+      "phaseTitle": "Keşif",
+      "agentId": "a0cc8e72c72ad4a84",
+      "model": "claude-sonnet-5-5",
+      "state": "done",
+      "startedAt": 1796599094256,
+      "queuedAt": 1796599093797,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are doing READ-ONLY desk research for a founder. Do not create, edit or delete any files, and do not run any command that changes anything: only search and read. The session is in planning mode.\n\nToday is 2026-12-07. Prefer data from 2023-2026 and state the year of every number. Never invent statistics: every number must come from a source you actually found in this session, with its URL. If y…",
+      "promptFramed": true,
+      "lastProgressAt": 1796599343320,
+      "tokens": 127419,
+      "toolCalls": 46,
+      "durationMs": 248032,
+      "resultPreview": "{\"pains\":[{\"name\":\"Borrowing from family and friends because formal credit is out of reach\",\"plain_description\":\"Across emerging economies, the first place people turn for money in a pinch is relatives, friends and community, not a bank. It is trust-based, unrecorded and often awkward.\",\"who\":\"Adults in low- and middle-income economies, strongest in MENA, South Asia and Sub-Saharan Africa. Turkey …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "kesif:pazar-ve-fizibilite",
+      "phaseIndex": 1,
+      "phaseTitle": "Keşif",
+      "agentId": "aec04bd449e0d20cd",
+      "model": "claude-sonnet-5-5",
+      "state": "done",
+      "startedAt": 1796599343781,
+      "queuedAt": 1796599093799,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are doing READ-ONLY desk research for a founder. Do not create, edit or delete any files, and do not run any command that changes anything: only search and read. The session is in planning mode.\n\nToday is 2026-12-07. Prefer data from 2023-2026 and state the year of every number. Never invent statistics: every number must come from a source you actually found in this session, with its URL. If y…",
+      "promptFramed": true,
+      "lastProgressAt": 1796599504310,
+      "tokens": 109920,
+      "toolCalls": 33,
+      "durationMs": 160526,
+      "resultPreview": "{\"successes\":[{\"name\":\"Nubank (Nu Holdings)\",\"category\":\"Neobank / emerging-market super app\",\"what_it_does\":\"Fee-free card, account and savings in Brazil, Mexico, Colombia; now a licensed bank in Mexico (Q3 2026).\",\"metrics\":\"Q3 2026: 143M customers (about 120M Brazil, 16.6M Mexico, 6.1M Colombia); monthly activity rate 83.6%; ARPAC about US$18/month; gross revenue $6.3B in the quarter (per CEO p…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "sentez-ve-dogrulama",
+      "phaseIndex": 2,
+      "phaseTitle": "Sentez ve doğrulama",
+      "agentId": "a2cf3be8cec3ca055",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796599504364,
+      "queuedAt": 1796599504338,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Önerim: 1 numaralı aday 'Gün ve Borç Defteri' ile başlamak …",
+      "promptPreview": "You are doing READ-ONLY desk research for a founder. Do not create, edit or delete any files, and do not run any command that changes anything: only search and read. The session is in planning mode.\n\nToday is 2026-12-07. Prefer data from 2023-2026 and state the year of every number. Never invent statistics: every number must come from a source you actually found in this session, with its URL. If y…",
+      "promptFramed": true,
+      "lastProgressAt": 1796601155294,
+      "tokens": 303136,
+      "toolCalls": 71,
+      "durationMs": 1650928,
+      "resultPreview": "{\"verification\":[{\"claim\":\"Gallup World Poll 2025: 107 ülkede ortanca %23 ekonomiyi (geçim, fiyat, ücret) ülkenin en önemli sorunu sayıyor; iş/istihdam %10 ile ikinci\",\"status\":\"corrected\",\"correct_value\":\"%23 ve 107 ülke doğru (veri Mart-Ekim 2025, rapor Şubat 2026). Ekonomi Kuzey Amerika dışındaki her bölgede birinci. '%10 iş/istihdam' Gallup metninde yok; Gallup yalnızca iş, siyaset ve güvenliğ…"
+    }
+  ],
+  "totalTokens": 688393,
+  "totalToolCalls": 212
+}

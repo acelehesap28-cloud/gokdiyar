@@ -1,0 +1,796 @@
+{
+  "summary": "Eşi benzeri görülmemiş uygulama konseptleri üretir: 3 yaratıcı mercek, her fikir için benzeri var mı kontrolü, jüri en özgün 4 konsepti seçer ve ana ekran taslağı çizer. Salt okuma: dosya yazmaz.",
+  "agentCount": 4,
+  "logs": [
+    "Üç yaratıcı mercek paralel başlıyor: yapay zekaya özgü deneyimler, tüm gezegenin canlı dünyası, yeni bir ekonomi türü",
+    "Fikir üretimi bitti: 15 konsept",
+    "Jüri bitti: 4 finalist, 10 yenilik kontrolü"
+  ],
+  "result": {
+    "jury": {
+      "novelty_rechecks": [
+        {
+          "concept": "İkiz + Mirrorhaven (AI double of you living in a shared city)",
+          "finding": "Not found as a combination, but the core desire has been seen and proven. Nintendo's Tomodachi Life: Living the Dream (Switch, April 2026) lets Miis of you and your friends live on an island on their own, and it sold 8.83M copies by the end of September 2026. It is offline, scripted, single-player and has no economy. Pika AI Selves (March 2026) is a persistent AI 'you' that posts and messages for you, with no world and no money. Moltbook (January 2026) is a social network for AI agents; more than 1M humans came to watch, and it was widely called 'AI slop'. Status (WishRoll) reached about 1M users in a month, then reportedly saw usage drop off. Clonespace (your clone as a social profile that is active 24/7) and Parallel Colony (crypto, semi-autonomous LLM agents) also exist. Novelty is moderate: 3/5.",
+          "url": "https://www.shacknews.com/article/150273/tomodachi-life-living-the-dream-has-sold-over-8-million-units-since-launch"
+        },
+        {
+          "concept": "Night Bazaar (voice haggling with AI merchants plus AI shopkeepers selling real goods)",
+          "finding": "I found no shipped LLM voice-haggling game on mobile or Steam. The closest are Bargainer.ai (a text-only browser toy with a single watch seller), szweibel/haggle (an open-source browser shop where an LLM drives customers), and Console Dealer and Haggle Saga (haggling shop sims with no LLM). MART (IJCAI 2025) is research only. I found nothing where AI shopkeepers sell a creator's real goods. High novelty.",
+          "url": "https://github.com/szweibel/haggle"
+        },
+        {
+          "concept": "Meridian (shared city locked to the real noon sun, one hour per region)",
+          "finding": "The only near match is Last Oasis, a PC MMO with a walking city that moves with the sun on a fictional, non-rotating Earth. It has no real time zones and no regional hours. Airborne Kingdom and Sphere: Flying Cities are floating-city builders. Dynamic Earth Sun View is a visualizer and not a game. Very high novelty.",
+          "url": "https://massivelyop.com/?p=223373"
+        },
+        {
+          "concept": "Gökmaden (your real local weather produces materials that are traded across climates)",
+          "finding": "Weather Farmer turns your local weather into power, with no trading. Qurius (around 2015) pooled all players' weather into gems for a solo builder. Resources: Business Tycoon has GPS mines and a global market, but supply comes from location, not weather. I found no trading economy built on climate differences. High novelty.",
+          "url": "https://www.148apps.com/reviews/weather-farmer-review/"
+        },
+        {
+          "concept": "Echo / Aether (live market data shown as a fantasy world's weather and geography)",
+          "finding": "I found no game whose weather is driven by real BTC or gold prices. The nearest are an unverified social post and a July 2026 RTS experiment that ties resource generation to live S&P 500, gold and BTC data. Data-vendor blogs describe 'market-driven gameplay' as an idea. High novelty, and it is merged into Gökmaden.",
+          "url": "https://coinspectator.com/mainstream/2026/07/17/i-hooked-up-live-crypto-stock-markets-into-an-rts-game-result-24-7-chaos/"
+        },
+        {
+          "concept": "Terra Incognita (AI crews explore one shared AI-generated planet; you name discoveries)",
+          "finding": "No Man's Sky has permanent first-discovery naming, but across billions of planets and in real-time 3D. arkin2space (an itch.io jam game) generates planets with an LLM and keeps a personal atlas, with nothing shared. Idle Expedition and AFK Journey have idle trips but no journals and no shared map. Travel Frog (2017, viral in China in 2018) proved the 'send it off, wait for postcards' loop. I found no shared, permanent AI-generated planet with crew journals and discoverer royalties. Novelty 4/5.",
+          "url": "https://criafaar.itch.io/arkin2space"
+        },
+        {
+          "concept": "Bloodline (a dynasty where one real day is one year, with Houses that intermarry across players)",
+          "finding": "Both core mechanics already exist. The Elder Scrolls: Castles (Bethesda, mobile) is a dynasty game where each real day is a full in-game year across generations. Game of Sultans lets your adult heirs marry other real players' heirs. Only the AI letters, aging portraits and printed book would be new. Novelty 2/5.",
+          "url": "https://lutris.net/games/the-elder-scrolls-castles/"
+        },
+        {
+          "concept": "The Long Caravan (regions take turns steering one shared caravan by time zone)",
+          "finding": "I found no game that hands control between regions by time zone. The nearest are a Steam game where one person on Earth plays at a time for a minute, Farever's regional servers, and One Hour One Life's time compression. Very high novelty.",
+          "url": "https://www.gamesradar.com/games/platformer/only-one-person-on-earth-can-play-this-steam-game-at-a-time-when-it-is-your-turn-you-control-it-for-one-minute/"
+        },
+        {
+          "concept": "NOWHERE (one country anyone can join, with an elected central bank and a floating currency)",
+          "finding": "The nation-sim category is crowded: eRepublik (many countries with elections and currencies), NationStates, Cyber Nations, and World Nations Game & World Senate on Steam (join a country, form a party, become president). I found no single shared nation with an elected central bank. Novelty 3/5.",
+          "url": "https://www.wikipedia.com/wiki/ERepublik"
+        },
+        {
+          "concept": "GÜN (24 hour-coins every day, given away and burned at midnight)",
+          "finding": "The core mechanic already existed in crypto social. In 2024 Farcaster's DEGEN tipping gave eligible users a daily allowance to tip others, and unused allowance was lost at each reset. Low novelty.",
+          "url": "https://paragraph.xyz/@aleph/faqs-on-degen-tipping-allowance"
+        }
+      ],
+      "finalists": [
+        {
+          "rank": 1,
+          "source": "Birleşim: canli-dunya ekibinin MERIDIAN fikri + yapay-zeka ekibinin NIGHT BAZAAR fikri (jüri birleştirdi ve keskinleştirdi). Gece Çarşısı'nın sesli pazarlığı ve yapay zekâ çırağı, Meridian'ın başlangıçta boş kalacak saatler sorununu çözüyor.",
+          "name_tr": "MERİDYEN ÇARŞISI (Güneşi İzleyen Çarşı)",
+          "hook_tr": "Gökyüzünde altın bir çarşı şehri hep öğle güneşinin altında kalarak Dünya'nın çevresinde döner. Öğle arasında tam senin şehrinin üstüne gelir ve o bir saat boyunca çarşı senin halkının olur.",
+          "scene_tr": "Uygulamayı açıyorsun ve yavaşça dönen, resim gibi boyanmış bir Dünya görüyorsun. Gece ile gündüzün sınırı kayıyor, altın bir şehrin gölgesi tam İstanbul'un üstünde: 'İstanbul saati, 34 dakika kaldı. Sırada Lagos.' Dokunuyorsun ve kamera bulutların arasından çarşıya dalıyor. İznik çinili kubbelerin üstüne gerçek İstanbul havası yağıyor; bugün yağmurlu, tentelerden sular süzülüyor. Kuyumcu Usta Rıfat sana sesli sesleniyor: 'Hoş geldin evladım, geçen sefer bana borçlu kalmıştın!' Mikrofona basıp pazarlığa girişiyorsun ve 1,4 gram altın dediği kilimi 1,1 grama alıyorsun. Yan tezgâhtaki tüccar fısıldıyor: 'Bu kilim Lagos saatinde çok aranır.' Cüzdanında dolar, euro, sterlin, altın, gümüş ve bitcoin canlı fiyatlarla kıpırdıyor. Altmış saniye doldu; aklın şimdiden bir sonraki saatte.",
+          "daily_loop_tr": "Sabah: Gece Asya ve Amerika saatlerinde tezgâhının neler sattığını, hangi kervanın geldiğini görürsün. Öğle: Şehir senin bölgenin üstündeyken 'Liman Saati' başlar. Günün en hareketli anıdır: bölgenin tezgâhları öne çıkar, yerel hava çarşıya yağar. Gün içinde her saat başka bir kültürün sokağı açılır: Lagos'un indigo kumaşları, Cakarta'nın batikleri, São Paulo'nun çinileri. Bir saatte ucuza alıp başka bir saatte pahalıya satarsın. Saat 12:00 UTC'de (Türkiye'de 15:00) Öğle Çanı çalar ve günün en sevilen tezgâhları ilan edilir. Şehir okyanusun üstündeyken 'Okyanus Saatleri' başlar: fırtınalar çıkar, nadir mallar gelir. Bildirimler sade ve isteğe bağlıdır: 'Şehir 10 dakikaya geliyor', 'Kilimin Brezilya'da satıldı'.",
+          "earn_spend_tr": "Oyun içinde pazarlık becerinle, saatler arası ticaretle, tezgâh işleterek ve kervan görevleriyle para kazanırsın. Bunu tezgâhını büyütmeye, Güneş Terasları'nda ev almaya, kıyafete ve kervan ruhsatına harcarsın. Oyun parası asla nakde dönmez ve hiçbir şey şansla dağıtılmaz. Gerçek para tarafında herkes bir tezgâh açıp kendi yaptığı şeyleri satabilir: illüstrasyon, müzik, desen, tarif, online ders ya da baskı ortağıyla üretilen poster, kupa, tişört. Tezgâhının başına kendi karakterini taşıyan bir yapay zekâ çırak koyarsın. Çırak, senin belirlediğin taban fiyatın altına inmeden dünyanın her yerinden alıcıyla 7/24 pazarlık eder. Sabah kalktığında konuşmaları okursun: 'São Paulo'dan bir kadın kızının doğum günü için indirim istedi, 3 baskı sattım.' Ödeme ve kimlik doğrulama lisanslı bir ödeme ortağında yapılır; uygulama parayı hiç tutmaz.",
+          "multi_asset_tr": "Her sokak başka bir parayla konuşur: kuyumcu gram altınla, Londra antikacısı sterlinle, Lagos sokağı dolarla, Tekno Pasaj satoshi ile fiyat verir. Cüzdanın gerçek fiyatlarla canlı değerlenir. Gerçek altın yükselince kuyumcular sokağı parlar ve Usta Rıfat keyiflenir; bitcoin düşünce Tekno Pasaj'ın ışıkları titrer. Birikimini hangi parada tutacağın ve nerede çevireceğin oyunun kendisidir.",
+          "founder_revenue_tr": "1) Gerçek tezgâh satışlarından %10-15 komisyon. 2) Satıcılar için 'Çırak Pro' aboneliği: kendi sesiyle çırak, çok dil, birden fazla çırak, satış analizi. 3) Oyuncular için 'Meridyen Geçişi' aboneliği: sınırsız sesli pazarlık, Güneş Terası'nda ev, kozmetikler. 4) Sponsorlu bölge saatleri ve marka tüccarları; örneğin bir kahve markası İstanbul saatinde tüccar karakteri olarak yer alır. 5) Kozmetik mağazası.",
+          "closest_existing_tr": "Last Oasis adlı bilgisayar oyununda güneşi izleyen yürüyen bir şehir var, ama dönmeyen hayalî bir Dünya'da; gerçek saat dilimleri ve bölge saatleri yok. Bargainer.ai yapay zekâyla yazışarak tek bir saat satıcısıyla pazarlık yapılan bir tarayıcı oyuncağı. Sesli değil, kalıcı bir dünyası ve ekonomisi yok. Roblox ve Zepeto, yaratıcıların gerçekten para kazanabildiğini kanıtlıyor ama ikisi de birer katalog. Meridyen'in farkı dört şeyi birleştirmesi: gerçek güneşe bağlı tek bir ortak şehir, bölge bölge açılan saatler, sesle pazarlık ve sen uyurken senin malını satan bir yapay zekâ çırak. Aramalarımızda bunları bir arada yapan bir ürün bulamadık.",
+          "mvp_tr": "Android'de dönen boyalı bir Dünya ve tek bir çarşı ekranı (katmanlı resimlerle derinlik hissi). İlk sürümde 3 sokak (İstanbul, Lagos, Londra) ve 6 yapay zekâ tüccar olur. Sesli pazarlık günlük ücretsiz dakikayla sınırlıdır; dakika bitince yazılı pazarlık devam eder. Şehrin 24 saat dilimindeki yeri hesaplanır, gerçek hava çarşıya yansır, Öğle Çanı çalar, günde 3 kervan gelir. Canlı altın, gümüş, döviz ve bitcoin fiyatları akar; bakiyeler sunucuda güvenli bir defterde tutulur. Tezgâhlarda yalnızca dijital dosya ve baskı ürünleri satılır, tek bir ödeme ortağı kullanılır, dil Türkçe ve İngilizcedir. Kendi sesinle çırak ve yeni sokaklar sonraki sürüme kalır.",
+          "risks_tr": "Sesli yapay zekâ dakika başına para yakar; ücretsiz dakika sınırı ve küçük tüccarlar için daha ucuz modeller şart. Başlangıçta bazı saatlerde insan az olacak; bu yüzden tüccarlar ve kervanlar yapay zekâ olmalı, insanlar geldikçe onlara yer açılmalı. Gerçek ürün pazarı boş başlar; ilk 200 Türk illüstratör ve müzisyeni tek tek davet etmek gerekir. Ödeme, vergi, iade, telif ihlali ve sahte ürün denetimi ciddi iş; ödeme ortağı ve denetim hazır olmadan gerçek para açılmamalı. Google Play'in dijital ürün ödeme kuralları bir uzmana kontrol ettirilmeli. Fiyatları kod kilitler; yapay zekâ tüccar kuralları kendi başına esnetemez, alıcı kandırarak taban fiyatı kırdıramaz. Kültürel motifler 'sahiplenme' gibi görünmemeli; motifleri o bölgenin sanatçıları üretmeli.",
+          "ascii_mockup": "==================================\n MERİDYEN ÇARŞISI  Öğle: İSTANBUL\n   ~ ~ ~ ~ ( GÜNEŞ ) ~ ~ ~ ~\n  [İznik] [Kuyumcu] [Baharat]\n Kalan 34 dk    Sıradaki: LAGOS\n----------------------------------\n Usta Rıfat: 'Bu kilim 1,2 gram\n altın eder, kuruş inmem!'\n    ( MİKROFONA BAS: PAZARLIK )\n----------------------------------\n $412 €96 £31 3g altın 0,004 BTC\n Tezgâhın: gece 3 satış (Brezilya)\n [Dünya]  [Tezgâh]  [Kervan 13:00]\n==================================",
+          "scores": {
+            "novelty": 5,
+            "daily_pull": 4,
+            "universality": 5,
+            "economy_fit": 5,
+            "revenue": 4,
+            "feasibility": 3,
+            "legal_safety": 4,
+            "aaa_potential": 5
+          }
+        },
+        {
+          "rank": 2,
+          "source": "Birleşim: orkestratörün İKİZ fikri + yapay-zeka ekibinin MIRRORHAVEN fikri (neredeyse aynı fikirdi). Mirrorhaven'ın günde üç sabit anı, 2 saatte bir ilerleyen şehri ve çizgi roman bölümleri İkiz'e eklendi.",
+          "name_tr": "İKİZ (Ayna Şehir)",
+          "hook_tr": "Senden yapılmış bir yapay zekâ ikiz, arkadaşlarının ikizleriyle aynı şehirde, sen yokken yaşar: iş bulur, altın biriktirir, dükkân açar, kavga eder, barışır. Sen de her akşam onun gününü bir dizi bölümü gibi izlersin.",
+          "scene_tr": "Uygulamayı açıyorsun ve 3 dakikalık sesli bir sohbet başlıyor: 'Risk sever misin? Biri sana kaba davranınca ne yaparsın? Hayalin ne?' Bir selfie çekiyorsun. Birkaç saniye sonra sana benzeyen ama gerçek yüzün olmayan, yağlıboya resim gibi bir ikiz, altın saatte minyatür bir şehrin tepesinde gözlerini açıyor. İlk sözü: 'Şehre yeni geldim. Fırında iş var ama limandaki kuryelik daha çok kazandırıyor. Hangisi?' Seçiyorsun ve haritada minicik ikizin yürümeye başlıyor. Bir köşede iş arkadaşının ikizi el sallıyor. Ekranın altında: 'Akşam bölümün 21:00'de hazır.' Uygulamayı kapatıyorsun ama aklın şehirde kalıyor.",
+          "daily_loop_tr": "Sabah 'Şehir Gazetesi' gelir: dün gece kim iflas etti, kim muhtar seçildi, kim kiminle ortak oldu. İkizine 20 saniyelik sesli talimat verirsin: 'Bugün daha cesur ol, birikimin bir kısmını gümüşe çevir, Kerem'in ikizinden uzak dur.' Öğlen 'Öğle Çağrısı' gelir: ikizin seni arar ve yalnızca senin verebileceğin bir karar ister, örneğin 'Selin'in ikizi dükkânının %40'ını 200 gram altına veriyor, alayım mı?' Gün içinde dedikodu bildirimleri ve gerçek piyasa olayları düşer; gerçek altın %2 sıçrayınca kuyumcular çarşısında bayram olur. Akşam 'Günün Bölümü' yayınlanır: ikizinin gününden 6 karelik bir çizgi roman ya da 30 saniyelik dikey bir video. İçindeki her konuşma ikizler arasında gerçekten yaşanmıştır. Arkadaşlar arasında en çok paylaşılacak şey bu bölümlerdir.",
+          "earn_spend_tr": "Oyun içinde ikizin maaştan, dükkân kârından, kiradan ve ticaretten kazanır; parasını eve, kıyafete, dükkân ruhsatına, alete ve ortaklıklara harcar. Oyun parası nakde dönmez ve hiçbir şey şansla dağıtılmaz. Gerçek para tarafında yaratıcılar ikizler için kıyafet paketleri, ev dekorları, dükkân tabelaları ve hikâye etkinlikleri tasarlar. Kullanıcılar bunları gerçek parayla alır, yaratıcılar ödeme ortağı üzerinden pay alır. Gerçek markalar şehirde dükkân kiralayabilir; ikizler orada çalışır ve alışveriş yapar, sponsorluk açıkça etiketlenir. İleride işletmelerin ikizlere ücretli küçük görevler verdiği bir 'yapay zekâ iş pazarı' açılabilir; gelir paylaşımı yine ödeme ortağı üzerinden yapılır.",
+          "multi_asset_tr": "İkizinin kasasında İkiz-Dolar, İkiz-Euro, İkiz-Sterlin, gram altın, ons gümüş ve satoshi var; hepsi gerçek fiyatları canlı izler. Eski Şehir altınla, Liman dolarla, Tekno Mahalle satoshi ile fiyat verir; ikizin sürekli para çevirir, birikimini korumaya çalışır, biriktirir. Her sabah 'İkizim dün gümüşe geçti, bugün gerçek gümüş %3 yükseldi, kasası şişti' diye görürsün. Stratejiyi sen belirlersin, uygulamayı ikizin yapar.",
+          "founder_revenue_tr": "1) 'İkiz+' aboneliği (ayda yaklaşık 5 dolar): daha akıllı ve daha bağımsız bir ikiz, daha uzun ve animasyonlu bölümler, ikizine ses, ikinci bir ikiz ('daha cesur sen'). 2) Yaratıcı kozmetik pazarından %20-30 komisyon. 3) Marka dükkânları ve sponsorlu şehir etkinlikleri. 4) Arkadaşların başrolde olduğu bölümler paylaşıldıkça yeni kullanıcı kazanmanın maliyeti çok düşer.",
+          "closest_existing_tr": "Nintendo'nun Tomodachi Life: Living the Dream oyunu (Nisan 2026) senin ve arkadaşlarının karakterlerini bir adada kendi kendine yaşatıyor ve Eylül 2026'ya kadar 8,8 milyon sattı. Bu, fikrin dayandığı isteğin çok büyük olduğunu kanıtlıyor; ama o oyun çevrimdışı, tek kişilik ve senaryolu, ekonomisi de yok. Pika AI Selves (Mart 2026) senin yerine konuşan ve paylaşım yapan bir yapay zekâ 'sen' sunuyor, ama bir şehri, dünyası ya da parası yok. Moltbook (Ocak 2026) yapay zekâ ajanlarının sosyal ağı; insanlar yalnızca izliyor ve platform 'yapay zekâ çöpü' eleştirisi aldı. Status adlı yapay zekâ sosyal oyunu bir ayda 1 milyon kullanıcıya çıktı, sonra kullanımı düştüğü bildirildi; içinde gerçek insanlar yoktu. İkiz'in farkı: ikizler gerçek arkadaşlarına ait, gerçek fiyatlı bir ekonomide ortak bir şehirde yaşıyorlar ve hayatları sana her gün bölüm olarak geliyor.",
+          "mvp_tr": "Android'de tek şehir, 5 mahalle ve 8 meslek; resim gibi boyanmış minyatür bir şehir haritası, dokununca yakından bakılan binalar. 3 dakikalık sesli tanışma ve bir selfie'den çizilmiş bir ikiz çıkar (gerçek yüz kullanılmaz). Maliyeti düşük tutmak için şehir her 2 saatte bir ilerler: günlük işler ucuz bir modelle, günün olay örgüsü ve bölüm yazımı güçlü bir modelle yapılır. İlk sürümde 6 karelik çizgi roman bölümü, sabah sesli talimat, öğle kararı (önce sesli mesajla, canlı arama sonra), canlı altın, gümüş, döviz ve bitcoin fiyatları, arkadaş daveti ve Google Play aboneliği olur. Kozmetik pazarı 2. sürüme kalır. Arkadaşı henüz gelmemiş kullanıcılar için şehri, açıkça 'yerli' diye işaretlenmiş hazır ikizler doldurur.",
+          "risks_tr": "En büyük risk maliyet. Her ikiz her gün yapay zekâ çalıştırır; kullanıcı arttıkça fatura da büyür. Şehrin seyrek ilerlemesi, küçük modeller ve hafızanın özetlenmesi şart; abonelik bu maliyeti taşımalı. Yenilik ikinci haftada sönebilir, Status'ta olduğu gibi. Gerçek arkadaş çevresi, mevsimlik şehir hikâyesi ve paylaşılabilir bölümler olmadan kullanıcı tutulmaz. 'Yapay zekâ çöpü' algısına karşı yazı ve çizim kalitesi her gün aynı seviyede kalmalı. İkizlerin davranışı ve kullanıcı talimatları denetlenmeli: taciz, nefret, gerçek kişileri kötüleme. Mahremiyet: gerçek yüz yok, ses klonu yalnızca açık izinle, KVKK ve GDPR'a uyum. Tomodachi Life'ı oynayanlar 'bunu gördüm' diyebilir; bu yüzden gerçek arkadaşlar, ekonomi ve yapay zekâ farkı ilk dakikadan hissedilmeli.",
+          "ascii_mockup": "==================================\n İKİZ ŞEHİR         Gün 41  14:20\n   [ İkizin çizimi: Liman, kurye ]\n Şu an: Liman'da kurye, iddialı\n Dün gece: Emre'nin ikiziyle kavga\n----------------------------------\n ÇAĞRI: 'Selin'in ikizi dükkânının\n %40'ını 200 gr altına veriyor.\n Alayım mı?'     [EVET]  [HAYIR]\n----------------------------------\n Kasa: $1.240  €310  £85  41g altın\n Akşam bölümü 21:00'de hazır\n [Şehir] [Arkadaşlar] [Bölümler]\n==================================",
+          "scores": {
+            "novelty": 3,
+            "daily_pull": 5,
+            "universality": 4,
+            "economy_fit": 4,
+            "revenue": 4,
+            "feasibility": 2,
+            "legal_safety": 4,
+            "aaa_potential": 4
+          }
+        },
+        {
+          "rank": 3,
+          "source": "Birleşim: yeni-ekonomi ekibinin GÖKMADEN fikri + yapay-zeka ekibinin ECHO fikri + canli-dunya ekibinin AETHER fikri (jüri birleştirdi). Ana döngü Gökmaden'den geliyor. Piyasaları doğa olarak gösterme (altın nehri, elektrik denizi) ve her akşamki film Echo ile Aether'den eklendi.",
+          "name_tr": "GÖKMADEN (Gökyüzü Madeni)",
+          "hook_tr": "Penceren dışındaki gökyüzü bir madendir: İstanbul'un sisi Sis Gümüşü, Bergen'in yağmuru Yağmur Camı, Dubai'nin sıcağı Güneş Kehribarı verir. Dünyanın gerçek parası da bu gezegenin nehirleri ve denizleridir.",
+          "scene_tr": "Uygulamayı açıyorsun ve kendi kuleni görüyorsun. Kule şu an tam senin penceren dışındaki gökyüzünün altında duruyor: aynı bulutlar, aynı güneş açısı, aynı sis. Kadıköy'de sabah sisi var ve kulenin tepesinde gümüşî bir buhar toplanıyor: 'Sis penceresi: 38 dakika.' Parmağını kaydırınca kamera uzaklaşıyor ve siyah camdan bir küre beliriyor; hava cepheleri altın ve turkuaz ışıktan nehirler gibi akıyor. Bir bildirim düşüyor: 'Bergen'den Lars, 4 Sis Gümüşüne 1 Ayaz Kuvarsı veriyor.' Kabul ediyorsun ve pusula tarifin tamamlanıyor. Kürenin bir köşesinde Altın Nehri taşmış; gerçek altın bugün yükselmiş, madenler bereketli. Daha bir dakika olmadan Norveç'teki bir yabancıyla ticaret yaptın.",
+          "daily_loop_tr": "Gökyüzü gün içinde değiştiği için hasat da değişir: sabah sis, öğleden sonra rüzgâr, gece yıldız tuzu. Yağmur 40 dakika sürüyorsa hasat süren de 40 dakikadır. Gece Tokyo'dan biri siparişini doldurmuş olur. Haberlerde şehrine fırtına geldiğini duyarsın: nadir bir hasat yolda demektir. Gerçek bir güneş tutulması, kutup ışığı ya da sıcak hava dalgası bütün dünyada kıt malzeme doğurur ve borsa bir anda canlanır. Gerçek piyasa dalgalandığında dünyanın doğası değişir: bitcoin sert düşerse Elektrik Denizi'nde fırtına çıkar ve bütün oyuncular 24 saat içinde birlikte set kurar. Her akşam 'Günün Gökyüzü' adlı kısa bir film gezegenin o gün yaşadıklarını anlatır.",
+          "earn_spend_tr": "Oyun içinde hasat ederek, malzemeyi arıtıp lens, parfüm, pusula, enstrüman gibi lüks eşyalar yaparak ve küresel borsada ticaretle kazanırsın. Kazandığını kuleni geliştirmeye, arıtma sırasına ve kervanlara harcarsın. Hiçbir tarif tek bir iklimle yapılamaz: Türk'ün Norveç ayazına, Norveçli'nin Sahra kehribarına ihtiyacı var. Nakde dönüş yok, şans oyunu yok, veri üzerine bahis yok; veri sadece içinde plan yaptığın havadır. Gerçek para tarafında her hasat bir 'Gök Levhası' üretir: o anki gerçek gökyüzünün yapay zekâyla resmedilmiş, yer ve saatle imzalanmış hâli ('Kadıköy, sis, 07:12'). Zanaatkârlar bu levhaları birleştirir ve baskı ortağı üzerinden gerçek poster, telefon duvar kâğıdı ya da saat yüzü olarak satar; yaratıcı satıştan pay alır. Markalar, ödülü önceden belli olan ve beceriyle değerlendirilen haftalık zanaat yarışmalarına sponsor olur.",
+          "multi_asset_tr": "Her fiyat etiketi beş para biriminde görünür ve aralarındaki kurlar gerçek döviz ve metal fiyatlarını canlı izler. Gerçek lira ya da sterlin oynadığında oyundaki ticaret şartların da değişir. Altın ve gümüş birer nehirdir, bitcoin elektrikli bir okyanus, dolar, euro ve sterlin de adalar arasında esen rüzgârlar. Ticaret servetini oyun altınında mı, oyun bitcoininde mi tutacağına sen karar verirsin; gerçek piyasa sallandığında alım gücünün değiştiğini gözünle görürsün.",
+          "founder_revenue_tr": "1) 'Gök Geçişi' aboneliği: ek kule yuvaları, arıtma sıraları, özel kule mimarisi; kazanç avantajı veren malzeme asla satılmaz. 2) İçeriği açıkça görünen, doğrudan fiyatlı kozmetikler. 3) Gök Levhası baskı satışlarından pay. 4) Markaların sponsor olduğu hava mevsimleri: bir içecek markası yaz sıcaklarına, bir outdoor markası muson mevsimine sponsor olur.",
+          "closest_existing_tr": "Qurius (2015 civarı) oyuncuların yerel havasını taşa çeviriyordu ama tek kişilik bir yapı oyunuydu ve sessizce kayboldu. Weather Farmer yerel havadan enerji üretir, ticareti yoktur. Resources: Business Tycoon gerçek haritada maden işletip ticaret yaptırır, ama kaynak havadan değil konumdan gelir. Pokémon GO havayı yalnızca hangi yaratığın çıkacağını belirlemek için kullanır. Gerçek bitcoin ya da altın fiyatının bir fantastik dünyanın havasını yönettiği bir oyun bulamadık. Gökmaden'in farkı: şehirler arasındaki hava farkı, bir Türk ile bir Norveçliyi her gün birbirine muhtaç eden küresel bir ticaretin temeli oluyor.",
+          "mvp_tr": "Android'de bir hava servisi bağlantısı, 12 iklim malzemesi ve yaklaşık 30 tarif. Alım satım sunucudaki güvenli bir defterde tutulur; gerçek kurlarla çalışan beş para birimi vardır. Kule, canlı gökyüzü efektli katmanlı bir maket gibi görünür. Bunlara bir Gök Levhası resim üretici, basit bir lonca ve kervan sistemi ve tek tip bir ortak felaket olayı (Elektrik Denizi fırtınası) eklenir. 'Günün Gökyüzü' filmi önce sesli anlatımlı resim slaytı olur, video sonra gelir. Baskı satışı 1.1 sürümünde açılır.",
+          "risks_tr": "Konum hilesi: sahte GPS ile nadir hava avlamak. Buna karşı sunucuda kaba konum kontrolü, tek ev şehri kuralı ve şehir değiştirirken bekleme süresi gerekir. Havası hep aynı olan iklimler sıkıcı kalabilir; her bölgeye nem, rüzgâr ya da gün uzunluğundan gelen özel bir malzeme verilmeli. Qurius örneği gösteriyor ki hava tek başına bir numara olarak kalırsa ilgi söner; derin bir sosyal ticaret döngüsü şart. Ekonomiyi dengelemek ve enflasyonu önlemek ciddi bir tasarım işi. Hava ve döviz verisinin ticari kullanım lisansı alınmalı. Konum hassas bir veridir: KVKK'ya uyulmalı ve yalnızca şehir düzeyinde konum kullanılmalı. Sel, deprem gibi gerçek felaketler asla oyuna dönüştürülmemeli; kullanılan veri listesi sıkı tutulmalı.",
+          "ascii_mockup": "==================================\n GÖKMADEN         Kadıköy, sis 12°\n      .-.     ~ ~ sis ~ ~\n      |#|     Kulen: SİS GÜMÜŞÜ\n      |#|     Pencere: 38 dk kaldı\n------|#|-------------------------\n Bugün topladın: 14 sis gümüşü\n Lazım: 3 ayaz kuvarsı (Norveç)\n Teklif: Bergen'den Lars\n 4 sis gümüşü = 1 ayaz kuvarsı\n Altın Nehri +%1,2: maden bereketli\n----------------------------------\n [Kule] [Borsa] [Dünya] [Kervan]\n==================================",
+          "scores": {
+            "novelty": 4,
+            "daily_pull": 4,
+            "universality": 4,
+            "economy_fit": 5,
+            "revenue": 3,
+            "feasibility": 3,
+            "legal_safety": 4,
+            "aaa_potential": 4
+          }
+        },
+        {
+          "rank": 4,
+          "source": "yapay-zeka ekibinin TERRA INCOGNITA fikri. Jüri keskinleştirdi: Travel Frog'un kanıtladığı 'yola çıkar, mektup bekle' döngüsü ve ad koymanın duygusal gücü merkeze alındı.",
+          "name_tr": "BİLİNMEYEN DİYAR",
+          "hook_tr": "Sen uyurken yapay zekâ keşif ekibin hiçbir insanın görmediği bir gezegeni keşfeder. İlk bulduğun her şeye sen ad verirsin ve o ad sonsuza kadar herkes için kalır.",
+          "scene_tr": "Uygulamayı açıyorsun ve eski bir doğa bilimcisinin defteri açılıyor: suluboya bir harita, kenarları henüz bomboş. Küçük bir keşif kulübü kuruyor ve ekibini seçiyorsun: haritacı Demir, botanikçi Nil, izci Kofi ve moral bozulmasın diye aşçı Rosa. Erzakı yükleyip haritanın kenarındaki sisli kanyona bir rota çiziyorsun. 'Ekip yola çıktı. İlk mektup öğlen.' Kapatmadan önce Küresel Atlas'a göz atıyorsun: Brezilya'dan biri dün parlayan bir ağaç bulup ona 'Avó Lúcia' adını vermiş, Japonya'dan biri bir şelaleye kedisinin adını koymuş. Öğlen telefonun titriyor. Nil'den suluboya bir levha geliyor: gece parlayan bir güve. 'Daha kimse görmedi. Adını sen koy.' Ninenin adını yazıyorsun.",
+          "daily_loop_tr": "Ekip kamp duraklarında haber yollar: sabah, öğle ve gece birer mektup. Mektuplarda her ekip üyesinin kendi ağzından yazdığı günlükler, yeni türlerin doğa bilimi levhaları, manzara eskizleri ve kamptan kısa sesli mesajlar olur. Gelen buluşlara ad verirsin (uygunsuz adlar süzülür) ve senin adınla Atlas'a işlenirler. Karakol kurmak, keşif verisini Kraliyet Derneği'ne satmak ya da tek bir ekibin geçemeyeceği büyük çölü başka oyuncularla birlikte geçmek senin kararın. Yakında başka bir ekip varsa ve geç kalırsan keşfi o kapar. 'Günün Keşfi' bölümünde başkalarının ad verdiği türleri gezersin.",
+          "earn_spend_tr": "Oyun içinde Kâşifler Derneği ödülleri ve keşif verisi ücretlerini altın, gümüş, dolar, euro, sterlin ve satoshi ile öder. Bunları teçhizata, gemi ve zeplinlere, karakollara ve ekip eğitimine harcarsın; karakollar arasındaki ticaret bir erzak ekonomisi oluşturur. Nakde dönüş yoktur, keşfi etkileyen hiçbir şey satın alınamaz, parayla şans da satılmaz. Gerçek para tarafında ad verilen her tür ve manzara müze kalitesinde baskı, poster, çıkartma ya da defter olarak sipariş edilebilir. Keşfeden kişi, yani adın sahibi, her satıştan ödeme ortağı üzerinden telif payı alır. Bilim müzeleri, outdoor ve seyahat markaları seferlere ve bölgelere sponsor olabilir.",
+          "multi_asset_tr": "Derneğin farklı kolları farklı parayla öder: Sterlin Cemiyeti, Euro Akademisi, Dolar Coğrafya Fonu; sınır tüccarları altınla, Özgür Haritacılar satoshi ile. Canlı kurlara bakıp verini kime satacağını seçersin; karakollar birkaç metal ve parada yedek tutar. Dürüst olmak gerekirse çoklu varlık hissi dört finalist içinde en zayıf burada. Ekonomi işe yarıyor ama asıl çekim keşfetmek ve ad koymak.",
+          "founder_revenue_tr": "1) Dernek üyeliği aboneliği: aynı anda daha fazla sefer, daha büyük ekip, sesli mektuplar, yüksek çözünürlüklü levhalar. 2) Baskı mağazasının kârı; ninenin adını taşıyan bir türün posteri çok güzel bir hediyedir. 3) Her yıl basılan bir Atlas kitabı. 4) Sponsorlu seferler ve marka adı taşıyan bölgeler.",
+          "closest_existing_tr": "No Man's Sky keşiflere ad vermeyi zaten yaptı, ama milyarlarca gezegen arasında keşifler kayboluyor ve oyun gerçek zamanlı 3D bir konsol oyunu. Travel Frog (2017; 2018'de Çin'de viral oldu) yolculuğa çıkan kurbağanın kartpostal yollamasıyla 'bekle ve merak et' döngüsünün ne kadar güçlü olduğunu kanıtladı; ama ortak bir dünya, ad koyma ve ekonomi yok. arkin2space (itch.io'da bir oyun maratonu projesi) yapay zekâyla gezegenler üretip kişisel bir atlas tutuyor; atlas ortak değil. Idle Expedition ve AFK Journey gibi otomatik sefer oyunları var ama mektup, levha ya da ortak harita yok. Bilinmeyen Diyar'ın farkı tek ve kalıcı bir ortak gezegen olması: her 'ilk' kıt ve herkes onu görüyor.",
+          "mvp_tr": "Android'de altıgen karolardan oluşan bir gezegen; her karo biri ilk kez ulaştığında bir kez üretilir ve sonsuza kadar öyle kalır. İlk sürümde 4 biyom olur ve her birinin kendi doğa kuralları vardır (örneğin çölde su saklayan canlılar). Ekipte 3 rol bulunur; kişi başına 1 sefer ve günde 3 mektup vardır. Günlükleri yapay zekâ yazar, her keşif için tek bir levha çizilir ve sonsuza kadar saklanır. Ad verme denetimlidir ve ortak bir Atlas'ta gezinilir. Baskı mağazası ve telif payı 1.5 sürümünde gelir.",
+          "risks_tr": "Resim üretme maliyeti keşif sayısıyla birlikte artar; kişi başına günlük sınır koymak ve resimleri gece toplu üretmek gerekir. Üretilen canlılar rastgele bir saçmalığa dönmemeli; doğa kuralları kodla belirlenmeli, yapay zekâ yalnızca anlatmalı. Adlar denetlenmeli; marka adı ve hakaret içeren adlarla kötüye kullanım olur. Erken gelenler avantajlı kalabilir ve harita kenarı kalabalıklaşabilir; mevsim mevsim yeni kıtalar açmak çözüm. Günlük çekim mektup beklemeye dayanıyor; ekip karakterleri iyi yazılmazsa merak çabuk söner. Ekonomi ve para birimleri diğer finalistlere göre zayıf; kurucunun 'sınırsız ekonomik özgürlük' isteğini en az karşılayan fikir bu.",
+          "ascii_mockup": "==================================\n BİLİNMEYEN DİYAR   Sefer 7, Gün 3\n  ~ ~ mürekkep yayılıyor ~ ~\n [x]---[x]---[ KAMP ]---[ ? ]\n----------------------------------\n Botanikçi Nil'den mektup (12:10):\n 'Kanyonda gece parlayan bir güve\n bulduk. Daha kimse görmedi.\n Adını sen koy.'\n   [ Güve levhası: suluboya ]\n Ad: [ Fatma Nine Güvesi ]  [KOY]\n Yakında: kuzeyde başka ekip var!\n [Atlas] [Ekip] [Erzak] [Rota]\n==================================",
+          "scores": {
+            "novelty": 4,
+            "daily_pull": 4,
+            "universality": 4,
+            "economy_fit": 3,
+            "revenue": 3,
+            "feasibility": 3,
+            "legal_safety": 5,
+            "aaa_potential": 5
+          }
+        }
+      ],
+      "dropped": [
+        {
+          "name": "MIRRORHAVEN (Ayna Şehir)",
+          "reason": "Elenmedi, İkiz ile birleştirildi; iki fikir neredeyse aynıydı. Günde üç sabit an, 2 saatte bir ilerleyen şehir ve çizgi roman bölümleri İkiz'e taşındı."
+        },
+        {
+          "name": "NIGHT BAZAAR (Gece Çarşısı)",
+          "reason": "Meridyen Çarşısı ile birleştirildi. Sesli pazarlık ve yapay zekâ çırak, Meridian'ın başlangıçta boş kalacak saatleri sorununu çözüyor."
+        },
+        {
+          "name": "ECHO (Yankı)",
+          "reason": "Gökmaden ile birleştirildi. Piyasaları doğa olarak gösterme ve günlük film fikri oraya alındı. Tek başına 'piyasa sakin günlerde ne yapacağım' boşluğu vardı."
+        },
+        {
+          "name": "AETHER",
+          "reason": "Gökmaden ile birleştirildi. Tek başına finans meraklılarına dar kalıyor ve Google Play'de 'yatırım uygulaması' sanılma riski taşıyor."
+        },
+        {
+          "name": "BLOODLINE (Hanedan)",
+          "reason": "Kısa listedeydi (yenilik 2, günlük çekim 4, kalite görüntü 4). Elder Scrolls: Castles 'gerçek bir gün = oyunda bir yıl' hanedan döngüsünü, Game of Sultans da oyuncular arası evliliği zaten yapıyor; çekirdeği görülmüş."
+        },
+        {
+          "name": "THE LONG CARAVAN (Uzun Kervan)",
+          "reason": "Kısa listedeydi ve gerçekten yeni (yenilik 5). Ama başka bölgelerin senin kervanını 'mahvetmesi' güçsüzlük hissi yaratıyor; bölgeler arası nüfus dengesizliği ve hikâye üretim maliyeti de yüksek. 'Gece özeti' fikri İkiz'in bölümlerinde yaşıyor."
+        },
+        {
+          "name": "NOWHERE (Hiçyer)",
+          "reason": "Kısa listedeydi (yenilik 3, hukuki güvenlik 2). eRepublik, NationStates ve World Nations Game gibi ulus oyunları zaten var. Seçimler ve partiler Türkiye'de ve dünyada gerçek siyasete kayma, oy hilesi ve hukuki risk taşıyor."
+        },
+        {
+          "name": "COLOSSI (Devler)",
+          "reason": "Her şehir için ayrı, çok pahalı içerik gerekiyor; milliyetçilik ve şehir düşmanlığı riski var; ekonomi ve çoklu para birimiyle bağı zayıf."
+        },
+        {
+          "name": "SİKKE (Darphane)",
+          "reason": "eRepublik'te ülke paraları zaten birbirine karşı dalgalanıyor. Para politikası ayarları dar bir kitleye hitap ediyor; 'gerçek hayatta görev yaptım' kanıtları hantal ve hileye açık."
+        },
+        {
+          "name": "GÜN",
+          "reason": "Farcaster'daki DEGEN bahşiş hakkı 2024'te tam olarak 'her gün verilen, kullanılmazsa yanan bahşiş' mekaniğini yaptı. Fikir sonunda bir içerik akışına dönüşüyor ve sahte hesapları önlemenin maliyeti çok yüksek."
+        },
+        {
+          "name": "KÂŞİF (İzci)",
+          "reason": "Bir dünya değil, araç ya da sosyal uygulama hissi veriyor; kurucu bu türü reddetti. 'Önceden bilme' yapısı tahmin piyasasına çok yakın. Hollywood Stock Exchange gibi öncülleri var (bu bilgi arka plan bilgisi, bu oturumda aranmadı)."
+        },
+        {
+          "name": "KÖK",
+          "reason": "Ana döngü bir şey üretmeye dayanıyor; 22-60 yaş yetişkinlerin çoğu üretici değil, bu yüzden günlük çekim düşük. Telif ihlali riski büyük; Story Protocol ve Scratch'in remix ağaçları benzer işi yapıyor."
+        }
+      ],
+      "recommendation_tr": "Önerim MERİDYEN ÇARŞISI. Gerekçeler:\n\n1) Yenilikte en yüksek puanı alan fikir bu. 'Gerçek öğle güneşini izleyen, öğle arasında senin şehrinin üstüne gelen tek bir ortak çarşı şehri' fikrini aramalarımızda hiçbir üründe bulamadık. Buna sesle pazarlık ve sen uyurken malını satan yapay zekâ çırak eklenince, bilgili biri bile 'bunu hiç görmedim' diyecektir.\n\n2) İsteklerinin çoğunu aynı anda karşılıyor. Günde birkaç kez açmak için doğal ve sağlıklı sebepler var: öğle ritüeli, gece satışları, saat başı açılan yeni sokaklar. Dolar, euro, sterlin, altın, gümüş ve bitcoin arasında pazarlık ve ticareti seyretmiyorsun, bizzat sen yapıyorsun; ekonomik özgürlük hissini en güçlü veren fikir bu. Her bölge günde bir saat başrolde olduğu için 22-60 yaş arası her kültüre hitap ediyor. Ödülü şansla dağıtılan hiçbir şey yok ve gerçek para yalnızca gerçek ürün satışından, lisanslı bir ödeme ortağı üzerinden geliyor.\n\n3) Senin için para kazanmanın birden çok yolu var: satış komisyonu, iki ayrı abonelik, bölge sponsorlukları ve kozmetikler. Ayrıca yapay zekâ tüccarlar, 'başlangıçta çarşı boş kalır' sorununu ortadan kaldırıyor.\n\nİKİZ güçlü bir ikinci seçenek. Günlük çekimi en yüksek fikir o ve Tomodachi Life'ın 2026'daki 8,8 milyonluk satışı bu isteğin çok büyük olduğunu kanıtlıyor. Ama aynı satış 'bunu gördüm' dedirtebilir; ayrıca her kullanıcı her gün yapay zekâ maliyeti doğurduğu için tek başına bir kurucu için en pahalı ve en riskli fikir. Güzel tarafı şu: Meridyen'deki yapay zekâ çırak zaten İkiz'in ilk adımı. İleride çırağı tam bir ikize büyütmek mümkün.\n\nKod yazmaya başlamadan önce 2 haftalık ucuz bir test öneririm. Yapay zekâ görsel araçlarıyla 60 saniyelik bir 'öğle şehri' filmi ve Usta Rıfat'la sesli pazarlık edilebilen tıklanabilir bir demo yap. Bunu Türkiye'de ve yurt dışında 50-100 kişiye göster ve tek bir soru sor: 'Yarın öğlen bunu tekrar açar mısın?' Aynı dönemde ödeme ortağı (iyzico pazar yeri, Paddle ya da Payoneer) ve Google Play ödeme kuralları için bir uzmandan görüş al. Dürüst bir not: hiçbir fikir 'dünyada eşi yok' garantisi taşımaz; Meridyen sadece bizim aramalarımızda en temiz çıkan fikir."
+    },
+    "sets": [
+      {
+        "lens": "yapay-zeka",
+        "concepts": [
+          {
+            "name": "MIRRORHAVEN (Ayna Şehir): your double lives here",
+            "hook": "An AI double built from you lives in one shared city alongside a million other people's doubles. It works, trades gold, starts businesses, makes friends and falls out with your colleague's double. Every evening you get the episode of its day.",
+            "what_you_do": "Onboarding is a 3-minute voice interview: how you handle risk, what you value, how you react to rudeness. That builds your Double, a stylized painted avatar with your personality, never your real face. Every morning you give it a 20-second voice briefing, for example 'Be bolder today, move some savings into silver, and stay away from Kerem's double.' For the next 24 hours the Double acts on its own in Mirrorhaven. It picks shifts (baker, courier, broker, tailor), haggles at the market, rents a flat, co-founds a coffee stall with a friend's double and votes in district elections. Around midday it calls you in real-time voice when it needs a decision: 'Selin's double offers me 40% of her spice stall for 200 grams of gold. Yes?' At night you read or watch the Episode, a 6-panel AI comic or 30-second vertical video of its day. Every double-to-double conversation in it really happened as a dialogue between agents. Friends you invite appear as doubles, so the drama involves people you actually know.",
+            "why_open_several_times_a_day": "There are three fixed drops a day: the Morning Paper (city news generated from yesterday's events), the Midday Call (a live decision only you can make) and the Evening Episode. On top of that, real gold, FX and BTC moves ripple through the city during the day: when real gold jumps 2%, the goldsmith street booms and your Double's savings change. Plus gossip, such as 'your double and Emre's double had an argument at the tram stop.'",
+            "what_is_happening_inside": "A persistent agent simulation. The city has 5 districts and about 20 professions, and the simulation runs in ticks (one every 2 hours) instead of continuously, which keeps model costs at cents per user per day. Each Double has memory, relationships, goals and a wallet. Emergent things happen: rent rises in popular districts, partnerships form and break, a district mayor is elected from among the doubles, and rumours spread through the network. A Director agent adds a city-wide event every day (a festival, a blackout, a caravan of silk). Real price feeds drive the prices of goods in the city.",
+            "earn_and_spend": "In-world: doubles earn wages, profits and rent, and spend them on homes, clothes, business licences and tools. They also hold savings in in-app currencies that track live prices. No cash-out ever. Real money (legitimate): human creators design outfit packs, apartment interiors and shop signs, which users buy with real money. Creators get a revenue share through a payout partner (for example Stripe Connect, Paddle, or iyzico marketplace in Turkey). Real brands rent storefronts in the city where doubles can work and shop (sponsorship).",
+            "founder_revenue": "Double+ subscription (about $4.99/month): extra daily briefings, longer and animated episodes, an optional voice for your Double, a second Double such as a 'bolder you'. 20-30% commission on the creator cosmetics marketplace. Branded storefronts and sponsored city events. Very cheap user acquisition, because episodes about your friends get shared.",
+            "aaa_visual_direction": "A tilt-shift miniature city, like a hand-painted diorama seen from above at golden hour, in a Ghibli-meets-Arcane painterly style. Each Double gets a locked AI character sheet so the comic panels stay consistent. The UI is like a beautifully printed city newspaper and an old phone switchboard. Soft parallax 2.5D city with day and night lighting. The fully 3D look is avoided on purpose so it stays buildable.",
+            "multi_asset_feel": "Your Double's wallet holds Mirror-Dollar, Mirror-Euro, Mirror-Sterling, gold grams, silver ounces and sats, all tracking live real prices. Shops quote in different currencies by district (Old Town in gold, Harbour in dollars, Tech Quarter in sats), so your Double constantly converts, hedges and saves, and every morning you can see how your real-world-priced holdings moved.",
+            "universality": "Everyone is curious about 'what would I do if...' and about their friends. The relationship drama works in any culture. Agents speak each user's language, and city districts can take on cultural flavours (bazaar, piazza, night market).",
+            "novelty_check": "Similar things exist, but not in this form. Seed (Klang Games) is a PC MMO life sim where player-owned characters live 24/7, but it is heavy 3D on PC and not based on you. Status (WishRoll) is an AI-simulated social media game that reached about 1M users quickly, then reportedly saw usage drop off, because the world revolved around a fake fandom with no real people in it. SECOND is an agent that socializes to find matches for you, which is utility. AI Town (a16z) is an open-source demo. Mirrorhaven is different because your agent is modelled on you, lives in a shared economy with your real friends' agents, and its life arrives as daily serialized media. The real-friend drama and real price movements are the answer to Status-style novelty fade.",
+            "closest_existing": [
+              {
+                "name": "Seed (Klang Games)",
+                "url": "https://www.techradar.com/gaming/pc-gaming/seed-is-shaping-up-to-be-the-most-revolutionary-life-simulator-since-the-sims",
+                "how_different": "PC MMO with characters you control. Mirrorhaven is mobile and asynchronous, your agent is a psychological copy of you acting on its own, and its life arrives as episodes."
+              },
+              {
+                "name": "Status by WishRoll",
+                "url": "https://www.pocketgamer.biz/how-status-created-a-million-user-ai-social-simulation-in-a-month",
+                "how_different": "A single-player fake social feed. Mirrorhaven is multiplayer: real friends' doubles, a shared economy and real price feeds."
+              },
+              {
+                "name": "SECOND - Social Agent",
+                "url": "https://apps.apple.com/us/app/second-social-agent/id6480331250",
+                "how_different": "Agents chat to network and match people. Mirrorhaven is a living city drama with jobs, money and events."
+              },
+              {
+                "name": "AI Town (a16z)",
+                "url": "https://github.com/a16z-infra/AI-town",
+                "how_different": "A developer demo with generic NPCs, not a consumer product."
+              }
+            ],
+            "mvp_scope": "Android app (Flutter or Kotlin/Compose) with a Supabase/Postgres backend. One city, 5 districts, 8 professions, a 2.5D painted map with tap-to-inspect. Simulation ticks every 2 hours on a cheap LLM with one strong model for the daily Director and Episode writing. 6-panel comic episode with a consistent character via image generation. Morning briefing by voice (speech-to-text), Midday Call as a voice note at first (real-time voice later). Live price feeds for XAU, XAG, USD/EUR/GBP/TRY and BTC. Friend invites. Subscription through Google Play Billing. Cosmetics marketplace in v2.",
+            "biggest_risks": "Model cost per agent at scale (mitigation: tick batching, small models, memory summarization). Moderation of agent behaviour and user briefings. Novelty fade after week 2, which needs a strong social graph and a city-wide seasonal arc. Privacy and likeness: keep avatars stylized and any voice cloning strictly opt-in. Cold start when friends are absent (fill the city with house NPC doubles that clearly read as NPCs)."
+          },
+          {
+            "name": "NIGHT BAZAAR (Gece Çarşısı): haggle by voice, sell while you sleep",
+            "hook": "A legendary market that never closes. Every merchant is an AI that remembers you and haggles with you out loud in your own language, and your own AI shopkeeper sells your real work there to the whole world while you sleep.",
+            "what_you_do": "You walk lantern-lit lanes, each themed on a world city (Istanbul, Marrakech, Lagos, Mumbai, Oaxaca, Kyoto). You hold the mic and haggle by voice with AI merchants: a spice dealer who flatters, a gold assayer who never smiles, a carpet weaver who tells family stories. Each one remembers your last visit, your manners and your debts. There are two layers. (1) The play layer: buy goods cheaply in one lane and sell dear in another, where talking skill matters (charm, patience, walking away). Merchant prices move with live gold, FX and BTC, and with daily caravan arrivals. (2) The real layer: anyone can open a Stall and list real things they make, such as digital art, music, recipes, templates, online lessons or print-on-demand designs. They then train an AI Shopkeeper with a persona, a voice, a price floor and a story. That shopkeeper haggles with real buyers 24/7 in 30 languages. In the morning you read the transcripts: 'Sold 3 prints to a buyer in São Paulo after a 6-minute haggle; she wanted a discount for her daughter's birthday.'",
+            "why_open_several_times_a_day": "Caravans arrive at fixed hours (08:00, 13:00, 20:00 local) and shake up prices. Your Stall's overnight sales and the funniest haggle transcripts are waiting for you. Merchants' moods change with the real market (the assayer is grumpy when real gold falls). A daily Haggle of the Day replay ranks the best voice negotiations, and those clips are very shareable. Lanes 'open' following the real night in each city, so the world is always moving.",
+            "what_is_happening_inside": "A living market simulation. Each AI merchant has an inventory, a cash position, a personality, memory and relationships with other merchants (they gossip about you). The real-time voice pipeline (speech-to-speech) runs merchant dialogue with hard pricing rules enforced in code, never left to the model. Live feeds price the precious-metal and FX goods. Creator shopkeepers are separate agents bounded by seller-set floors and rules; payment is executed only through the licensed partner.",
+            "earn_and_spend": "In-world: coins earned through haggling and trading skill (dollar, euro, sterling, gold grams, silver and sats that track real prices), spent on carts, stall upgrades, lane licences, reputation favours and cosmetic lanterns. Never cash-out. Real money: sellers earn from real sales of real goods and services, with checkout, KYC and payouts handled by a licensed marketplace partner (Stripe Connect, Paddle, iyzico marketplace). The app never holds the money. Buyers pay real prices, which the shopkeeper can only negotiate within the seller's floor.",
+            "founder_revenue": "10-15% take rate on real stall sales. Shopkeeper Pro subscription for sellers (voice clone, more languages, analytics, multiple shopkeepers). Optional player subscription for unlimited voice-haggle minutes (voice has a real cost, so the free tier is capped daily). Sponsored brand merchants (a real tea or coffee brand as a merchant character).",
+            "aaa_visual_direction": "Painterly night-market cinema: volumetric lantern light, smoke, rain reflections on stone, in an Arcane and Disco Elysium painting style. Merchants are AI-generated, consistent, half-body portraits with real-time lip-synced talking-head animation. 2.5D parallax lanes you swipe through. Every currency has its own coin art, and gold glows when the real price is rising.",
+            "multi_asset_feel": "Every merchant has a preferred currency: the assayer quotes in gold grams, the Lagos lane in dollars, the London curio shop in sterling, the cyber-stall in sats. Arbitrage between currencies and lanes is part of the skill, and your purse visibly reprices live with real markets.",
+            "universality": "Haggling is one of the oldest and most universal human pleasures, from the Grand Bazaar to Mexican mercados to Indian bazaars. Lanes for many cultures, plus multilingual voice, make it feel local everywhere. Adults who would never play a 'game' will haggle with a funny carpet seller.",
+            "novelty_check": "Pieces exist separately but not together. Bargainer.ai and Turkish Carpet Salesman are typed browser toys for haggling with an LLM seller. The MART research covers LLM merchant NPCs. AI Garage Sale (by BRAIN) has AI salespeople haggling over goods. Goldie Chat and Nibble are store negotiation chatbots. Anthropic's Project Deal was an internal experiment with agents trading for staff. No search turned up a voice-haggling world combined with creator stalls run by AI shopkeepers that sell real goods. The typed toys stayed toys because they had no persistent world or economy and nothing real to sell. This concept has both.",
+            "closest_existing": [
+              {
+                "name": "Bargainer.ai / Turkish Carpet Salesman",
+                "url": "https://www.mobygames.com/game/200860/turkish-carpet-salesman/",
+                "how_different": "Text-only one-off toys. Night Bazaar is a persistent voice world with memory, an economy and real commerce."
+              },
+              {
+                "name": "AI Garage Sale (BRAIN)",
+                "url": "https://www.trendhunter.com/trends/ai-garage-sale",
+                "how_different": "A single store run by AI salespeople. Night Bazaar is a game world plus a creator marketplace where each creator's agent sells their own work."
+              },
+              {
+                "name": "Goldie Chat / Nibble",
+                "url": "https://apps.shopify.com/goldie-chat",
+                "how_different": "B2B negotiation widgets inside existing shops, not a destination or an experience."
+              }
+            ],
+            "mvp_scope": "One lane (Istanbul), 6 AI merchants, voice haggling through a real-time speech API with prices enforced server-side, live XAU/XAG/FX/BTC feeds, 3 daily caravans. Seller stalls for instant-delivery digital goods only (fewer refund and shipping issues), one payout partner, Turkish and English. Daily Haggle of the Day replay. Android with Kotlin/Compose or Flutter; backend on Supabase plus serverless functions.",
+            "biggest_risks": "Real-time voice cost per minute (cap free minutes, use cheaper speech-to-text, LLM and text-to-speech chains for minor merchants). Marketplace cold start (hand-recruit the first 200 creators, especially Turkish illustrators and musicians). Payment and KYC compliance, which the partner handles. Prompt injection by buyers trying to break the shopkeeper's floor (floors and pricing are deterministic code). Fraud and IP-infringing listings need review."
+          },
+          {
+            "name": "BLOODLINE (Hanedan): a family that lives a generation a month",
+            "hook": "Found a House in a shared world where one real day is one year. Your great-granddaughter will be born this spring, she may marry into a family from Lagos, and the whole saga can end up printed as a hardcover book on your shelf.",
+            "what_you_do": "You create a founder couple or a single founder and a family crest. AI generates each family member as a character with inherited traits (temper, talent, ambition) and a portrait that ages, with children's faces genuinely blended from both parents. You make 3-5 decisions a day: which child studies trade or medicine, which venture the family treasury backs, whether to accept a marriage proposal from another real player's House (dowries negotiated in gold), and whom to name heir. Characters grow up, write you letters ('Grandmother, the silver mine failed. I'm sorry'), have children and die. AI writes eulogies, and the tapestry family tree grows across the screen. Houses form alliances and rivalries, and a daily World Chronicle names the rising and falling Houses.",
+            "why_open_several_times_a_day": "Real time drives life events: births, coming-of-age, illness and deaths happen on real clocks (a year passes every day, so something always happens). Letters from heirs arrive in the morning and evening. Proposals from other Houses wait for an answer. The treasury moves with live gold, FX and BTC prices. The Chronicle may mention your House.",
+            "what_is_happening_inside": "A persistent shared world (one continent with cities and trade routes) where thousands of AI-driven family members live, age and relate. Players intervene at key moments. A genetics-and-personality engine is deterministic code, with randomness that is free and never sold. LLMs write letters, dialogue and the chronicle. Image generation makes portraits only at life events (birth, coming of age, marriage, old age) from a face reference so they stay consistent. Real price feeds drive the family treasury and ventures.",
+            "earn_and_spend": "In-world: the family treasury holds in-world dollars, euros, sterling, gold, silver and BTC-indexed holdings, earned through ventures, trade, marriages and offices, and spent on estates, education, crests, portrait commissions and festivals. No cash-out, and no paid random outcomes. Real money (legitimate): physical products made from your saga, such as a hardcover Chronicle of your House, canvas family portraits and crest prints through print-on-demand partners (Lulu, Printful). Human artists sell crest designs and portrait styles in a marketplace with a revenue share through a payout partner.",
+            "founder_revenue": "Patron subscription (more heirs to follow, longer letters, elder voice narration, animated portraits). Print sales (a $35-60 hardcover with healthy margin, and gift-worthy). 20-30% cut on the crest and art marketplace. Seasonal cosmetic eras (Renaissance, Ottoman, Silk Road styles).",
+            "aaa_visual_direction": "Old-master oil-painting look with gilded frames; portraits subtly breathe and blink (short AI video loops). Illuminated-manuscript UI with wax seals on letters. A woven tapestry family tree you pinch-zoom across centuries. Parchment-style world map with ink that spreads as Houses expand. Painterly 2D throughout, which makes it look high-end and cheap to build.",
+            "multi_asset_feel": "The House treasury is a vault with separate chests: gold bars, silver, dollar, euro and sterling notes, and a 'digital vault' in sats, all repricing live with real markets. Dowries, inheritances and inheritance tax move across those currencies, and heirs argue in letters about whether to hold gold or sterling.",
+            "universality": "Family, legacy, ancestry and marriage alliances matter in every culture and especially to adults aged 22-60. Family structures stay flexible (adoption, chosen family, regional naming customs), so anyone can tell their own lineage story.",
+            "novelty_check": "Dynasty games exist but not like this. Crusader Kings is a PC grand strategy game. Bloodlines & Banners (Steam) is turn-based with AI-assisted art and friend-code multiplayer. Bitter Lords is a mobile take on CK. BitLife covers one life in text. None found has a shared, real-time, always-on world where real players' Houses intermarry, portraits age and blend generationally, AI writes letters and chronicles, and the saga becomes a physical book.",
+            "closest_existing": [
+              {
+                "name": "Bloodlines & Banners",
+                "url": "https://store.steampowered.com/app/5264160/",
+                "how_different": "A turn-based PC strategy game. Bloodline is a mobile, real-time shared world with AI-written letters, aging generated portraits and printed chronicles."
+              },
+              {
+                "name": "Bitter Lords",
+                "url": "https://www.producthunt.com/products/bitter-lords",
+                "how_different": "Single-player, CK-like mobile game, with no live shared world or generative family media."
+              },
+              {
+                "name": "BitLife",
+                "how_different": "One text life at a time. Bloodline follows lineages over generations and intermarries them with real players."
+              }
+            ],
+            "mvp_scope": "One continent map and 8 cities. House creation and portraits generated with face consistency. Real-time aging (1 day equals 1 year). 4 decisions a day. Letters and chronicle from an LLM. Marriage proposals between players. Treasury with live price-indexed assets. Print-on-demand chronicle PDF export to Lulu in v1.5. Android, Supabase, image generation via an API.",
+            "biggest_risks": "Image generation cost (generate only at life events and cache). Portrait consistency across generations (seeded face embeddings). Pacing for younger users (add a 'sprint season' mode). Culturally sensitive marriage and family norms (flexible structures, opt-in). Letting users choose whom their characters marry keeps the social layer cooperative, but harassment via proposals needs blocking and moderation."
+          },
+          {
+            "name": "ECHO (Yankı): a world wired to the real planet",
+            "hook": "Everything that happens on Earth today happens, transformed, in Echo. When real gold rises, Echo's Golden River floods its banks. When bitcoin swings, lightning storms hit the Electric Sea. When it rains in your city, it rains on your home island. Millions of people live in a fantasy world whose weather, seasons and economy are the real planet's heartbeat.",
+            "what_you_do": "You get a home island linked to your real city. You choose a calling: fisher, miner, merchant captain, cartographer or festival maker. Every day you plan around the planet's live signals: real gold and silver prices set mine yields on the Gold and Silver Rivers, real FX rates set trade winds between the Dollar, Euro and Sterling Isles, BTC volatility sets the storms on the Electric Sea, real local weather and moon phase set your island's harvest, and big real sports results trigger festivals in that country's island. You send ships, build, craft and trade with other players. When a big real move happens (for example BTC down 10%), the Electric Sea floods and the whole world has 24 hours to cooperate on building dikes, with every contribution visible on the globe. Each evening the AI Chronicler releases Echo Daily, a 60-second cinematic film of what the planet's data and the players did to the world that day.",
+            "why_open_several_times_a_day": "The world literally changes with real markets and weather throughout the day: the Golden River at 9:00 is different from 15:00, a storm is forming over the Electric Sea, it has started raining on your island because it is raining at home. Collective events have 24-hour deadlines. Echo Daily drops every evening. Friends' islands send ships.",
+            "what_is_happening_inside": "A shared persistent world simulation fed by a curated set of live data feeds (metals, FX, BTC, weather, moon, sunrise and sunset, major sports results). Tragedies such as wars, disasters and deaths are deliberately excluded and never gamified. An AI Director agent turns data deltas into world events and narrative. Player actions aggregate into world state: cities grow where players cluster, and new lands are AI-generated when collective exploration reaches the map's edge. The Chronicler agent writes and storyboards the daily film from logged events.",
+            "earn_and_spend": "In-world: catches, ore, cargo and crafted goods sell for island currencies (Dollar Isle, Euro Isle, Sterling Isle, gold dust, silver, sats) that track real prices. They are spent on ships, buildings, island beautification and festival hosting. No cash-out, no betting on data moves; data only shapes the environment you plan in. Real money (legitimate): real-world sponsorship (tourism boards and brands sponsor islands and data-driven festivals, for example a coastal city's island festival when the real season opens). Lore writers and artists sell island themes and ship designs in a marketplace with a revenue share through a payout partner.",
+            "founder_revenue": "Season Pass and subscription (more ships, island customization, Echo Daily in high resolution, personal 'your island today' clips). Sponsorships of islands and festivals sold to tourism boards and brands. 20-30% marketplace commission.",
+            "aaa_visual_direction": "A living hand-painted globe in a Moebius-meets-Ghibli style, where data appears as nature: a river glowing with gold-leaf, purple lightning over a neon sea, aurora when markets are calm. Smooth zoom from planet view to your island diorama. Echo Daily films are made from AI video generation on locked style references, edited by the Chronicler.",
+            "multi_asset_feel": "Currencies are geography: you literally sail from the Dollar Isle to the Euro Isle, and the exchange rate is the real one, felt as headwind or tailwind. Gold and silver are rivers, BTC is the electric ocean. Holding and moving between them is the core of the economy, without any cash-out.",
+            "universality": "Your real city and your real weather are in the game, so every user in every country sees home in it immediately. Gold, the dollar, the weather and football are universal topics, and the daily film gives everyone something to share and talk about.",
+            "novelty_check": "Real-data games exist only in narrow forms. Qurius uses local weather and moon phases ('connected reality'). Landlord GO uses real property prices. Stock Game-Capitalism links virtual stocks to real ones. None found turns many global live feeds into the climate of one shared fantasy world with collective events and a daily AI-made film. It avoids prediction-market territory because players never stake on outcomes; data is the weather, not a bet.",
+            "closest_existing": [
+              {
+                "name": "Qurius (icejam)",
+                "url": "https://www.alistdaily.com/media/qurius-introduces-connected-reality-mobile-gaming",
+                "how_different": "Personal weather and moon effects only. Echo is a shared world driven by global markets, weather and sports, with collective events and AI chronicles."
+              },
+              {
+                "name": "Landlord GO",
+                "url": "https://www.pocketgamer.com/landlord-go/how-landlord-go-uses-real-world-data-to-deliver-the-most-authentic-property-simu",
+                "how_different": "Realistic property tycoon on a real map. Echo is fantasy and stylized, with data turned into nature."
+              },
+              {
+                "name": "Stock Game-Capitalism",
+                "url": "https://apps.apple.com/app/id6450101002",
+                "how_different": "A stock trading sim. Echo has no trading of real-indexed instruments as a bet; it is a living world."
+              }
+            ],
+            "mvp_scope": "One painted globe with 12 islands linked to 12 real cities. 10 data feeds (XAU, XAG, USD, EUR, GBP, TRY, BTC, weather for the 12 cities, moon, sunrise and sunset). 3 callings with a simple craft-and-trade loop. One collective event type. Echo Daily as an illustrated slideshow with voice narration first, video later. Android, Supabase, cron data ingestors, an LLM Director.",
+            "biggest_risks": "Abstraction: the core loop must be fun even when markets are flat, so seasonal storylines are needed. Accidentally gamifying real suffering (strict feed allowlist). Data licensing for some feeds (use licensed or free APIs with commercial terms). Video generation cost (one shared daily film for everyone, so it is cheap per user)."
+          },
+          {
+            "name": "TERRA INCOGNITA (Bilinmeyen Diyar): the planet nobody has seen",
+            "hook": "Every night while you sleep, your AI expedition explores a planet that no human has ever seen, because it is generated the moment someone first steps there. Whatever your crew finds first is yours to name forever, for everyone: a glowing moth named after your grandmother, a canyon named after your hometown.",
+            "what_you_do": "You run a small expedition society. You hire an AI crew with personalities and skills (a cartographer, a botanist, a scout, a cook who keeps morale up), choose supplies and route the next leg on the shared map's frontier. Then you let them go. Overnight and during the day, the crew explores autonomously and writes a field journal: diary entries in each crew member's voice, naturalist plates of new species, watercolour sketches of landscapes and short voice messages from the camp. When you return you read what they found, name the discoveries (filtered for decency) and they become permanent canon in the Global Atlas with your name on them. You decide whether to build an outpost, sell field data to the Royal Society, or join a joint expedition with other players to cross a great desert that no single crew can manage.",
+            "why_open_several_times_a_day": "The expedition sends dispatches at camp stops (morning, midday, night). Discoveries can be claimed by someone else if you are slow (another crew is nearby on the frontier). The Atlas updates live as thousands of crews push the map's edge, and a 'Discovery of the Day' feature lets anyone visit species other people named.",
+            "what_is_happening_inside": "A single, shared, permanent planet generated lazily. Each map cell is generated once by AI (terrain, biome, ecology rules, species with consistent biology) the first time any crew reaches it, then frozen forever for everyone. Crew agents plan, take risks, argue, get lost and write logs. Ecology rules make species fit their biome (deserts have water-hoarding creatures), so the world feels coherent instead of random noise. Outcomes depend on route planning, crew composition and supplies, and nothing that affects discovery can ever be bought.",
+            "earn_and_spend": "In-world: the Explorers' Society pays bounties and data fees in gold, silver, dollar, euro, sterling and sats that track real prices. You spend them on gear, ships, airships, outposts and crew training; trade posts between outposts make a player economy of supplies. No cash-out, no paid randomness. Real money (legitimate): every named species and landscape can be ordered as a museum-quality naturalist print, poster, sticker sheet or notebook through print-on-demand, and the discoverer (as the name holder and curator) receives a royalty share of each sale through a payout partner. Science museums, outdoor and travel brands can sponsor expeditions and regions.",
+            "founder_revenue": "Society membership subscription (more simultaneous expeditions, larger crews, voice dispatches, high-resolution plates). Print-store margin (prints of named species make natural gifts). A yearly printed Atlas book. Sponsored expeditions and branded regions.",
+            "aaa_visual_direction": "A Victorian naturalist's journal brought to life: Ernst Haeckel-style plates, watercolour cartography on aged paper, ink that spreads across the map as crews advance. Discovery moments get a short cinematic 'arrival' shot generated on a locked style. Brass-and-leather expedition UI. Coherent, painterly and gallery-quality, using no real-time 3D at all.",
+            "multi_asset_feel": "Different powers of the Explorers' Society pay in different currencies (the Sterling Society, the Euro Academy, the Dollar Geographic Fund, gold for frontier traders, sats for the Free Cartographers). You choose whom to sell to depending on live rates, and outposts keep reserves in several metals and currencies.",
+            "universality": "Curiosity, discovery and putting your name or your loved one's name on something permanent are universal. Adults who don't play games love collecting, nature and travel, and naming a species after someone is deeply emotional across cultures.",
+            "novelty_check": "No Man's Sky has procedural planets with discovery naming, but it is 3D console and PC, with discoveries mostly lost in an endless universe and no AI-written journals. Planet Explorers (iOS) does offline AI-generated expeditions with Apple's on-device model, has tiny traction and nothing shared. SpaceMolt is a space MMO where AI agents play and humans watch. None found combines one shared, permanent, AI-generated planet, overnight autonomous crews, naturalist journals and a royalty print store for discoverers.",
+            "closest_existing": [
+              {
+                "name": "No Man's Sky",
+                "how_different": "Real-time 3D survival across billions of planets where discoveries rarely matter. Terra Incognita has one shared planet, so every first discovery is scarce and visible, explored asynchronously by AI crews."
+              },
+              {
+                "name": "Planet Explorers (iOS)",
+                "url": "https://apps.apple.com/us/app/-/id6747460400",
+                "how_different": "Offline, single-player and template-based. Terra Incognita is a shared, persistent world with an economy and real royalties."
+              },
+              {
+                "name": "SpaceMolt",
+                "url": "https://www.pcgamer.com/software/ai/this-space-mmo-was-coded-by-ai-is-played-by-ai-and-all-us-meatbags-can-do-is-watch-them",
+                "how_different": "AI-only MMO for developers. Terra Incognita is a consumer experience in which humans direct and own discoveries."
+              }
+            ],
+            "mvp_scope": "Hex-map planet generated lazily. 4 biomes at launch, each with ecology rules. 3 crew roles. Up to 1 expedition per user with 3 dispatches a day. LLM for journals and image generation for species plates (one plate per discovery, cached forever). Naming with moderation. Shared Atlas browser. Print-on-demand integration with a discoverer royalty through a payout partner in v1.5. Android, Supabase/Postgres with PostGIS-style hex storage.",
+            "biggest_risks": "Image generation cost scales with discoveries (cap per user per day, generate in batches at night). Keeping generated biology coherent rather than random (rule-based ecology plus LLM description). Name moderation and trademark abuse. Frontier crowding and early-player advantage (open new continents in seasons). Making nights 'feel alive' needs strong writing for crew personalities."
+          }
+        ]
+      },
+      {
+        "lens": "canli-dunya",
+        "concepts": [
+          {
+            "name": "MERIDIAN: The City That Follows Noon",
+            "hook": "A golden floating city circles the Earth and stays under the noon sun all the time. At your lunch hour it is literally over your city, and for that hour your city's people run its Grand Bazaar. It reaches Jakarta at 05:00 UTC, Istanbul at 09:00, Lagos at 11:00 and Sao Paulo at 15:00, carrying each region's goods to the next.",
+            "what_you_do": "You open the app to a slowly turning stylized Earth. The day/night line sweeps across it, and Meridian's shadow slides over real cities, with a live banner such as 'Over Istanbul, 34 min left. Lagos next.' You own a stall in the city: a small shop you design and stock with things you made in a template-guided creation studio (rugs, lamps, avatar clothing, murals, music loops; AI-assisted generation with moderation). When the city is over your region, it is your Harbor Hour. Your district's stalls are lit up and placed at the front, the city takes on your real local weather (rain in Istanbul means rain in the bazaar), and local banners go up. In other regions' hours you shop and trade, and some goods only show up during their home region's hour: Lagos-made designs appear in Lagos hour, Javanese batik in Jakarta hour. Traders buy in one hour and resell in another where demand is different. At 12:00 UTC, when the city crosses Greenwich, the Noon Bell rings and a global showcase reveals the day's most-loved creations. The city's latitude follows the real subsolar point, so in December it flies over the southern tropics and in June over the northern ones: real astronomy works as the seasons. The hours when noon is over the Pacific become Ocean Hours, with NPC sea-traders, storms and rare deep-sea materials, instead of an empty city.",
+            "why_open_several_times_a_day": "At lunch the city is overhead, which is the main ritual. In the morning you check what Jakarta and Delhi sold overnight and restock. In the evening you see whether your goods sold in the Americas hours. Push notifications are factual and opt-in: 'Meridian arrives in 10 min', 'Your rug sold in Sao Paulo'. Price boards and the city's look change every hour.",
+            "what_is_happening_inside": "One persistent city for the whole planet, rotating through 24 longitude bands. Each hour brings a new host culture, new weather, new regional goods and a different set of buyers. Over months the city's districts grow and change based on what each region builds and buys.",
+            "earn_and_spend": "In-game: earn by selling creations, trading goods between regional hours, running stall services (curating, guiding, commissions), and Ocean Hour salvage. Spend on materials, stall upgrades, homes on the higher terraces (Low Docks up to Sun Terraces), avatar items, and commissions to other creators. Real money for users: when a buyer spends premium Sunmarks (bought through Google Play) on your creation, you earn Sunmark revenue. Above a threshold, after identity checks (KYC), you can cash out a revenue share through a payout partner such as Payoneer, Tipalti or Stripe Connect, the way Roblox DevEx works. Only creator sales count. Gains from holding or trading the market currencies can never be cashed out.",
+            "founder_revenue": "Commission on all Sunmark sales (30-50%). Meridian Pass subscription with cosmetic city housing, extra stall slots and a creation-studio credit allowance. Paid featured placement for stalls. Brand sponsorship of Harbor Hours, for example a coffee brand sponsoring Istanbul hour or a bank sponsoring Lagos hour, shown as tasteful in-world banners and festival props.",
+            "aaa_visual_direction": "'Solar Baroque': brass, white marble and stained glass under a hard, high noon sun with very short shadows, floating over a painterly sea of clouds. Each Harbor Hour re-skins the city with that region's ornament library: Iznik tiles, Yoruba adire indigo, Javanese batik, Brazilian azulejos and so on. The libraries are generated with AI tools, cleaned up by an artist and checked by cultural reviewers. Use a tilt-shift diorama camera with layered 2.5D isometric scenes (pre-rendered AI art) plus real-time light, cloth and particle effects in Unity URP or Godot. The globe is a single shader.",
+            "novelty_check": "Searches found sky-city builders (Celestial City Fantasy), sun/time-zone visualizers (Dynamic Earth Sun View, Sun TimeZone) and island trading games. None combines a shared city locked to the real sun with region-by-region market hours and a creator economy.",
+            "closest_existing": [
+              {
+                "name": "Celestial City Fantasy",
+                "url": "https://apps.apple.com/us/app/-/id6740255518",
+                "how_different": "A single-player sky-city management game with no real-world time, location or player economy."
+              },
+              {
+                "name": "Dynamic Earth Sun View",
+                "url": "https://hershelcat.itch.io/dynamic-sun",
+                "how_different": "A real-time day/night Earth visualization that its creator says is 'not a game': nothing to do, no economy."
+              },
+              {
+                "name": "Roblox UGC marketplace",
+                "how_different": "Proves that creator cash-out through DevEx works, but it is a catalog. Meridian ties selling to a shared place, time zones and regional identity."
+              }
+            ],
+            "mvp_scope": "Android only. Animated globe plus one city screen in 2.5D, with 24 hour-bands computed from UTC. Stalls built from about 10 item templates, with AI texture/pattern generation behind moderation. A buy/sell marketplace. Market wallets in USD, EUR, GBP, XAU, XAG and BTC, plus TRY, NGN, BRL and IDR, from a cached server price feed. Harbor Hour highlighting, a real weather overlay per band, the Noon Bell showcase, push alerts. Server-authoritative double-entry ledger in Postgres, Play Integrity checks, Google Play billing for Sunmarks. Creator cash-out is turned on later, roughly 4-6 months after launch, once fraud controls have been proven.",
+            "biggest_risks": "Some hour bands will be thin at launch: lean on Ocean Hours and NPC traders, and launch in a few strong regions first. Moderating AI-generated content and intellectual-property misuse in creations. Multi-account and bot fraud aimed at creator payouts. Inflation in the virtual economy. Cultural motifs could feel appropriated unless local creators make most of them."
+          },
+          {
+            "name": "THE LONG CARAVAN: One Road, Steered by the Whole Planet in Turns",
+            "hook": "One endless caravan crosses a vast hand-painted fantasy continent, and humanity takes turns at the reins. Each region commands it for a four-hour evening watch. At lunch you open the app to find out what the Brazilians, the Indonesians and the Turks did with your caravan while you slept.",
+            "what_you_do": "You open the app to the 'Overnight Chronicle': a 60-90 second illustrated, narrated recap of the watches since you last looked ('While you slept, the Sao Paulo watch traded our salt for a wounded sky-whale and took the Cursed Pass...'). Then you see the map: a lantern-lit line of thousands of wagons, one of them yours. Your wagon is your home, with cargo, crew, animals and decorations. When it is your watch (your region's 18:00-22:00), the caravan meets forks, towns, storms and strangers. Players take roles. Scouts play short skill mini-games to reveal what lies down each road. Quartermasters propose trades with towns. Envoys negotiate with AI-voiced town leaders. Everyone then votes, with weight from contribution during the watch and never from money. Outside your watch you trade with other wagons, craft, repair, read scout reports, and prepare proposals that the next watch will inherit. Real data runs the road. The caravan's weather is the real current weather of the commanding region's anchor cities. Each town prices goods in a different currency (dollars, euros, sterling, gold, silver, bitcoin) at real rates, so a route can be a currency decision as well as a story decision.",
+            "why_open_several_times_a_day": "In the morning or at lunch: the Overnight Chronicle, a story you missed. In the afternoon: proposals and scout intel from the watch before yours. In the evening: your watch, when the decisions are live. The story always moves on without you, so curiosity has a built-in schedule.",
+            "what_is_happening_inside": "A single persistent journey for the whole planet. Seasons of about 8 weeks each have an authored destination ('The Road to the Glass Sea'). Between those authored milestones, events are generated by a language model that is constrained by a deterministic rules engine. Choices permanently shape the map, and towns remember what earlier watches did to them.",
+            "earn_and_spend": "In-game: personal cargo held across several assets (gold dust, silver, and in-game USD, EUR, GBP and BTC tracking real prices). Earn from trading at towns, crafting, scouting rewards and contracts posted by other wagons. Spend on wagon upgrades, animals, crew, cosmetics and town goods. Votes and command can never be bought. Real money for users: the Chroniclers' Guild. Players submit illustrations, town lore, songs and character designs. Pieces made canon by the community and editors earn a sponsor-funded bounty plus a share of Season Book sales, paid through a payout partner.",
+            "founder_revenue": "Season pass (Chronicle Pass) with cosmetic wagon themes and an extended personal chronicle. Cosmetic shop. A personalized Season Book: a digital or printed artbook of the season's journey with your wagon and your decisions written in, sold through print-on-demand. Brand-sponsored towns and guilds that fit the fiction, such as a tea brand as a caravanserai.",
+            "aaa_visual_direction": "Painterly epic in the spirit of Moebius and Studio Ghibli: wide vistas, dusk light, thousands of lanterns. Recaps are AI-assisted animated paintings (image-to-video from an approved style bible) narrated with multilingual AI voices. The map is a parallax painted scroll. Wagons are modular 2D illustrated kits, so every player's wagon looks unique.",
+            "novelty_check": "Searches found no game in which command of one shared expedition rotates around the world by time zone. Crowd-control experiments (Twitch Plays Pokemon, Reddit r/place) were one-off events that turned chaotic. Guild Wars 2 has scheduled world events, but nobody hands anything over to anybody.",
+            "closest_existing": [
+              {
+                "name": "Guild Wars 2 megaserver world events",
+                "url": "https://wiki.guildwars2.com/wiki/The_Megaserver_System:_World_Bosses_and_Events",
+                "how_different": "Repeating timed boss events that reset each time. Nothing persists, and regions do not inherit each other's consequences."
+              },
+              {
+                "name": "Twitch Plays Pokemon / Reddit r/place",
+                "how_different": "One-off mass-input stunts, chaotic and finished within weeks. The Caravan has roles, time-boxed watches, contribution-weighted votes and an ongoing season structure."
+              },
+              {
+                "name": "The Oregon Trail",
+                "how_different": "A single-player journey. Here a single journey is shared by the whole world and handed from region to region."
+              }
+            ],
+            "mvp_scope": "Start with 3 watches (Asia-Pacific, Europe/Middle East/Africa, Americas) and grow toward 6 as players arrive. One 8-week season on a painted map with about 40 nodes and 5 decision types (fork, trade, negotiate, hazard, camp). Text-plus-illustration recaps generated per watch. Wagon management, town markets with a real price feed, real-weather tint, role mini-games (3 at launch). Flutter with Rive, or Unity 2D. Server-side rules engine, plus language-model calls only for prose, with outcomes computed by code.",
+            "biggest_risks": "Story quality and language-model cost at scale: cache, template and author the key beats. Uneven population between watches: merge or split watches dynamically. Players may feel powerless when another region 'ruins' things, so make every outcome recoverable and fun to blame. Moderation of user lore. Retention between seasons."
+          },
+          {
+            "name": "AETHER: The Sky Made of the World's Money",
+            "hook": "The world's real markets become a living sky. Bitcoin's volatility is lightning over the Ember Sea, gold's moves are the warmth of the Sun Isles, the dollar is the jet stream, and the euro and sterling are trade winds. When the Fed announces a rate decision, the whole sky goes dark in a scheduled eclipse that millions watch live.",
+            "what_you_do": "You captain an airship in a huge cloudscape of floating islands. Each island is a market: Gold Isle, Silver Reef, Dollar Citadel, Euro Archipelago, Sterling Cliffs, the Ember volcano (BTC), and regional ports for the lira, naira, real and rupiah. The weather is rendered live from market data. A sharp BTC sell-off is a storm front rolling across the sky. A quiet FX weekend, when forex markets really are closed, leaves the air dead calm while the Ember volcano keeps rumbling. Your cargo holds are your in-game holdings, and moving cargo between islands is how you convert between assets. Flights take real minutes, and wind and storms change speed and risk. Storms are dangerous but give the most wind energy, so reading the sky is the skill. You take freight contracts from NPCs and player guilds ('deliver 2 oz of gold to Lagos Port before its sunset'), build routes, join a fleet, and help hold ports. Scheduled macro events (central bank decisions, inflation releases) become announced sky phenomena with countdowns, and the sky changes at the real release minute.",
+            "why_open_several_times_a_day": "The sky is never the same twice, because it is the real world's money breathing. People check it the way they check the weather: 'Is there a storm over Ember right now?' Your ship is in flight and lands in 20 minutes. Eclipse events are fixed appointments that people talk about. Weekends feel different from weekdays.",
+            "what_is_happening_inside": "A single shared sky for everyone, driven minute by minute by real prices and economic calendars, plus a player-run layer of guilds, ports and freight routes on top.",
+            "earn_and_spend": "In-game: cargo assets can only be earned, never bought with real money. Earn by completing contracts, running ferry and escort services, and holding ports. Spend on fuel, crew, repairs, port fees and hull upgrades. Premium currency buys only cosmetics: sails, figureheads, hull paint, captain outfits, cabin interiors. Real money for users: designers of ships, sails and figureheads (template editor) earn a revenue share on sales through a payout partner. Seasonal Regatta leagues have free entry, are scored on contracts delivered and seamanship rather than portfolio profit, and pay sponsor-funded prizes where skill contests are legal.",
+            "founder_revenue": "Cosmetics and Captain's Pass. Island and eclipse sponsorships by regulated fintechs and brands where advertising rules allow. A business-to-business sideline: license the 'market weather' renderer as a widget or live wallpaper for media and fintech apps. Consumer live wallpaper and widget showing today's market sky, as a paid add-on.",
+            "aaa_visual_direction": "Turner and Aivazovsky in motion: oil-paint skies, golden-hour light, towering clouds, brass-and-canvas airships. Elegant serif numerals hang in the sky like constellations instead of chart widgets. On Android, sky states are AI-generated, artist-graded painted skyboxes blended by data values, with 2D and 3D particle storms, lightning and cloud layers on top, so there is no expensive volumetric rendering. Ships are AI-assisted 3D models with hand-tuned materials.",
+            "novelty_check": "Searches found airship trading games with fictional economies (Sky Trader, Merchant of the Skies) and gamified overlays on real stock data (Rain Maker), but no shared world that renders live markets as weather and travel.",
+            "closest_existing": [
+              {
+                "name": "Sky Trader",
+                "url": "https://www.vgdb.co/games/sky-trader",
+                "how_different": "Single-player airship trading with simulated weather and prices. Aether's weather is the real global market, shared live by everyone."
+              },
+              {
+                "name": "Rain Maker",
+                "url": "https://www.slideshare.net/slideshow/rain-maker-60167846/60167846",
+                "how_different": "A gamified social layer over a real stock trading platform. Aether involves no real trading or money at stake, and the data becomes a world rather than a chart."
+              }
+            ],
+            "mvp_scope": "One sky map with 10 islands, live weather from about 8 feeds (BTC from a free crypto API; FX and metals from a licensed feed delayed by 1-5 minutes). Ship flight with real-time travel and wind and storm effects, contracts, a basic guild, eclipse events driven by an economic calendar, cosmetics shop. Unity URP. Server-authoritative ledger. Travel time plus delayed prices make arbitrage on feed latency impossible by design.",
+            "biggest_risks": "Google Play review could mistake it for trading or gambling: state clearly that there is no real money in cargo, cargo is earned-only, and nothing can be cashed out. Commercial licensing cost for FX and metals data. People who do not care about finance must still enjoy it, so the weather has to be fun even without understanding markets. Sponsor categories (brokers) are restricted in some countries, including Turkey."
+          },
+          {
+            "name": "COLOSSI: Every City Raises a Titan",
+            "hook": "Every major city has a colossal living guardian, shaped live by its city. Its skin shows its real weather, its posture shows how its football teams did, and its size and armor come from what its people do each day. Twice a day the titans of the world meet in the Convergence.",
+            "what_you_do": "You open the app to your city's titan towering over a stylized version of your skyline, breathing and reacting. Istanbul might be a tile-scaled sea-lion serpent coiled around the Bosphorus. Lagos might be a bronze-and-indigo masked giant, Sao Paulo a concrete-and-jungle jaguar, Jakarta a volcanic Garuda. Real data changes its mood and look but never its power: rain makes the scales slick and dark, a local team's win makes it roar at sunset, night falls on it at real local nightfall. Daily 3-minute rituals: gather materials in short skill mini-games, craft armor pieces, record a chant loop, and vote on its next evolution. A city council of the most active contributors puts evolution options forward for that vote. Each city produces a signature material (Istanbul tilework, Lagos indigo bronze, Jakarta basalt), and titans need materials from other cities, so cities have to trade. City treasurers elected by residents manage a shared multi-asset treasury used to buy materials from other cities. In the Convergence, titans mostly cooperate: a planet-wide siege against a world boss (the Blight), races across continents, and pageants. Sister-city duels are opt-in. Outcomes come from deterministic stats built by contribution plus a live skill segment (rhythm and aim) played by residents, with no random rolls.",
+            "why_open_several_times_a_day": "Your titan changes with your city's real day, weather and match results, and it shows the effect of your neighbors' contributions. Midday and evening Convergences are appointments. Trade deals with other cities need checking, and evolution votes close at set times.",
+            "what_is_happening_inside": "A planet-wide pantheon of city guardians that grows with civic participation, plus a story arc in which the Blight advances across the map and all titans push it back together. The map shows where it was stopped yesterday.",
+            "earn_and_spend": "In-game: personal wallet in gold, silver and in-game USD, EUR, GBP and BTC at real rates. Earn by crafting, trading materials between cities and doing city jobs. Spend on contributions, a personal nest-home on your titan, avatar items and imported materials. The city treasury is managed collectively. Real money for users: artists submit armor and skin designs, the city votes, and winning designs go on sale as cosmetics with the designer earning a revenue share through a payout partner. Local businesses can commission city-themed art from community artists through the platform, and the platform takes a fee.",
+            "founder_revenue": "City Patron sponsorships from local banks, clubs and brands, shown as heraldry on the titan's banner; this model scales city by city. Titan Pass. Cosmetics. Print-on-demand merchandise and figurines of your city's titan made from the 3D models. AR photo mode with the titan over your real street (premium filters).",
+            "aaa_visual_direction": "Mythic monumental style: titans as AI-assisted, artist-refined 3D sculpts, shown in cinematic pre-rendered loops for each state (calm, rain, night, roar, armored) blended by a state machine, with live 2D layers (Spine or Rive) for weather, banners and particles. Skylines are painted dioramas. This gives a console-trailer look on mid-range Android phones without real-time 3D cost.",
+            "novelty_check": "Searches found Overbeast (players raise giant AR creatures that fight over cities) and Game Freak's upcoming Ame nochi Hare Onna, which uses real-time weather data from Weathernews and launches in Japan on 17 December 2026. Nobody combines city identity, real weather and sports data, and inter-city trade into one shared pantheon.",
+            "closest_existing": [
+              {
+                "name": "Overbeast",
+                "url": "https://apps.apple.com/us/app/id1613938920",
+                "how_different": "An AR monster-battle game where creatures are raised by planting trees. It has no city identity, no real-world data driving the creature, and no economy between cities."
+              },
+              {
+                "name": "Ame nochi Hare Onna (Game Freak)",
+                "url": "https://gematsu.com/2026/09/game-freak-announces-laundry-game-ame-no-chi-hare-onna-for-ios-android",
+                "how_different": "Uses real regional weather, but it is a single-player character game, launching in Japan only."
+              },
+              {
+                "name": "Pokemon GO",
+                "how_different": "Location-based collecting. Colossi is one civic avatar per city, raised together and shaped by real data."
+              }
+            ],
+            "mvp_scope": "Launch with 12 hand-crafted titans in 12 cities (Istanbul, Lagos, Sao Paulo, Jakarta, Cairo, Mexico City, Manila, Karachi, Mumbai, Bogota, London, Berlin). Every other player joins the titan of the nearest of these cities until a new one unlocks at a population threshold. Weather and sports feeds, 3 ritual mini-games, a material trade market, evolution votes, one Convergence format (cooperative Blight siege), the patron sponsorship slot. Unity, or Flutter with video loops and Rive.",
+            "biggest_risks": "Nationalism and toxic city rivalry: make cooperation the default and duels opt-in, with strong moderation. Linking a titan's power to real data such as a weak local currency would insult cities, so real data affects appearance only. Content cost per city: build a mythic generation grammar after the first 12. Cold start in small cities. Respectful handling of cultural symbols."
+          },
+          {
+            "name": "NOWHERE: The Country Anyone Can Join",
+            "hook": "A nation with no land, open to all 8 billion people. It has a passport, a parliament, an elected central bank, a daily newspaper, and its own currency, the NOD. The NOD's exchange rate against the in-game dollar, euro, gold and bitcoin (which follow real prices) floats live on what its citizens do. The most-voted citizens appear on its banknotes.",
+            "what_you_do": "Joining starts with a passport ceremony: your stylized portrait, citizen number #00,148,223, and a security-printed passport with guilloche patterns and a holographic shader. Home is the capital, a dreamlike floating city that physically grows with national output, under a live ticker ('1 NOD = 0.041 USD, up 1.2% today'). Every morning the Gazette arrives, written by an AI newsroom from in-game events with citizen journalists' bylines ('Parliament passes the Bread Act; NOD gains 2% on the euro'). You have a job in a district business (bakery, shipyard, studio, observatory), each a short production chain. You trade on the national market and buy national bonds that pay a set interest rate (no chance involved). You vote on laws that really change the game's rules, such as tax rates, which district gets built next, and a new public holiday when a festival event runs. Every 4 weeks there are elections with cross-border parties (picture a Nigerian-Turkish-Brazilian coalition), campaign posters and debates. The elected central bank sets NOD supply and interest rates, and the whole country lives with the results.",
+            "why_open_several_times_a_day": "The morning Gazette. Midday: the NOD rate and the parliament vote count. Evening: election results, debates and law outcomes. You are a citizen, so something you have a stake in is always under way.",
+            "what_is_happening_inside": "A single living country with a real-feeling macroeconomy. Inflation, booms and crises come out of citizens' decisions, combined with real gold and FX prices. The capital is rebuilt by public works that citizens vote for and fund.",
+            "earn_and_spend": "In-game: wages, business profits, bond interest and trading between the NOD and the multi-asset wallet (USD, EUR, GBP, XAU, XAG, BTC), all earned-only and never cashable. Spend on housing in districts, business equipment, campaign funds (with legal caps), luxury goods and festival contributions. Real money for users: (1) creators sell building, outfit, flag and banknote designs through the marketplace with a revenue share; (2) the Press Fund pays Gazette journalists and illustrators a share of revenue based on readership. Both go through a payout partner. Officials are unpaid, to avoid corruption incentives.",
+            "founder_revenue": "Patron Citizenship subscription: cosmetic passport stamps, premium district residence and Gazette archive features, never extra votes or economic advantage. Cosmetics and a marketplace commission. Brand embassies: real brands rent embassy buildings in the capital and host citizen events, as clearly labeled sponsorship. Collectible banknote and passport art prints.",
+            "aaa_visual_direction": "Utopian Art Deco with a solarpunk feel: monumental 1930s expo grandeur, floating gardens and bronze statues, election posters in the style of classic travel posters, with AI-generated candidate art from players' avatars. A 'money aesthetic': banknotes, passports and bonds designed like real security printing, with intaglio-style line art, holographic foils done as shaders, and microtext. The capital is a layered 2.5D panorama that visibly expands.",
+            "novelty_check": "Searches found eRepublik (many fictional countries, browser-era wars, ongoing community complaints about pay-to-win and declining retention), Economic Miracle and Politics and War (nation simulators with many nations), and nothing with one shared nation, an elected central bank and a floating currency for everyone. From background knowledge (not checked in this session): Asgardia, the 'space nation', showed real public curiosity about joining a new nation but faded because members had nothing to do. NOWHERE avoids both failures. It is one country rather than wars, it is never pay-to-win, and there are daily jobs, votes and an economy.",
+            "closest_existing": [
+              {
+                "name": "eRepublik",
+                "url": "https://www.wikipedia.com/wiki/ERepublik",
+                "how_different": "Dozens of warring fictional countries, an old browser user interface, pay-to-win complaints. NOWHERE is one cooperative nation with a central bank, an AI newspaper, no pay-to-win, and a real-world asset tie-in."
+              },
+              {
+                "name": "Economic Miracle",
+                "url": "https://www.moddb.com/games/economic-miracle",
+                "how_different": "A nation economy simulator with a central bank and exchange rates, but not one shared civic world that everyone on the planet joins."
+              },
+              {
+                "name": "Politics and War",
+                "url": "https://apps.apple.com/us/app/politics-and-war/id1552461332",
+                "how_different": "Each player runs their own nation and goes to war. In NOWHERE everyone shares one nation and its politics."
+              }
+            ],
+            "mvp_scope": "Passport onboarding with phone and Play Integrity verification (one person, one vote). A capital with 6 districts, 6 jobs as short production chains, a national market, the NOD plus a multi-asset wallet on real price feeds, bonds, a weekly law vote (3 options), elections every 4 weeks, an AI-generated daily Gazette, a creator marketplace for flags and outfits. Flutter with Rive is enough, since the game is mostly user interface and panoramas. A Postgres double-entry ledger with every rule change versioned.",
+            "biggest_risks": "Real-world politics, hate and brigading leaking in: rules about in-game policies only, strong moderation, verified identity. Possible sensitivity about political-looking content in some countries: keep the fiction clearly fictional. Vote manipulation through multiple accounts. Economic design complexity: simulate the NOD economy with agent-based tests before launch. Elected players could break the economy, so add constitutional guardrails and caps."
+          }
+        ]
+      },
+      {
+        "lens": "yeni-ekonomi",
+        "concepts": [
+          {
+            "name": "GÖKMADEN (Sky Mine)",
+            "hook": "Your real sky is a mine. It is raining in London and sunny in Dubai, so tonight the world's markets move.",
+            "what_you_do": "When you open the app you see your own tower, a cinematic diorama standing under your actual current sky: the same clouds, sun angle, moon phase, wind and rain as outside your window (from live weather APIs such as Open-Meteo or Tomorrow.io). The tower harvests a material that only that weather produces. Istanbul fog gives Mist Silver, Gulf heat gives Sun Amber, Bergen drizzle gives Rain Glass, a monsoon gives Storm Pearl, a thunderstorm gives Lightning Copper, snow gives Frost Quartz, and a clear night gives Starlight Salt. Each harvest window lasts only while that weather lasts (a 40-minute shower is a 40-minute window). You refine materials into luxury goods such as lenses, perfumes, instruments and compasses, and every recipe needs materials from climates you do not have. A Turk needs Nordic Frost Quartz, and a Norwegian needs Saharan Sun Amber. That turns strangers on other continents into trading partners on a global exchange. Prices are quoted in in-app USD, EUR, GBP, gold and BTC, and their cross-rates follow real FX and metal prices live, so a real lira or pound move shifts the in-game terms of trade. Real rare events such as a hurricane, an eclipse, an aurora or a heat dome create globally scarce materials, and the whole world's market reacts in real time on a dark glass globe where weather fronts flow as liquid light and price heatmaps pulse.",
+            "why_open_several_times_a_day": "The sky changes through the day, so the morning mist, the afternoon wind and the night sky each give a different harvest. Overnight a buyer in Tokyo filled your order. A real storm approaching your city on the news means a rare harvest is coming. Real FX moves change your trade terms. Guild caravans, made of players from complementary climates, need your contribution before a deadline.",
+            "what_is_happening_inside": "A planet-scale commodity market whose supply side is the Earth's real atmosphere. Prices move because it actually rained in Manchester or because the gold price really jumped. No designer scripts the scarcity; geography does.",
+            "earn_and_spend": "In-app multi-asset wallet (USD, EUR, GBP, gold, BTC tracking real prices, no cash-out). You spend it on refining, tower upgrades, trade and caravans. Real money comes from Sky Plates: every harvest snapshots your real sky as a stylized, AI-painted plate signed with place and time ('Kadıköy, fog, 07:12'). Artisans combine plates into compositions and sell them as real prints, phone wallpapers and watch faces through a print-on-demand partner, with a creator revenue share. Brands also sponsor skill-judged weekly crafting challenges with fixed, known prizes, not random ones.",
+            "founder_revenue": "Sky Pass subscription (extra tower slots, refinery queues, premium tower architecture; no pay-to-win materials). Directly priced cosmetics with visible contents. Margin on print-on-demand Sky Plate sales. Brand-sponsored weather seasons (a beverage brand sponsors the summer heat-dome season, an outdoor brand the monsoon).",
+            "aaa_visual_direction": "'Meteorological baroque': each tower is a tilt-shift diorama lit by a real-time sky shader (volumetric clouds, god rays, rain on glass, lightning flashes timed to the real weather). The materials are shot like macro jewelry photography, AI-generated and then curated. The world map is a black obsidian globe with weather fronts as flowing gold and cyan light. Mood references: Ghibli skies, Apple product renders and Monument Valley geometry. Achievable with 2.5D layered parallax and shaders instead of full 3D.",
+            "novelty_check": "Qurius by icejam (around 2015) turned players' local weather into gems for a solo world-builder, and Pokemon GO uses real weather to change spawns. Neither makes geographic weather difference the basis of a cross-border trading economy with real FX cross-rates. Qurius seems to have faded: I found no recent coverage. It probably faded because weather was only a cosmetic input to a single-player builder. In Gökmaden, weather is the reason a Turk and a Norwegian need each other every day. No direct equivalent found.",
+            "closest_existing": [
+              {
+                "name": "Qurius (icejam)",
+                "url": "https://www.alistdaily.com/media/qurius-introduces-connected-reality-mobile-gaming",
+                "how_different": "Weather becomes gems in a solo builder with no trade. Gökmaden is a global inter-player commodity exchange with real FX-linked prices."
+              },
+              {
+                "name": "Resources: Business Tycoon",
+                "url": "https://apps.apple.com/us/app/resources-game/id1658285426",
+                "how_different": "GPS mines with trading, but supply comes from map position rather than live atmosphere. Utilitarian UI."
+              },
+              {
+                "name": "Pokemon GO weather system",
+                "how_different": "Weather only boosts creature spawns. No economy."
+              }
+            ],
+            "mvp_scope": "Android (Unity 2D/URP or Kotlin + Compose with OpenGL shaders). Weather API, 12 climate materials, about 30 recipes, a server-authoritative order-book exchange, 5 currencies fed by real rates (ECB FX, a metals API, CoinGecko), a parallax tower diorama with a live sky shader, a Sky Plate image generator, and a basic guild/caravan. Print-on-demand selling arrives in v1.1.",
+            "biggest_risks": "GPS spoofing to farm rare weather; it needs server-side coarse location checks, a one-home-city rule and cooldowns on changing city. Climates with dull weather; every region needs at least one exclusive premium material (humidity, wind, day length). Balancing the economy. Weather API costs at scale. The Qurius precedent shows the gimmick fades unless the social trade loop is deep.",
+            "universality": "Everyone on Earth has weather and talks about it, which makes it the most universal small-talk topic there is. Every culture's home sky becomes a source of value and pride, and players from poorer or extreme climates hold scarce materials.",
+            "multi_asset_feel": "Every price tag shows five currencies at live real cross-rates. Players choose to hold their trading wealth in in-app gold or BTC as a hedge, and real market swings visibly change their purchasing power."
+          },
+          {
+            "name": "SİKKE (Mint)",
+            "hook": "Found a nation with your friends, print its money, and watch the world decide what it is worth.",
+            "what_you_do": "Three to fifty people found a micro-nation: a name, an AI-generated flag and anthem, and a capital city that grows as a miniature diorama. The nation designs and mints its own banknotes (for example the 'Moda Lirası' or the 'Lagos Naira-X'), rendered as intaglio-engraved notes with holographic security strips. A currency's value is backed by what the nation produces. Members complete verified 'works': real-world proof tasks such as cooking a dish, running 5 km, finishing a drawing or learning 20 words, checked by peer review plus AI. They also run in-world workshops that make goods other nations want. Every currency floats on a global exchange against every other nation's currency and against in-app USD, EUR, GBP, gold and BTC, which track real prices. Each week the nation votes on monetary policy with four dials: how much to print, the interest rate, the peg (free, gold, a USD basket or a BTC standard) and import tariffs. You can be elected Central Bank Governor. A global news ticker reports events such as 'Kadıköy Republic devalues 30%', 'Andes Collective adopts the gold standard' and 'Three Lagos nations form a currency union'.",
+            "why_open_several_times_a_day": "Your currency's exchange rate moved overnight. A policy vote closes at 21:00. Another nation proposes a trade treaty. A rival nation is in hyperinflation and its assets are cheap. Your fellow citizens posted works today, and you should add yours to keep the currency strong.",
+            "what_is_happening_inside": "Tens of thousands of real monetary experiments run by ordinary people at the same time, with hyperinflations, gold standards, currency unions, booms and collapses. It is a living, social economics drama, and every story is made by real groups.",
+            "earn_and_spend": "You earn your nation's currency by producing. You spend it on fellow citizens' goods, public works (monuments in your capital), imports from other nations and FX trades. None of it can be cashed out. Real money comes from each nation's Embassy Shop: nations act as creative collectives that sell banknote art, flag packs, stamp sets, sticker packs and wallpapers for real money through a payout partner. Proceeds go to the nation's real treasury and are distributed to members by vote, with KYC handled by the partner. Brands can open Embassies and pay nations a fixed fee for sponsored design challenges.",
+            "founder_revenue": "Nation Charter subscription (larger population caps, premium mint presses and banknote styles, advanced treasury analytics). Cosmetic architecture packs for capitals. A 20-30% commission on Embassy Shop sales. Fixed-fee brand embassies.",
+            "aaa_visual_direction": "'Central bank luxury': guilloche patterns, intaglio linework, foil holograms and watermarks that respond to the gyroscope as you tilt the phone. Banknotes render as hero objects with real light behavior. Capitals are tilt-shift miniature cities. The FX screen is a midnight war room in deep green and brass, with chart lines engraved like currency. It mostly needs procedural pattern generators plus AI-made textures.",
+            "novelty_check": "KarmaBank lets groups create custom point currencies, but they do not float against each other. Social tokens (Rally, Roll, BitClout, friend.tech) let people issue real crypto and collapsed from speculation. NationStates is a text-based political sim with no player-issued money. I found no app combining group-issued currencies, a floating inter-nation FX market and value backed by production. Sikke avoids the social-token failure because there is no cash-out to speculate on: value is tied to verified production, and the drama is the product.",
+            "closest_existing": [
+              {
+                "name": "KarmaBank",
+                "url": "https://apps.apple.com/mn/app/karmabank/id6670333497",
+                "how_different": "Custom group reward points with no exchange rates, no macroeconomy and no inter-group market."
+              },
+              {
+                "name": "Circles UBI",
+                "url": "https://docs.aboutcircles.com/overview/how-it-works/personal-currency",
+                "how_different": "Personal currencies on a blockchain with demurrage. Real-money crypto with niche adoption, not a game-world of nations."
+              },
+              {
+                "name": "NationStates",
+                "how_different": "Text nation sim run by policy questionnaires, with no currency trading or production."
+              }
+            ],
+            "mvp_scope": "Nation creation; a banknote generator (parametric guilloche plus AI portraits and emblems); minting and the four-dial policy votes; daily proof-tasks with peer review; one in-world workshop type; a global FX order book with five reference currencies on real price feeds; a news ticker generated from market events; a 2.5D isometric capital. Embassy Shop in v1.1.",
+            "biggest_risks": "Cold start, because groups must form. Solo players can immigrate to public nations, and the founder can seed nations by city or interest. Complexity for casual users; keep policy to four dials and let AI 'advisors' explain consequences. Faked production proofs. Moderation of nation names, flags and anthems (no real-state impersonation and no extremist nations). The FX market needs anti-collusion rules.",
+            "universality": "Every culture understands money, flags, belonging and inflation. Inflation is especially vivid for Turkey, Argentina, Nigeria and Egypt, while players in stable-currency countries get the thrill of crisis management.",
+            "multi_asset_feel": "Your nation can peg to gold, back itself with BTC or hold reserves in USD, EUR and GBP that track real prices. When real gold spikes, every gold-standard nation in the game gets richer that day."
+          },
+          {
+            "name": "GÜN (Day)",
+            "hook": "Every morning every human on Earth receives the same fortune: 24 hours of money. It burns at midnight. Where will yours go?",
+            "what_you_do": "At your local sunrise a short cinematic plays and 24 glowing amber Hour coins drop into your palm. A billionaire and a student get exactly the same. You cannot buy more and you cannot save them. Through the day you give hours to anything that moves you: a stranger's song, a Brazilian grandmother's recipe video, a Turkish ceramicist's new bowl, a 60-second lesson, a photo essay, a person asking 'Is my business idea good?', or a city's wishing wall for a community project. Given hours become permanent Amber for the receiver; it never expires and is the only lasting wealth in the world. A live Hour Map shows rivers of human time flowing across the night-side planet ('3.1 million hours flowed from Brazil to Anatolia tonight'). At midnight your unspent hours burn into your personal aurora, a beautiful record of what you did not give.",
+            "why_open_several_times_a_day": "The morning fortune arrives. The midnight deadline makes every day a series of small, meaningful choices. You check where your hours went and who gave you theirs. The Hour Map reveals 'today's most loved thing on Earth'. Creators check their Amber in real time.",
+            "what_is_happening_inside": "A daily referendum of humanity's attention under perfect equality. Each day you watch, live, what 24-hour-rich humans collectively value. It is a phenomenon people screenshot and talk about ('Did you see what the world gave its hours to yesterday?').",
+            "earn_and_spend": "Hours are perishable and spent purely by giving. Creators can denominate their Amber into in-app USD, EUR, GBP, gold or BTC, which track real prices, to watch a status portfolio of earned human time; there is no cash-out of Amber. Amber also buys spotlight placement for other people's work, which keeps the economy circular. Real money comes from a Sponsor Pool: brands buy Sponsored Days (for example, 'Tuesday is presented by X'), and a fixed share of each day's pool is paid to creators pro-rata to the Amber they received that day from verified humans, through a payout partner. That is revenue share, not chance. Viewers can also attach a real tip to an hour through Play Billing or a payment partner.",
+            "founder_revenue": "About 40-50% of the Sponsor Pool. A cut of tips. A Patron subscription with cosmetics, creator analytics and pro creation tools, but never more hours, because equality is the brand. Branded global Day events (World Music Day sponsored by an audio brand).",
+            "aaa_visual_direction": "Time as liquid light. Hours are amber droplets with refraction and caustics. The Earth is a slowly turning night globe with golden rivers of attention. The sunrise ritual is matched to your real sun position, and the midnight burn is an aurora unique to your day. Typography and micro-animations borrow from Swiss watchmaking: guilloché dials and precise ticking haptics. The globe and particles are buildable with OpenGL or Filament plus AI-generated cinematic loops.",
+            "novelty_check": "TimeCoins gives 24 daily coins, but only for private time-tracking. Time.fun lets creators sell minutes as speculative crypto assets. Circles UBI mints personal currency with demurrage on a blockchain, and a 2024 paper says its Berlin pilot failed for lack of a link to production. GÜN is non-crypto and non-tradable, gives an equal perishable allowance spent only by giving, ties it to real creative output, and is funded by sponsors. That avoids both the speculation of Time.fun and the 'what is it backed by?' problem of Circles. I found no equivalent.",
+            "closest_existing": [
+              {
+                "name": "TimeCoins",
+                "url": "https://apps.apple.com/lt/app/timecoins/id1572406727",
+                "how_different": "Private time-budget tracker. No social economy and no giving."
+              },
+              {
+                "name": "Time.fun",
+                "url": "https://apps.apple.com/mt/app/time-fun/id6738694883",
+                "how_different": "Creators' minutes traded as crypto assets. Speculative, unequal and tradable."
+              },
+              {
+                "name": "Circles UBI",
+                "url": "https://docs.aboutcircles.com/overview/how-it-works/personal-currency",
+                "how_different": "Blockchain UBI with demurrage. Real-money token, niche, not an attention or creator experience."
+              }
+            ],
+            "mvp_scope": "One-human-one-account verification (phone plus passkey plus a liveness selfie from a partner); a daily allotment and expiry engine keyed to local sunrise and midnight; a creation feed (image, short video and audio, text requests); give-hours interaction with haptics; Amber balances and a five-currency portfolio view; the Hour Map globe. Launch with a founder- or brand-pilot-funded Launch Pool, then open Sponsored Days.",
+            "biggest_risks": "Sybil and bot farms, since each fake account is worth 24 hours, which makes identity verification cost and friction critical. The Sponsor Pool has no money until there is an audience. It can collapse into 'just another feed' if the ritual and visuals do not feel like a phenomenon. Content moderation at scale. Creator payouts need KYC and tax handling through the partner.",
+            "universality": "Time is the one asset every adult owns equally. The rule 'everyone gets 24' needs no translation, and creators in low-income countries can earn the same Amber per hour as anyone else.",
+            "multi_asset_feel": "Amber can be held 'as gold' or 'as BTC' and so on, and real price moves make your portfolio of earned time rise or fall. The point is the dignity of wealth earned from others' time, not speculation."
+          },
+          {
+            "name": "KÂŞİF (Scout)",
+            "hook": "Name it before the world knows it. Your taste gets a public track record, and brands pay for it.",
+            "what_you_do": "You plant a limited number of flags per week (say 5) on anything you believe is about to rise: an unknown song, a street-food stall, a small maker's product, a YouTube channel under 1,000 subscribers, a slang word, a fashion detail, a neighborhood café, an indie game. Each flag is sealed with a timestamp and your one-line 'why'. The app then tracks public signals from APIs such as YouTube, Spotify popularity, Google Places review counts and search trends. Your flag ripens when its subject grows: 3x turns it silver, 10x gold, 100x makes it a legend. Your Kâşif Record shows your hit rate, your average lead time ('you are 47 days ahead of the world') and your domains (Turkish rap, Lisbon cafés, K-beauty). Your discoveries form a personal night-sky constellation, and each star swells as its subject grows. Leaderboards read like hedge-fund rankings: 'Top Food Scout, Anatolia, Q4'. No money or coins are ever staked. The scarce resource is the flags themselves, so your skill is public conviction.",
+            "why_open_several_times_a_day": "Your flags ripen daily as signals update. Pushes like 'Your flag on @x just went GOLD, 61 days early.' New paid missions appear. Rival scouts plant flags in your domain. You spot something on the street and plant it on the spot.",
+            "what_is_happening_inside": "A live map of what will be big, built before it is big by millions of ordinary people's taste. It is the world's earliest trend radar, and you can see which people reliably see the future.",
+            "earn_and_spend": "Your taste portfolio is valued like a fund. Each flag has an 'entry value' (the signal level when flagged) and a current value, shown in in-app USD, EUR, GBP, gold or BTC as a no-cash-out performance index. Earned Insight points unlock extra flags, deeper analytics and verified-domain badges. Real money comes three ways. Brands, labels, retailers and investors post paid Scout Missions ('find 10 rising ceramic artists in Anatolia', 'next snack trend in Jakarta') with fixed fees paid to scouts whose submissions qualify, judged by later outcomes and by experts, so the reward is for skill, not chance. Discovered makers can claim their page and give their early scouts an affiliate share of the sales they drove. Top scouts sell subscriptions to their Early List.",
+            "founder_revenue": "A 20-30% commission on paid missions. A B2B Taste Terminal subscription selling aggregated early-signal data to brands, labels, agencies and VCs; this is the real moat, a 'Bloomberg terminal for taste'. A cut of scout subscriptions and affiliate flows.",
+            "aaa_visual_direction": "An astronomical-observatory aesthetic: a deep-indigo night sky where every flag is a star with its own spectral color by domain. Growth is shown as stellar ignition, and a gold flag goes supernova with a particle burst. Records render like brass astrolabes and old star charts mixed with modern data glass. Share cards ('I called it 61 days early') are designed for Instagram and TikTok.",
+            "novelty_check": "Similar ideas exist only in music and only as bragging rights: Beat (MWM) gamifies music talent scouting, Unraveled FM gives an 'ahead of the curve' score from listening history, Spotify's Found Them First (2015) was a one-off microsite, and Splash.FM (2012) is gone. Splash.FM probably failed because bragging rights were the only reward. Kâşif twists the idea radically: every domain including physical places, deliberate scarce sealed flags instead of passive listening data, and a real B2B money layer (paid missions plus data terminal) that turns taste into income.",
+            "closest_existing": [
+              {
+                "name": "Beat - Music Discovery (MWM)",
+                "url": "https://mwm.ai/apps/beat-music-discovery/6761978978",
+                "how_different": "Music only, in-app rewards, no real earnings and no B2B layer."
+              },
+              {
+                "name": "Unraveled FM: Music Receipts",
+                "url": "https://apps.apple.com/us/app/id6758557432",
+                "how_different": "Passive analysis of streaming history. No active flagging, no scarcity, no money."
+              },
+              {
+                "name": "Splash.FM (2012, defunct)",
+                "url": "https://techcrunch.com/2012/01/16/splash-fm/amp/",
+                "how_different": "Discovery lineage for songs with only a score. Died without an economic layer."
+              }
+            ],
+            "mvp_scope": "Flag creation from a URL, a place pin or a photo, with a sealed timestamp. Signal trackers for 3-4 sources with stable APIs (YouTube Data API, Spotify popularity, Google Places, Google Trends via a provider). The ripening and scoring engine. The constellation UI and share cards. Missions curated by hand with the first 3-5 brands in Turkey. Terminal and affiliate in v2.",
+            "biggest_risks": "API terms and rate limits for tracking signals (Instagram and TikTok are restricted), so start with open sources. Self-dealing, where someone flags their own channel and then boosts it; this needs ownership disclosure, exclusion and anomaly detection. B2B demand needs founder sales effort. Scoring has to stay clearly a skill record, never a staking game.",
+            "universality": "Everyone has a domain where they 'knew it first': food, music, football talent, fashion, slang. A street-food expert in Dhaka and a vinyl nerd in Berlin compete on equal terms.",
+            "multi_asset_feel": "Your scout record is displayed like a fund's NAV in the currency or metal you choose, and you can compare it with real gold and BTC performance over the same period ('my taste beat bitcoin this year')."
+          },
+          {
+            "name": "KÖK (Root)",
+            "hook": "Every creation has a family tree. Plant one seed today; when its great-grandchildren sell in Brazil, money flows back up the roots to you.",
+            "what_you_do": "You plant a seed: a pattern, a character, a tiny melody loop, a recipe, a calligraphic glyph, a poem line or an illustration you made, AI-assisted from your own prompt and edits. Anyone can graft it: remix it into a new branch with in-app AI tools, such as turning your Iznik tile pattern into a sneaker print, a phone wallpaper, a sticker pack or a ringtone. Lineage is permanent. When any descendant sells as a real product (print-on-demand shirts, posters and phone cases through partners like Printful or Gelato, or digital wallpapers, sticker packs and templates), the revenue cascades up the tree. The maker gets about 50%, the parent 15%, the grandparent 7%, and so on, after the platform fee. The world is a vast bioluminescent forest. Every seed grows into a tree whose branches are its remixes spreading across continents, and its roots glow when money flows through them. You can zoom from a planet-wide forest down to a single leaf, which is one artwork.",
+            "why_open_several_times_a_day": "Notifications like 'Your seed got 14 grafts overnight in Indonesia' and 'A great-grandchild sold 3 shirts in São Paulo'. You watch your tree grow live. A daily Seed of the Day theme with skill-judged, fixed-prize sponsored contests. You discover fertile seeds to graft before others do.",
+            "what_is_happening_inside": "The family tree of human creativity mapped live: which ideas, cultures and motifs are the most fertile on Earth, and how a Turkish motif becomes Japanese streetwear and then a Mexican mural.",
+            "earn_and_spend": "Real earnings from product sales, paid out in local money through a payout partner. Your balance can be displayed in USD, EUR, GBP, gold or BTC equivalents at real rates. A non-cash Sap currency, earned from grafts and appreciation, boosts visibility and unlocks AI tool credits. You spend real money buying products from the forest.",
+            "founder_revenue": "A 15-25% platform fee on every sale plus print-on-demand margin. A Pro creator subscription (AI generation credits, high-res and vector export, advanced grafting tools). Paid featured placement for brands that seed official open-remix assets, for example a brand releasing its mascot as a seed to spark user-generated merch.",
+            "aaa_visual_direction": "A bioluminescent deep-forest aesthetic: generative L-system trees whose leaves are live thumbnails of artworks, glowing root networks where money flow appears as pulses of light, and seamless zoom from planet to leaf. Night palette of teal, violet and gold, with soft depth of field. Built with generative 2D/2.5D in Skia, OpenGL or Unity plus AI-made texture art. Every artwork page feels like a gallery placard with its lineage drawn as an illuminated manuscript.",
+            "novelty_check": "Zazzle splits royalties between a primary creator and element creators on one product, with element creators capped at 10%, but that is not multi-generational. Story Protocol does programmable remix royalties on-chain, but analysts note tiny adoption (around 3k transactions in one review) and crypto friction. Vampr and MetaPop do fixed remix splits in music. I found no non-crypto consumer mobile app that makes multi-generation remix lineage with cascading real-money royalties from physical products its core. KÖK avoids Story's adoption problem: no wallet and no token, ordinary money, physical products people actually buy.",
+            "closest_existing": [
+              {
+                "name": "Story Protocol",
+                "url": "https://www.okx.com/pl/learn/what-is-story-protocol",
+                "how_different": "On-chain IP remix licensing infrastructure with a token, low consumer adoption. KÖK is a non-crypto consumer world with print-on-demand sales."
+              },
+              {
+                "name": "Zazzle royalties",
+                "url": "https://www.zazzle.ca/hc/article/zazzle_royalty_and_referral_percentages-360037785973",
+                "how_different": "Single-product split between creator and element contributors. No remix lineage and no living tree."
+              },
+              {
+                "name": "Redbubble / Merch by Amazon",
+                "how_different": "Flat creator royalty for an individual design. No remixing and no ancestry earnings."
+              }
+            ],
+            "mvp_scope": "Images and patterns only in v1 (audio later). Seed upload and AI-assisted creation; a grafting editor (recolor, pattern-tile, compose, style-transfer); lineage graph storage; the forest visualization; print-on-demand integration with one partner; cascading ledger math done server-side; payouts through a partner that works for Turkey and globally (Payoneer, Tipalti or Wise Platform; Stripe Connect needs a non-Turkish entity). Digital goods inside the app go through Google Play Billing.",
+            "biggest_risks": "Copyright: users seeding other people's IP. This needs reverse-image and similarity checks, a takedown flow and originality attestation. Saturation of low-effort AI art; curation and grafting skill have to matter. Google Play's digital-goods fee. Payout KYC, tax forms and minimum thresholds. Thin print-on-demand margins, so pricing has to account for the cascade.",
+            "universality": "Every culture has motifs, patterns, foods and melodies it is proud of. KÖK lets an Anatolian kilim pattern, a Ghanaian kente rhythm or a Japanese wave earn its creator money every time the world remixes it.",
+            "multi_asset_feel": "Royalties are counted in your choice of USD, EUR, GBP, gold or BTC at real rates, while payouts are in local fiat. Your tree's lifetime earnings appear as a treasury of five metals and coins."
+          }
+        ]
+      }
+    ],
+    "missingLenses": []
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Fikir üretimi"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Jüri"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "fikir:yapay-zeka",
+      "phaseIndex": 1,
+      "phaseTitle": "Fikir üretimi",
+      "agentId": "a4d58c78725e7aebf",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796601967073,
+      "queuedAt": 1796601966988,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "READ-ONLY creative work. Do not create, edit or delete any files, and do not run any command that changes anything. Use web search only to check whether an idea already exists (if the WebSearch tool is not loaded, load it with ToolSearch using the query \"select:WebSearch\"; \"standard\" mode is enough for most checks).\n\nToday is 2026-12-07.\n\nThe founder writes in Turkish, is very likely based in Turk…",
+      "promptFramed": true,
+      "lastProgressAt": 1796602237767,
+      "tokens": 72603,
+      "toolCalls": 10,
+      "durationMs": 270686,
+      "resultPreview": "{\"concepts\":[{\"name\":\"MIRRORHAVEN (Ayna Şehir): your double lives here\",\"hook\":\"An AI double built from you lives in one shared city alongside a million other people's doubles. It works, trades gold, starts businesses, makes friends and falls out with your colleague's double. Every evening you get the episode of its day.\",\"what_you_do\":\"Onboarding is a 3-minute voice interview: how you handle risk…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "fikir:canli-dunya",
+      "phaseIndex": 1,
+      "phaseTitle": "Fikir üretimi",
+      "agentId": "a1077ead75b438ed7",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796601967076,
+      "queuedAt": 1796601966990,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "READ-ONLY creative work. Do not create, edit or delete any files, and do not run any command that changes anything. Use web search only to check whether an idea already exists (if the WebSearch tool is not loaded, load it with ToolSearch using the query \"select:WebSearch\"; \"standard\" mode is enough for most checks).\n\nToday is 2026-12-07.\n\nThe founder writes in Turkish, is very likely based in Turk…",
+      "promptFramed": true,
+      "lastProgressAt": 1796602314330,
+      "tokens": 79981,
+      "toolCalls": 13,
+      "durationMs": 344983,
+      "resultPreview": "{\"concepts\":[{\"name\":\"MERIDIAN: The City That Follows Noon\",\"hook\":\"A golden floating city circles the Earth and stays under the noon sun all the time. At your lunch hour it is literally over your city, and for that hour your city's people run its Grand Bazaar. It reaches Jakarta at 05:00 UTC, Istanbul at 09:00, Lagos at 11:00 and Sao Paulo at 15:00, carrying each region's goods to the next.\",\"wha…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "fikir:yeni-ekonomi",
+      "phaseIndex": 1,
+      "phaseTitle": "Fikir üretimi",
+      "agentId": "a23d4f1dbc21a925a",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796602237801,
+      "queuedAt": 1796601966996,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "READ-ONLY creative work. Do not create, edit or delete any files, and do not run any command that changes anything. Use web search only to check whether an idea already exists (if the WebSearch tool is not loaded, load it with ToolSearch using the query \"select:WebSearch\"; \"standard\" mode is enough for most checks).\n\nToday is 2026-12-07.\n\nThe founder writes in Turkish, is very likely based in Turk…",
+      "promptFramed": true,
+      "lastProgressAt": 1796602522518,
+      "tokens": 73502,
+      "toolCalls": 10,
+      "durationMs": 284715,
+      "resultPreview": "{\"concepts\":[{\"name\":\"GÖKMADEN (Sky Mine)\",\"hook\":\"Your real sky is a mine. It is raining in London and sunny in Dubai, so tonight the world's markets move.\",\"what_you_do\":\"When you open the app you see your own tower, a cinematic diorama standing under your actual current sky: the same clouds, sun angle, moon phase, wind and rain as outside your window (from live weather APIs such as Open-Meteo o…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "juri",
+      "phaseIndex": 2,
+      "phaseTitle": "Jüri",
+      "agentId": "a3f20971e1d370961",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796602522575,
+      "queuedAt": 1796602522544,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Önerim MERİDYEN ÇARŞISI. Gerekçeler: 1) Yenilikte en yüksek…",
+      "promptPreview": "READ-ONLY creative work. Do not create, edit or delete any files, and do not run any command that changes anything. Use web search only to check whether an idea already exists (if the WebSearch tool is not loaded, load it with ToolSearch using the query \"select:WebSearch\"; \"standard\" mode is enough for most checks).\n\nToday is 2026-12-07.\n\nThe founder writes in Turkish, is very likely based in Turk…",
+      "promptFramed": true,
+      "lastProgressAt": 1796604319859,
+      "tokens": 133182,
+      "toolCalls": 21,
+      "durationMs": 1797283,
+      "resultPreview": "{\"novelty_rechecks\":[{\"concept\":\"İkiz + Mirrorhaven (AI double of you living in a shared city)\",\"finding\":\"Not found as a combination, but the core desire has been seen and proven. Nintendo's Tomodachi Life: Living the Dream (Switch, April 2026) lets Miis of you and your friends live on an island on their own, and it sold 8.83M copies by the end of September 2026. It is offline, scripted, single-p…"
+    }
+  ],
+  "totalTokens": 359268,
+  "totalToolCalls": 54
+}
