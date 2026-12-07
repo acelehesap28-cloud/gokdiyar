@@ -5,6 +5,7 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  "triggers": { "crons": ["2 * * * *"] },
   "vars": {
     "FIREBASE_PROJECT_ID": "gokdiyar-9b365",
     "FIREBASE_PROJECT_NUMBER": "423665555857"

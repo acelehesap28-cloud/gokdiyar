@@ -7,7 +7,7 @@ export const MET_USER_AGENT = "Gokdiyar/0.1 https://github.com/gokdiyar-studio";
 export const MET_ATTRIBUTION = "Data from MET Norway";
 const TIMEOUT_MS = 8_000;
 const DEFAULT_TTL_MS = 30 * 60_000;
-const ERROR_BACKOFF_MS = 5 * 60_000;
+export const ERROR_BACKOFF_MS = 5 * 60_000;
 
 export type MetHour = {
   time: string;
@@ -23,7 +23,7 @@ export type MetHour = {
 };
 
 export type CacheEntry = {
-  body: string; // raw MET JSON
+  body: string | null; // raw MET JSON; null = placeholder written after a failed first fetch (backoff only)
   fetchedAt: number; // epoch ms of the last successful 200/304
   expires: number; // epoch ms; never call MET before this
   lastModified: string | null;
@@ -91,7 +91,7 @@ export async function refreshCity(city: City, prev: CacheEntry | null, fetchFn: 
     return fail(`network ${(e as Error).name}`);
   }
   const expires = parseDate(res.headers.get("expires")) ?? now + DEFAULT_TTL_MS;
-  if (res.status === 304 && prev) {
+  if (res.status === 304 && prev && prev.body !== null) {
     return { ...prev, fetchedAt: now, expires: Math.max(expires, now + 60_000), stale: false };
   }
   if (res.status !== 200) return fail(`status ${res.status}`);

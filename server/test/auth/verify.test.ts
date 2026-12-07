@@ -1,4 +1,7 @@
+import { env } from "cloudflare:test";
+import type { JWTVerifyGetKey } from "jose";
 import { beforeAll, describe, expect, it } from "vitest";
+import { createApp } from "../../src/index";
 import { AuthError, verifyAppCheck, verifyFirebaseIdToken } from "../../src/auth/verify";
 import { PROJECT_ID, PROJECT_NUMBER, appCheckOpts, idTokenOpts, makeKeySet, type KeySet } from "./keys";
 
@@ -67,5 +70,36 @@ describe("verifyAppCheck", () => {
     for (const t of [expired, issuer, audience, forged]) {
       await expect(verifyAppCheck(t, PROJECT_NUMBER, appCheck.jwks)).rejects.toBeInstanceOf(AuthError);
     }
+  });
+});
+
+describe("auth middleware when Google keys are unreachable", () => {
+  const req = async (idJwks: JWTVerifyGetKey, kidSet: KeySet) => {
+    const app = createApp({ idJwks, appCheckJwks: appCheck.jwks });
+    return app.fetch(
+      new Request("https://api.gokdiyar.test/v1/sync", {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + (await kidSet.sign({ auth_time: nowSec() }, idTokenOpts("uid-x"))),
+          "X-Firebase-AppCheck": await appCheck.sign({}, appCheckOpts()),
+        },
+      }),
+      env,
+    );
+  };
+
+  it("jwks fetch failure → 503 auth_unavailable", async () => {
+    const down: JWTVerifyGetKey = async () => {
+      throw new TypeError("network connection lost");
+    };
+    const res = await req(down, google);
+    expect(res.status).toBe(503);
+    expect(await res.json()).toEqual({ error: "auth_unavailable" });
+  });
+
+  it("unknown kid still 401", async () => {
+    const other = await makeKeySet("rotated-away");
+    const res = await req(google.jwks, other);
+    expect(res.status).toBe(401);
   });
 });

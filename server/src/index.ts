@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import type { JWTVerifyGetKey } from "jose";
-import { AuthError, appCheckJwks, firebaseIdJwks, verifyAppCheck, verifyFirebaseIdToken } from "./auth/verify";
+import { AuthError, KeysUnavailableError, appCheckJwks, firebaseIdJwks, verifyAppCheck, verifyFirebaseIdToken } from "./auth/verify";
 import type { Env } from "./env";
 import { syncHandler } from "./routes/sync";
 
@@ -31,6 +31,7 @@ export function createApp(deps: AppDeps) {
       c.set("appId", app_.appId);
     } catch (e) {
       if (e instanceof AuthError) return c.json({ error: "unauthorized" }, 401);
+      if (e instanceof KeysUnavailableError) return c.json({ error: "auth_unavailable" }, 503);
       throw e;
     }
     await next();
@@ -53,4 +54,11 @@ export function createApp(deps: AppDeps) {
   return app;
 }
 
-export default createApp({ idJwks: firebaseIdJwks, appCheckJwks });
+const app = createApp({ idJwks: firebaseIdJwks, appCheckJwks });
+
+/** Hourly cron (wrangler.jsonc triggers): refresh every city's weather. The FeedsDO alarm stays as a backup. */
+export async function scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  ctx.waitUntil(env.FEEDS.get(env.FEEDS.idFromName("feeds")).refreshAll());
+}
+
+export default { fetch: app.fetch, scheduled } satisfies ExportedHandler<Env>;

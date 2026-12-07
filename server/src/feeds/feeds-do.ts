@@ -1,7 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Env } from "../env";
 import { CITIES, isCityId, type City, type CityId } from "./cities";
-import { MET_ATTRIBUTION, parseMet, refreshCity, type CacheEntry } from "./met";
+import { ERROR_BACKOFF_MS, MET_ATTRIBUTION, parseMet, refreshCity, type CacheEntry } from "./met";
 import { classifyHour, type WeatherType } from "./weather-type";
 
 const HOUR_MS = 60 * 60_000;
@@ -24,7 +24,7 @@ export class FeedsDO extends DurableObject<Env> {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
       ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS met_cache (
-        city TEXT PRIMARY KEY, body TEXT NOT NULL, fetched_at INTEGER NOT NULL,
+        city TEXT PRIMARY KEY, body TEXT, fetched_at INTEGER NOT NULL,
         expires INTEGER NOT NULL, last_modified TEXT, stale INTEGER NOT NULL)`);
       if ((await ctx.storage.getAlarm()) === null) await ctx.storage.setAlarm(Date.now() + 5_000);
     });
@@ -32,7 +32,7 @@ export class FeedsDO extends DurableObject<Env> {
 
   read(city: CityId): CacheEntry | null {
     const rows = this.ctx.storage.sql
-      .exec<{ body: string; fetched_at: number; expires: number; last_modified: string | null; stale: number }>(
+      .exec<{ body: string | null; fetched_at: number; expires: number; last_modified: string | null; stale: number }>(
         "SELECT body, fetched_at, expires, last_modified, stale FROM met_cache WHERE city = ?",
         city,
       )
@@ -58,13 +58,15 @@ export class FeedsDO extends DurableObject<Env> {
       if (next !== prev) this.write(city.id, next);
       return next;
     } catch (e) {
+      // Nothing cached and MET is down: store a placeholder so the next calls back off.
       console.error("feeds: refresh failed", city.id, (e as Error).message);
+      this.write(city.id, { body: null, fetchedAt: now, expires: now + ERROR_BACKOFF_MS, lastModified: null, stale: true });
       return null;
     }
   }
 
   async refreshAll(fetchFn: typeof fetch = fetch, now = Date.now()): Promise<void> {
-    for (const c of CITIES) await this.refresh(c, fetchFn, now); // 3 subrequests, sequential to be polite
+    for (const c of CITIES) await this.refresh(c, fetchFn, now); // one subrequest per city, sequential to be polite
   }
 
   override async alarm(): Promise<void> {
@@ -77,7 +79,7 @@ export class FeedsDO extends DurableObject<Env> {
 
   weather(cityId: CityId, now = Date.now()): WeatherResponse | null {
     const e = this.read(cityId);
-    if (!e) return null;
+    if (!e || e.body === null) return null;
     const from = now - HOUR_MS;
     const to = now + HORIZON_HOURS * HOUR_MS;
     const hours = parseMet(e.body)
@@ -94,7 +96,8 @@ export class FeedsDO extends DurableObject<Env> {
     if (request.method === "GET" && url.pathname === "/weather") {
       const id = url.searchParams.get("city") ?? "";
       if (!isCityId(id)) return json({ error: "unknown_city" }, 400);
-      if (!this.read(id)) await this.refresh(CITIES.find((c) => c.id === id)!);
+      const cached = this.read(id);
+      if (!cached || (cached.body === null && Date.now() >= cached.expires)) await this.refresh(CITIES.find((c) => c.id === id)!);
       const w = this.weather(id);
       return w ? json(w) : json({ error: "unavailable" }, 503);
     }

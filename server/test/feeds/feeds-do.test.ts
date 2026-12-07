@@ -1,4 +1,6 @@
-import { env, runInDurableObject } from "cloudflare:test";
+import { createExecutionContext, createScheduledController, env, runInDurableObject, waitOnExecutionContext } from "cloudflare:test";
+import type { Env } from "../../src/env";
+import worker from "../../src/index";
 import { describe, expect, it } from "vitest";
 import { CITIES } from "../../src/feeds/cities";
 import type { FeedsDO } from "../../src/feeds/feeds-do";
@@ -37,5 +39,39 @@ describe("FeedsDO", () => {
     const stub = env.FEEDS.get(env.FEEDS.newUniqueId());
     const res = await stub.fetch("https://feeds/weather?city=paris");
     expect(res.status).toBe(400);
+  });
+});
+
+describe("FeedsDO backoff and cron", () => {
+  it("empty cache + MET down backs off (persisted)", async () => {
+    const stub = env.FEEDS.get(env.FEEDS.newUniqueId());
+    const out = await runInDurableObject(stub, async (inst: FeedsDO) => {
+      let calls = 0;
+      const down = (async () => {
+        calls++;
+        return new Response("", { status: 503 });
+      }) as typeof fetch;
+      const ist = CITIES.find((c) => c.id === "ist")!;
+      await inst.refresh(ist, down, firstHour);
+      await inst.refresh(ist, down, firstHour + 60_000);
+      const afterOneMinute = calls;
+      const w = inst.weather("ist", firstHour);
+      await inst.refresh(ist, down, firstHour + 6 * 60_000);
+      return { afterOneMinute, w, total: calls };
+    });
+    expect(out.afterOneMinute).toBe(1);
+    expect(out.w).toBeNull();
+    expect(out.total).toBe(2);
+  });
+
+  it("scheduled handler refreshes all cities", async () => {
+    let calls = 0;
+    const fakeEnv = {
+      FEEDS: { idFromName: (n: string) => n, get: (_id: unknown) => ({ refreshAll: async () => void calls++ }) },
+    } as unknown as Env;
+    const ctx = createExecutionContext();
+    await worker.scheduled(createScheduledController(), fakeEnv, ctx);
+    await waitOnExecutionContext(ctx);
+    expect(calls).toBe(1);
   });
 });
