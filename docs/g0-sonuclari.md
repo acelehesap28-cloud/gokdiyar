@@ -12,7 +12,7 @@
 | Düşük donanımlı cihaz (≈3 GB, Android 9–10) | Düşük ≥ 30 fps | ⏳ Bekliyor | Firebase Test Lab Robo testi; APK 22 MB, tarayıcı aracının 10 MB sınırı yüzünden yüklemeyi kurucu yapacak (aşağıda) |
 | CI'dan imzalı APK telefonda kurulu | Kurulu ve açılıyor | 🟡 Kısmen | İmzalı APK'lar CI'da üretiliyor (CN=Gokdiyar, 16 KB hizalı: arm64-v8a, armeabi-v7a, x86_64 — run 47840772467); telefona kurulum bekliyor |
 | Defter özellik testleri CI'da yeşil | Yeşil | ✅ Geçti | `server.yml` yeşil: 55 test (6 özellik testi × 200 çalıştırma + bağımsız inceleme düzeltmeleri) |
-| Bağımsız ekonomi + kimlik incelemesi | Kritik bulgu yok | 🟡 Sürüyor | Ekonomi: 3 açılı inceleme (wf_1da20ea2-cf1), 4 hata düzeltildi + 1 sağlamlaştırma. Tüm dal incelemesi: wf_e05ca0ce-c2f |
+| Bağımsız ekonomi + kimlik incelemesi | Kritik bulgu yok | ✅ Geçti | Ekonomi incelemesi (wf_1da20ea2-cf1): 4 hata düzeltildi. Tüm dal incelemesi (wf_e05ca0ce-c2f): 9 bulgu düzeltildi (ör. CI 16 KB kontrolü etkisizdi, fps hesabı yanlıştı), 3 küçük bulgu Faz 1'e ertelendi. Son durum: sunucu 56/56, uygulama 21/21, APK run 47851765215 |
 
 Durum: **G0 henüz kapanmadı** — iki ölçüm (kurucu telefonu, düşük donanımlı cihaz) bekleniyor. Teknik iş bitti.
 
@@ -22,11 +22,11 @@ Durum: **G0 henüz kapanmadı** — iki ölçüm (kurucu telefonu, düşük dona
 - `/health`, kimlik doğrulamalı `POST /v1/sync` (Firebase ID token + App Check), `openapi.yaml`.
 - Economy DO: çift taraflı defter, `transactionSync` içinde, eksi bakiye yok, idempotency (aynı anahtar + farklı içerik → 409), SHA-256 hash zinciri, BigInt toplama, devredilemez varlık koruması.
 - Feeds DO: MET Norway (İstanbul, Bergen, Dubai), `If-Modified-Since`/`Expires`, hata durumunda 5 dk bekleme ve eski veriyi "stale" işaretiyle sunma. Gerçek veri denemesi: Bergen 49 saat → 13 yağmur, 4 açık gece, 1 rüzgâr.
-- Testler: 55/55 (vitest, gerçek Workers çalışma zamanı).
+- Testler: 56/56 (vitest, gerçek Workers çalışma zamanı).
 
 ### Uygulama (Flutter 3.50.2, CI'da)
 - Canlı sahne gölgelendiricisi (`apps/gokdiyar/shaders/scene.frag`), saat geçişleri, kalite kademesi seçimi (ilk 4 sn ölçüm), gölgelendirici hatasında durağan resme düşüş, tanı satırı (fps · ms · kademe · Impeller/Skia).
-- Testler: 15/15 (güneş konumu, kademe eşikleri, saat geçişleri, düşük kademeye düşüş).
+- Testler: 21/21 (güneş konumu, kademe eşikleri, saat geçişleri, düşük kademeye düşüş, fps hesabı, canlı saat).
 - Yerel Flutter kurulumu laptopun belleği yetmediği için iptal oldu → tüm Flutter işleri GitHub Actions'ta.
 
 ### Ölçüm nasıl yapılacak
@@ -36,6 +36,12 @@ Durum: **G0 henüz kapanmadı** — iki ölçüm (kurucu telefonu, düşük dona
 
 ### fps hedefi tutmazsa (plan §3)
 Düzeltmelerden sonra (çözünürlük ölçeği, örnek sayısı azaltma, katman sayısı) hâlâ Orta < 50 fps veya düşük cihazda < 30 fps ise Godot yeniden değerlendirmesi başlatılır ve burada kaydedilir.
+
+## Faz 1'e ertelenen küçük bulgular
+- Google anahtar sunucusu (JWKS) erişilemezse 401 yerine 503 dönülmeli.
+- Önbellek boşken MET çökükse her istek MET'e gidiyor (şu an yalnız geliştirme rotası); şehir başına bekleme eklenecek.
+- FeedsDO saatlik alarmı ilk kullanıma kadar başlamıyor; üretimden önce zamanlanmış tetikleyici (cron) eklenecek.
+- App Check token'ındaki uygulama kimliği, Android uygulaması Firebase'e kaydedilince sabitlenecek.
 
 ## Açık riskler
 - Kişisel GitHub hesapları başarısız kart onayı yüzünden kilitli; iş `gokdiyar-studio` organizasyonunda sürüyor.
