@@ -5,7 +5,7 @@ import { uidKey, type Book } from "./book";
 import { GAME } from "./config";
 import { DAY_MS } from "./player";
 
-type Lot = { id: number; acquired_at: number; amount: number; protected_until: number; decayed_through: number };
+export type Lot = { id: number; acquired_at: number; amount: number; protected_until: number; decayed_through: number };
 
 const readLots = (sql: SqlStorage, uid: string): Lot[] =>
   sql
@@ -20,14 +20,20 @@ export function tarnishDue(l: Lot, now: number): { start: number; days: number }
   return { start, days: Math.floor((now - start) / DAY_MS) };
 }
 
+/** What `amount` milli-units keep after `days` whole days of tarnish (integer, per day). */
+export function decay(amount: number, days: number): number {
+  let amt = amount;
+  for (let d = 0; d < days && amt > 0; d++) amt = Math.floor((amt * GAME.tarnish.keepBasisPoints) / 10000);
+  return amt;
+}
+
 /** Applies all due tarnish (integer, per whole day) and burns it in one journal. Returns milli burned. */
 export function applyTarnish(sql: SqlStorage, book: Book, uid: string, now: number): number {
   let burned = 0;
   for (const l of readLots(sql, uid)) {
     const { start, days } = tarnishDue(l, now);
     if (days < 1) continue;
-    let amt = l.amount;
-    for (let d = 0; d < days && amt > 0; d++) amt = Math.floor((amt * GAME.tarnish.keepBasisPoints) / 10000);
+    const amt = decay(l.amount, days);
     burned += l.amount - amt;
     sql.exec("UPDATE fog_lot SET amount = ?, decayed_through = ? WHERE id = ?", amt, start + days * DAY_MS, l.id);
   }

@@ -12,17 +12,29 @@ const startOfUtcDay = (t: number) => Math.floor(t / DAY_MS) * DAY_MS;
  * activity on ≥ 2 distinct UTC days in the trailing 7. Sync alone never counts. Min 1.
  */
 export function activePlayers7d(sql: SqlStorage, now: number): number {
-  const d = GAME.demand;
-  const n = Number(
-    sql
-      .exec<{ n: number }>(
-        `SELECT COUNT(*) n FROM player p WHERE p.created_at <= ? AND
-           (SELECT COUNT(*) FROM activity a WHERE a.uid = p.uid AND a.day >= ? AND a.day <= ?) >= ?`,
-        now - d.activeMinAgeDays * DAY_MS, utcDayStr(now - 6 * DAY_MS), utcDayStr(now), d.activeMinDays,
-      )
-      .one().n,
-  );
+  const rows = sql
+    .exec<{ uid: string; created_at: number; day: string }>(
+      "SELECT p.uid, p.created_at, a.day FROM player p JOIN activity a ON a.uid = p.uid WHERE a.day >= ? AND a.day <= ?",
+      utcDayStr(now - 6 * DAY_MS), utcDayStr(now),
+    )
+    .toArray();
+  const byUid = new Map<string, { createdAt: number; days: string[] }>();
+  for (const r of rows) {
+    const e = byUid.get(r.uid) ?? { createdAt: Number(r.created_at), days: [] };
+    e.days.push(r.day);
+    byUid.set(r.uid, e);
+  }
+  let n = 0;
+  for (const e of byUid.values()) if (countsAsActive(e.createdAt, e.days, now)) n++;
   return Math.max(1, n);
+}
+
+/** Pure rule behind activePlayers7d (shared with the economy simulation). */
+export function countsAsActive(createdAt: number, activityDays: readonly string[], now: number): boolean {
+  const d = GAME.demand;
+  if (createdAt > now - d.activeMinAgeDays * DAY_MS) return false;
+  const from = utcDayStr(now - 6 * DAY_MS), to = utcDayStr(now);
+  return new Set(activityDays.filter((x) => x >= from && x <= to)).size >= d.activeMinDays;
 }
 
 export const demandTarget = (sql: SqlStorage, now: number) => GAME.demand.targetPerActivePlayerWeek * activePlayers7d(sql, now);
