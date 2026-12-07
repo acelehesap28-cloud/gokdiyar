@@ -1,6 +1,6 @@
 // Fog Flask: 3 Fog Silver + 1 Rain Glass, ready after 30 minutes (spec 04 §2.3).
 import { GameError } from "./actions";
-import { uidKey, type Grant } from "./book";
+import type { Grant } from "./book";
 import { GAME, type MaterialId } from "./config";
 import { protectFog, spendFog, unprotectedFog } from "./fog";
 import type { Ctx } from "./game";
@@ -16,7 +16,7 @@ export function craftStart(ctx: Ctx): { craftId: string; readyAt: number } {
   if (active >= GAME.flask.maxActiveCrafts) throw new GameError("CRAFT_QUEUE_FULL", 409);
   const craftId = crypto.randomUUID();
   const inputs: Grant[] = Object.entries(GAME.flask.inputs).map(([asset, amount]) => ({ asset: asset as MaterialId, amount: amount! }));
-  ctx.book.burn(ctx.uid, inputs, "craft", `craft:${craftId}`, "craft_start", { recipe: "fog_flask" });
+  ctx.book.burn(ctx.pid, inputs, "craft", `craft:${craftId}`, "craft_start", { recipe: "fog_flask" });
   const fog = GAME.flask.inputs.fog_silver ?? 0;
   if (fog > 0) spendFog(ctx.sql, ctx.uid, fog, ctx.now);
   const readyAt = ctx.now + GAME.flask.craftMinutes * 60_000;
@@ -29,15 +29,15 @@ export function craftCollect(ctx: Ctx, craftId: string): { grants: Grant[] } {
   if (!r || Number(r.collected) === 1) throw new GameError("UNKNOWN_CRAFT", 404);
   if (ctx.now < Number(r.ready_at)) throw new GameError("CRAFT_NOT_READY", 409);
   const grants: Grant[] = [{ asset: "fog_flask", amount: 1 }];
-  ctx.book.mint(ctx.uid, grants, "craft", `craft_out:${craftId}`, "craft_collect", { recipe: "fog_flask" });
+  ctx.book.mint(ctx.pid, grants, "craft", `craft_out:${craftId}`, "craft_collect", { recipe: "fog_flask" });
   ctx.sql.exec("UPDATE craft SET collected = 1 WHERE id = ?", craftId);
   return { grants };
 }
 
 export function flaskStore(ctx: Ctx): { protectedMilli: number; until: number } {
-  if (ctx.book.balance(ctx.uid, "fog_flask") < 1) throw new GameError("NO_FLASK", 409);
+  if (ctx.book.balance(ctx.pid, "fog_flask") < 1) throw new GameError("NO_FLASK", 409);
   if (unprotectedFog(ctx.sql, ctx.uid, ctx.now) <= 0) throw new GameError("NOTHING_TO_PROTECT", 409);
-  ctx.book.burn(ctx.uid, [{ asset: "fog_flask", amount: 1 }], "craft", `flask:${uidKey(ctx.uid)}:${crypto.randomUUID()}`, "flask_store");
+  ctx.book.burn(ctx.pid, [{ asset: "fog_flask", amount: 1 }], "craft", `flask:${ctx.pid}:${crypto.randomUUID()}`, "flask_store");
   const until = ctx.now + GAME.flask.protectDays * DAY_MS;
   return { protectedMilli: protectFog(ctx.sql, ctx.uid, GAME.flask.capacityMilli, until, ctx.now), until };
 }

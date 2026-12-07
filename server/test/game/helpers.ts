@@ -35,6 +35,8 @@ export class FakeFeeds implements FeedsSource {
 export type EconomyRpc = {
   act(uid: string, key: string, body: unknown, now?: number): Promise<ActResult>;
   sync(uid: string, now?: number): Promise<Record<string, any>>; // eslint-disable-line @typescript-eslint/no-explicit-any
+  deleteAccount(uid: string, now?: number): Promise<void>;
+  deleteByCode(code: string, now?: number): Promise<void>;
 };
 
 /** A fresh EconomyDO whose weather comes from `feeds`. */
@@ -47,3 +49,14 @@ export async function freshEconomy(feeds: FakeFeeds = new FakeFeeds()) {
 
 let n = 0;
 export const key = () => `00000000-0000-4000-8000-${String(++n).padStart(12, "0")}`;
+
+/** Player balances by uid (ledger owners are pseudonyms since 1B). */
+export async function balancesOf(stub: DurableObjectStub<EconomyDO>, uid: string): Promise<Record<string, number>> {
+  return runInDurableObject(stub, (_i: EconomyDO, s) => {
+    const out: Record<string, number> = {};
+    for (const r of s.storage.sql.exec<{ asset_id: string; amount: number }>(
+      `SELECT a.asset_id, b.amount FROM account a JOIN balance b ON b.account_id = a.id
+       JOIN pseudonym p ON p.pid = a.owner_id WHERE a.owner_type = 'player' AND p.uid = ?`, uid).toArray()) out[r.asset_id] = Number(r.amount);
+    return out;
+  });
+}

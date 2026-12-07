@@ -11,7 +11,7 @@ const counting = (sql: SqlStorage) => {
   const proxy = new Proxy(sql, {
     get(t, p) {
       if (p === "exec") return (q: string, ...a: unknown[]) => {
-        if (/\bactivity\b/.test(q)) box.n++;
+        if (/^\s*SELECT[\s\S]*\bactivity\b/i.test(q)) box.n++; // reads only (the hourly prune is an indexed DELETE)
         return (t.exec as (q: string, ...a: unknown[]) => unknown)(q, ...a);
       };
       return Reflect.get(t, p);
@@ -42,8 +42,7 @@ describe("patron demand cost", () => {
     await runInDurableObject(stub, (_i: EconomyDO, s) => {
       for (let d = 10; d < 40; d++) s.storage.sql.exec("INSERT INTO activity (uid, day) VALUES ('old', ?)", utcDay(T0 - d * DAY));
     });
-    await rpc.act("x", key(), { type: "set_city", city: "ist" }, T0);
-    await rpc.act("x", key(), { type: "claim_draw" }, T0);
+    await rpc.sync("x", T0); // quotes are computed → the hourly demand scan prunes the old week
     const left = await runInDurableObject(stub, (_i: EconomyDO, s) =>
       Number(s.storage.sql.exec<{ n: number }>("SELECT COUNT(*) n FROM activity WHERE day < ?", utcDay(T0 - 7 * DAY)).one().n));
     expect(left).toBe(0);
@@ -53,5 +52,14 @@ describe("patron demand cost", () => {
     const { stub } = await freshEconomy();
     const n = await runInDurableObject(stub, (_i: EconomyDO, s) => activePlayers7d(s.storage.sql, T0));
     expect(n).toBe(20);
+  });
+
+  it("claim_draw alone never makes a player active", async () => {
+    const { stub, rpc } = await freshEconomy();
+    await rpc.act("lazy", key(), { type: "set_city", city: "ist" }, T0 - 20 * DAY);
+    await rpc.act("lazy", key(), { type: "claim_draw" }, T0 - DAY);
+    await rpc.act("lazy", key(), { type: "claim_draw" }, T0);
+    const rows = await runInDurableObject(stub, (_i: EconomyDO, s) => s.storage.sql.exec("SELECT 1 FROM activity WHERE uid = 'lazy'").toArray().length);
+    expect(rows).toBe(0);
   });
 });

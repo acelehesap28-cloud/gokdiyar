@@ -47,6 +47,16 @@ export class EconomyDO extends DurableObject<Env> {
     return this.game.sync(uid, now);
   }
 
+  /** RPC: delete the player's account (in-app). */
+  async deleteAccount(uid: string, now: number = Date.now()): Promise<void> {
+    this.game.deleteAccount(uid, now);
+  }
+
+  /** RPC: delete by the account code shown in Settings (web page). */
+  async deleteByCode(code: string, now: number = Date.now()): Promise<void> {
+    this.game.deleteByCode(code, now);
+  }
+
   /** Tests only: replace the weather source. */
   setFeedsSourceForTest(f: FeedsSource): void {
     this.game.setFeeds(f);

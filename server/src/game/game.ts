@@ -10,7 +10,8 @@ import { Book } from "./book";
 import type { FeedsSource } from "./feeds-source";
 import { DAY_MS, playerView, readPlayer, setCity, type PlayerRow } from "./player";
 import { activeCrafts, craftCollect, craftStart, CRAFT_SCHEMA, flaskStore } from "./craft";
-import { claimDraw, drawAvailable, drawGrants, localDay } from "./draw";
+import { canDraw, claimDraw, drawGrants, localDay } from "./draw";
+import { accountCode, pidFor, pidOf, PSEUDONYM_SCHEMA, uidByCode } from "./pseudonym";
 import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
 import { SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
@@ -24,14 +25,15 @@ import { detectWindows, HOUR_MS, type SkyWindow, type WeatherHour } from "./wind
 
 /** What an action needs from outside the transaction (fetched before it, with await). */
 export type Prefetch = { hours: WeatherHour[] | null };
-export type Ctx = { uid: string; now: number; player: PlayerRow | null; pre: Prefetch; sql: SqlStorage; book: Book };
+/** uid: the Firebase uid (game tables); pid: the ledger pseudonym (see pseudonym.ts). */
+export type Ctx = { uid: string; pid: string; now: number; player: PlayerRow | null; pre: Prefetch; sql: SqlStorage; book: Book };
 type Handler = (ctx: Ctx, action: Action) => unknown;
 
 export type SyncResponse = {
   serverTime: number;
   attribution: string;
   cities: { id: CityId; name: string }[];
-  player: { city: CityId | null; packingUntil: number | null; relocationAvailableAt: number | null };
+  player: { city: CityId | null; packingUntil: number | null; relocationAvailableAt: number | null; accountCode: string | null };
   balances: Record<string, number>;
   jars: { from: number; to: number; grants: Grant[]; witnessedNow: boolean } | null;
   draw: { available: boolean; day: string | null; grants: Grant[] };
@@ -43,7 +45,10 @@ export type SyncResponse = {
 };
 
 export const utcDay = (now: number) => new Date(now).toISOString().slice(0, 10);
-const ECONOMIC: ReadonlySet<Action["type"]> = new Set(["claim_jars", "claim_draw", "craft_start", "craft_collect", "flask_store", "sell_survey"]);
+/** Actions that count as economic activity for patron demand: only ones that move value by effort. */
+const VALUE_MOVING: ReadonlySet<Action["type"]> = new Set(["craft_start", "craft_collect", "flask_store", "sell_survey"]);
+const countsAsActivity = (type: Action["type"], out: unknown) =>
+  VALUE_MOVING.has(type) || (type === "claim_jars" && ((out as { grants?: unknown[] }).grants?.length ?? 0) > 0);
 const err = (status: number, error: string): ActResult => ({ status, body: { error } });
 
 export class Game {
@@ -56,14 +61,14 @@ export class Game {
     this.book = new Book(ledger);
     this.book.bootstrap();
     storage.transactionSync(() => {
-      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA]) this.sql.exec(s);
+      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA]) this.sql.exec(s);
     });
     this.handlers.set_city = (ctx, a) => {
       const city = (a as Extract<Action, { type: "set_city" }>).city;
       // Moving: harvest the old camp first (same transaction; rolled back if the move is refused).
       const claimed = ctx.player && ctx.player.city !== city ? claimJars(ctx, ctx.player).grants : [];
       const p = setCity(ctx.sql, readPlayer(ctx.sql, ctx.uid), ctx.uid, city, ctx.now);
-      return { player: playerView(p), claimed };
+      return { player: playerView(p, accountCode(ctx.pid)), claimed };
     };
     this.handlers.claim_draw = (ctx) => claimDraw(ctx);
     this.handlers.craft_start = (ctx) => craftStart(ctx);
@@ -114,13 +119,13 @@ export class Game {
         if (again) return again;
         const player = readPlayer(this.sql, uid);
         if ((player?.city ?? null) !== (hint?.city ?? null)) return err(409, "RETRY");
-        applyTarnish(this.sql, this.book, uid, now);
-        const out = handler({ uid, now, player, pre, sql: this.sql, book: this.book }, action);
+        const pid = pidFor(this.sql, uid);
+        applyTarnish(this.sql, this.book, uid, now, pid);
+        const out = handler({ uid, pid, now, player, pre, sql: this.sql, book: this.book }, action);
         const res: ActResult = { status: 200, body: out as Json };
         this.writeLog(uid, key, reqHash, res, now);
-        if (ECONOMIC.has(action.type)) {
+        if (countsAsActivity(action.type, out)) {
           this.sql.exec("INSERT OR IGNORE INTO activity (uid, day) VALUES (?, ?)", uid, utcDay(now));
-          this.sql.exec("DELETE FROM activity WHERE day < ?", utcDay(now - 7 * DAY_MS)); // only the trailing week is ever read
         }
         return res;
       });
@@ -173,8 +178,9 @@ export class Game {
         cur = null;
       }
     }
+    const pid = pidOf(this.sql, uid);
     const p = this.storage.transactionSync(() => {
-      applyTarnish(this.sql, this.book, uid, now);
+      if (pid) applyTarnish(this.sql, this.book, uid, now, pid);
       const q = readPlayer(this.sql, uid);
       if (q && q.city === before?.city) {
         if (cur && cur !== "none" && isLive(MATERIAL_OF[cur]) && now >= q.packing_until) {
@@ -186,13 +192,13 @@ export class Game {
     });
 
     const balances: Record<string, number> = {};
-    for (const b of this.book.ledger.balancesOf(uid)) if (b.kind === "player") balances[b.assetId] = b.amount;
+    if (pid) for (const b of this.book.ledger.balancesOf(pid)) if (b.kind === "player") balances[b.assetId] = b.amount;
     let jars: SyncResponse["jars"] = null;
     let draw: SyncResponse["draw"] = { available: false, day: null, grants: [] };
     if (p) {
       const city = cityById(p.city);
       const day = localDay(city.tz, now);
-      draw = { available: drawAvailable(p.last_draw_day, day), day, grants: drawGrants(city, now) };
+      draw = { available: canDraw(p, day, now), day, grants: drawGrants(city, now) };
       if (hours && p.city === before?.city) {
         const witnesses = readWitnesses(this.sql, uid, nowHour - 48 * HOUR_MS);
         const pend = pendingJars(p, hours, witnesses, now);
@@ -203,7 +209,7 @@ export class Game {
       serverTime: now,
       attribution: MET_ATTRIBUTION,
       cities: CITIES.map((c) => ({ id: c.id, name: c.name })),
-      player: playerView(p),
+      player: playerView(p, p && pid ? accountCode(pid) : null),
       balances,
       jars,
       draw,
@@ -213,6 +219,32 @@ export class Game {
       surveys: unsoldSurveys(this.sql, uid),
       patrons: patronsView(this.sql, uid, now),
     };
+  }
+
+  /**
+   * Deletes everything that links the account to the person: balances are
+   * burned to sink_deleted (the hash-chained journal stays, under a pseudonym
+   * that no longer resolves), game rows go, sold surveys keep only the pseudonym.
+   */
+  deleteAccount(uid: string, now: number): void {
+    this.storage.transactionSync(() => {
+      const pid = pidOf(this.sql, uid);
+      if (pid) {
+        const grants = this.book.ledger
+          .balancesOf(pid)
+          .filter((b) => b.kind === "player" && b.amount > 0)
+          .map((b) => ({ asset: b.assetId as Grant["asset"], amount: b.amount }));
+        if (grants.length) this.book.burn(pid, grants, "deleted", `delete:${pid}:${crypto.randomUUID()}`, "account_delete", { at: now });
+        this.sql.exec("UPDATE survey SET uid = ? WHERE uid = ? AND sold_to IS NOT NULL", pid, uid);
+      }
+      for (const t of ["player", "activity", "action_log", "witness", "fog_lot", "craft", "survey", "pseudonym"]) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid);
+    });
+  }
+
+  /** Web deletion: the 16-hex account code from Settings. Unknown codes do nothing. */
+  deleteByCode(code: string, now: number): void {
+    const uid = uidByCode(this.sql, code);
+    if (uid) this.deleteAccount(uid, now);
   }
 }
 

@@ -28,7 +28,7 @@ export function decay(amount: number, days: number): number {
 }
 
 /** Applies all due tarnish (integer, per whole day) and burns it in one journal. Returns milli burned. */
-export function applyTarnish(sql: SqlStorage, book: Book, uid: string, now: number): number {
+export function applyTarnish(sql: SqlStorage, book: Book, uid: string, now: number, owner: string = uid): number {
   let burned = 0;
   for (const l of readLots(sql, uid)) {
     const { start, days } = tarnishDue(l, now);
@@ -37,7 +37,7 @@ export function applyTarnish(sql: SqlStorage, book: Book, uid: string, now: numb
     burned += l.amount - amt;
     sql.exec("UPDATE fog_lot SET amount = ?, decayed_through = ? WHERE id = ?", amt, start + days * DAY_MS, l.id);
   }
-  if (burned > 0) book.burn(uid, [{ asset: "fog_silver", amount: burned }], "tarnish", `tarnish:${uidKey(uid)}:${crypto.randomUUID()}`, "tarnish");
+  if (burned > 0) book.burn(owner, [{ asset: "fog_silver", amount: burned }], "tarnish", `tarnish:${uidKey(owner)}:${crypto.randomUUID()}`, "tarnish");
   sql.exec("DELETE FROM fog_lot WHERE uid = ? AND amount = 0", uid);
   return burned;
 }

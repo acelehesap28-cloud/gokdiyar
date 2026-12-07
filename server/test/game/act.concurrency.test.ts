@@ -35,8 +35,8 @@ describe("act under parallel requests", () => {
     for (const r of sameKey) expect(r).toEqual(sameKey[0]);
     const out = await runInDurableObject(stub, (_i: EconomyDO, s) => ({
       lots: Number(s.storage.sql.exec<{ n: number }>("SELECT COALESCE(SUM(amount),0) n FROM fog_lot WHERE uid = 'c2'").one().n),
-      ledger: Number(s.storage.sql.exec<{ n: number }>("SELECT COALESCE(SUM(b.amount),0) n FROM account a JOIN balance b ON b.account_id = a.id WHERE a.owner_id = 'c2' AND a.asset_id = 'fog_silver' AND a.kind = 'player'").one().n),
-      jars: s.storage.sql.exec("SELECT 1 FROM journal WHERE kind = 'jar_claim' AND actor = 'c2'").toArray().length,
+      ledger: Number(s.storage.sql.exec<{ n: number }>("SELECT COALESCE(SUM(b.amount),0) n FROM account a JOIN balance b ON b.account_id = a.id JOIN pseudonym p ON p.pid = a.owner_id WHERE p.uid = 'c2' AND a.asset_id = 'fog_silver' AND a.kind = 'player'").one().n),
+      jars: s.storage.sql.exec("SELECT 1 FROM journal j JOIN pseudonym p ON p.pid = j.actor WHERE j.kind = 'jar_claim' AND p.uid = 'c2'").toArray().length,
     }));
     expect(new Set(granted.map((r) => JSON.stringify(r.body))).size).toBe(1);
     expect(out.jars).toBe(1);

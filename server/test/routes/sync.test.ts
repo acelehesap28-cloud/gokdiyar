@@ -20,7 +20,10 @@ beforeAll(async () => {
     const l = new Ledger(state.storage);
     l.defineAsset({ id: "sis_gumusu", kind: "material", scale: 1000 });
     const f = l.openAccount("system", "faucet", "sis_gumusu", "faucet");
-    const p = l.openAccount("player", "uid-sync", "sis_gumusu", "player");
+    // Ledger owners are pseudonyms (Faz 1B): map uid-sync to one.
+    state.storage.sql.exec("CREATE TABLE IF NOT EXISTS pseudonym (uid TEXT PRIMARY KEY, pid TEXT NOT NULL UNIQUE)");
+    state.storage.sql.exec("INSERT OR IGNORE INTO pseudonym (uid, pid) VALUES ('uid-sync', '00000000000000000000000000005eed')");
+    const p = l.openAccount("player", "00000000000000000000000000005eed", "sis_gumusu", "player");
     l.transfer({ idemKey: "sync-seed-01", kind: "claim", actor: "uid-sync", postings: [
       { accountId: f, assetId: "sis_gumusu", amount: -2500 }, { accountId: p, assetId: "sis_gumusu", amount: 2500 }] });
   });

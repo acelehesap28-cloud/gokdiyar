@@ -8,7 +8,9 @@
   "triggers": { "crons": ["2 * * * *"] },
   "vars": {
     "FIREBASE_PROJECT_ID": "gokdiyar-9b365",
-    "FIREBASE_PROJECT_NUMBER": "423665555857"
+    "FIREBASE_PROJECT_NUMBER": "423665555857",
+    // Firebase app id of the Android app (set in Faz 1B Task 2). Empty = /v1 answers 503 outside dev.
+    "ALLOWED_APP_IDS": ""
   },
   "durable_objects": {
     "bindings": [
@@ -19,8 +21,9 @@
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["EconomyDO", "FeedsDO"] }
   ],
-  "d1_databases": [
-    // database_id is filled in when the D1 database is created for deploy (Task 4 runbook).
-    { "binding": "DB", "database_name": "gokdiyar-core", "database_id": "00000000-0000-0000-0000-000000000000" }
+  // Free Workers rate limiting: per uid on /v1, per IP on the web deletion form.
+  "ratelimits": [
+    { "name": "RL_API", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "RL_WEB", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
   ]
 }

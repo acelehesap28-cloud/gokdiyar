@@ -1,18 +1,11 @@
 import { runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import type { EconomyDO } from "../../src/economy/economy-do";
-import { H, T0, freshEconomy, key } from "./helpers";
+import { H, T0, freshEconomy, key, balancesOf } from "./helpers";
 
 const MIN = 60_000;
 type B = Record<string, number>;
-async function balances(stub: DurableObjectStub<EconomyDO>, uid: string): Promise<B> {
-  return runInDurableObject(stub, (_i: EconomyDO, s) => {
-    const out: B = {};
-    for (const r of s.storage.sql.exec<{ asset_id: string; amount: number }>(
-      "SELECT a.asset_id, b.amount FROM account a JOIN balance b ON b.account_id = a.id WHERE a.owner_type = 'player' AND a.owner_id = ?", uid).toArray()) out[r.asset_id] = Number(r.amount);
-    return out;
-  });
-}
+const balances = (stub: DurableObjectStub<EconomyDO>, uid: string) => balancesOf(stub, uid);
 
 /** A player in İstanbul with jars full of fog and rain (14 h fog, 9 h rain claimed + one draw). */
 async function rich() {

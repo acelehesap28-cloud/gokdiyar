@@ -3,19 +3,12 @@ import { describe, expect, it } from "vitest";
 import type { EconomyDO } from "../../src/economy/economy-do";
 import { cityById } from "../../src/feeds/cities";
 import { hourYieldMilli } from "../../src/game/yield";
-import { DAY, H, T0, freshEconomy, hourOf, key } from "./helpers";
+import { DAY, H, T0, freshEconomy, hourOf, key, balancesOf } from "./helpers";
 
 const ist = cityById("ist");
 const y = (type: "fog" | "rain" | "clear_night", start: number, w = false) => hourYieldMilli(ist, type, start, w);
 
-async function balances(stub: DurableObjectStub<EconomyDO>, uid: string) {
-  return runInDurableObject(stub, (_i: EconomyDO, s) => {
-    const out: Record<string, number> = {};
-    for (const r of s.storage.sql.exec<{ asset_id: string; amount: number }>(
-      "SELECT a.asset_id, b.amount FROM account a JOIN balance b ON b.account_id = a.id WHERE a.owner_type = 'player' AND a.owner_id = ?", uid).toArray()) out[r.asset_id] = Number(r.amount);
-    return out;
-  });
-}
+const balances = (stub: DurableObjectStub<EconomyDO>, uid: string) => balancesOf(stub, uid);
 
 /** Player in İstanbul since `start` (hour-aligned). */
 async function setup(start = T0 - 30 * H) {

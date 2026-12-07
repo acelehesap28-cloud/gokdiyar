@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import type { JWTVerifyGetKey } from "jose";
 import { AuthError, KeysUnavailableError, appCheckJwks, firebaseIdJwks, verifyAppCheck, verifyFirebaseIdToken } from "./auth/verify";
 import type { Env } from "./env";
+import { deleteAccountHandler, deletePage, privacyPage, webDeleteHandler } from "./routes/account";
 import { actHandler } from "./routes/act";
 import { syncHandler } from "./routes/sync";
 
@@ -28,6 +29,11 @@ export function createApp(deps: AppDeps) {
         verifyFirebaseIdToken(m[1]!, c.env.FIREBASE_PROJECT_ID, deps.idJwks),
         verifyAppCheck(appCheck, c.env.FIREBASE_PROJECT_NUMBER, deps.appCheckJwks),
       ]);
+      // Only our own Android app may call the API (fail closed outside dev).
+      const allowed = (c.env.ALLOWED_APP_IDS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+      if (allowed.length === 0 && c.env.ENV !== "dev") return c.json({ error: "misconfigured" }, 503);
+      if (allowed.length > 0 && !allowed.includes(app_.appId)) return c.json({ error: "unauthorized" }, 401);
+      if (c.env.RL_API && !(await c.env.RL_API.limit({ key: `uid:${user.uid}` })).success) return c.json({ error: "RATE_LIMITED" }, 429);
       c.set("uid", user.uid);
       c.set("appId", app_.appId);
     } catch (e) {
@@ -40,6 +46,12 @@ export function createApp(deps: AppDeps) {
 
   app.post("/v1/sync", syncHandler);
   app.post("/v1/act", actHandler);
+  app.delete("/v1/account", deleteAccountHandler);
+
+  // Public pages (no auth): privacy notice and account deletion without the app.
+  app.get("/gizlilik", privacyPage);
+  app.get("/hesap-sil", deletePage);
+  app.post("/web/hesap-sil", webDeleteHandler);
 
   // Local debugging only (ENV=dev): classified MET hours for a city. Public weather data, no auth.
   app.get("/debug/weather", async (c) => {

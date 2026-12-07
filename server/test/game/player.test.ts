@@ -43,4 +43,21 @@ describe("set_city", () => {
     const r = await rpc.act("u4", key(), { type: "set_city", city: "par" }, T0);
     expect(r).toEqual({ status: 400, body: { error: "INVALID_REQUEST" } });
   });
+
+  it("one free change within 24 h of the first choice", async () => {
+    const { stub, rpc } = await freshEconomy();
+    await rpc.act("g1", key(), { type: "set_city", city: "ist" }, T0);
+    const r = await rpc.act("g1", key(), { type: "set_city", city: "ank" }, T0 + 2 * H);
+    expect(r.status).toBe(200);
+    const p = (await row(stub, "g1"))!;
+    expect(p.city).toBe("ank");
+    expect(Number(p.packing_until)).toBe(0);
+  });
+
+  it("second change within 24 h → RELOCATION_COOLDOWN", async () => {
+    const { rpc } = await freshEconomy();
+    await rpc.act("g2", key(), { type: "set_city", city: "ist" }, T0);
+    await rpc.act("g2", key(), { type: "set_city", city: "ank" }, T0 + H);
+    expect(await rpc.act("g2", key(), { type: "set_city", city: "izm" }, T0 + 2 * H)).toEqual({ status: 409, body: { error: "RELOCATION_COOLDOWN" } });
+  });
 });

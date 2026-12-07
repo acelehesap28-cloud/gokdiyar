@@ -8,7 +8,7 @@ describe("Game.sync", () => {
     const { rpc } = await freshEconomy();
     const s = await rpc.sync("n", T0);
     expect(s.cities).toHaveLength(13);
-    expect(s.player).toEqual({ city: null, packingUntil: null, relocationAvailableAt: null });
+    expect(s.player).toEqual({ city: null, packingUntil: null, relocationAvailableAt: null, accountCode: null });
     expect(s.jars).toBeNull();
     expect(s.draw).toEqual({ available: false, day: null, grants: [] });
     expect(s.attribution).toBe("Data from MET Norway");

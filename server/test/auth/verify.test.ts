@@ -103,3 +103,32 @@ describe("auth middleware when Google keys are unreachable", () => {
     expect(res.status).toBe(401);
   });
 });
+
+describe("App Check app pinning", () => {
+  const call = async (envOverride: Record<string, unknown>) => {
+    const app = createApp({ idJwks: google.jwks, appCheckJwks: appCheck.jwks });
+    return app.fetch(
+      new Request("https://api.gokdiyar.test/v1/sync", {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + (await google.sign({ auth_time: nowSec() }, idTokenOpts("uid-pin"))),
+          "X-Firebase-AppCheck": await appCheck.sign({}, appCheckOpts()),
+        },
+      }),
+      { ...env, ...envOverride },
+    );
+  };
+  it("app id not allowed → 401", async () => {
+    const res = await call({ ALLOWED_APP_IDS: "1:423665555857:android:other", ENV: "" });
+    expect(res.status).toBe(401);
+  });
+  it("empty list outside dev → 503 misconfigured", async () => {
+    const res = await call({ ALLOWED_APP_IDS: "", ENV: "" });
+    expect(res.status).toBe(503);
+    expect(await res.json()).toEqual({ error: "misconfigured" });
+  });
+  it("allowed app id → 200", async () => {
+    const res = await call({ ALLOWED_APP_IDS: "1:423665555857:android:abc123", ENV: "" });
+    expect(res.status).toBe(200);
+  });
+});

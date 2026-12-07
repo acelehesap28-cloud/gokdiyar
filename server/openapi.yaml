@@ -118,11 +118,12 @@ components:
     PlayerView:
       type: object
       additionalProperties: false
-      required: [city, packingUntil, relocationAvailableAt]
+      required: [city, packingUntil, relocationAvailableAt, accountCode]
       properties:
         city: { oneOf: [{ $ref: "#/components/schemas/CityId" }, { type: "null" }] }
         packingUntil: { type: [integer, "null"] }
         relocationAvailableAt: { type: [integer, "null"] }
+        accountCode: { type: [string, "null"], pattern: "^[0-9a-f]{16}$", description: "Typed on the web deletion page" }
     SyncResponse:
       type: object
       additionalProperties: false

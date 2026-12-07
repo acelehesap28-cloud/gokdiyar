@@ -8,7 +8,7 @@ import { GAME, MATERIAL_IDS, type MaterialId, type PatronId } from "./config";
 export type AssetId = MaterialId | "fog_flask" | "sky_sterling" | "academy_euro";
 export type Grant = { asset: AssetId; amount: number };
 export type FaucetSource = "harvest" | "draw" | "craft";
-export type SinkId = "craft" | "tarnish";
+export type SinkId = "craft" | "tarnish" | "deleted";
 
 /** Fixed-length key part for a uid (raw uids may be 128 chars; idempotency keys max 128). */
 export const uidKey = (uid: string): string => bytesToHex(sha256(utf8ToBytes(uid))).slice(0, 32);

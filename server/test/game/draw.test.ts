@@ -3,16 +3,9 @@ import { describe, expect, it } from "vitest";
 import type { EconomyDO } from "../../src/economy/economy-do";
 import { cityById } from "../../src/feeds/cities";
 import { drawGrants, localDay, rotatingMaterial } from "../../src/game/draw";
-import { DAY, H, T0, freshEconomy, key } from "./helpers";
+import { DAY, H, T0, freshEconomy, key, balancesOf } from "./helpers";
 
-async function balances(stub: DurableObjectStub<EconomyDO>, uid: string) {
-  return runInDurableObject(stub, (_i: EconomyDO, s) => {
-    const out: Record<string, number> = {};
-    for (const r of s.storage.sql.exec<{ asset_id: string; amount: number }>(
-      "SELECT a.asset_id, b.amount FROM account a JOIN balance b ON b.account_id = a.id WHERE a.owner_type = 'player' AND a.owner_id = ?", uid).toArray()) out[r.asset_id] = Number(r.amount);
-    return out;
-  });
-}
+const balances = (stub: DurableObjectStub<EconomyDO>, uid: string) => balancesOf(stub, uid);
 
 describe("Steady Draw", () => {
   it("grants 2+2 signature + 1 rotating, all three balances", async () => {
@@ -67,5 +60,14 @@ describe("Steady Draw", () => {
     await rpc.act("d", key(), { type: "claim_draw" }, t);
     await rpc.act("d", key(), { type: "set_city", city: "lon" }, t + 60_000);
     expect(await rpc.act("d", key(), { type: "claim_draw" }, t + 2 * 60_000)).toEqual({ status: 409, body: { error: "DRAW_ALREADY_CLAIMED" } });
+  });
+
+  it("draw in İstanbul, free switch to Singapore, claim again → DRAW_ALREADY_CLAIMED", async () => {
+    const { rpc } = await freshEconomy();
+    const t = Date.UTC(2026, 11, 7, 20, 30); // İstanbul 23:30 (7 Dec); Singapore 04:30 (8 Dec)
+    await rpc.act("z", key(), { type: "set_city", city: "ist" }, t - H);
+    expect((await rpc.act("z", key(), { type: "claim_draw" }, t)).status).toBe(200);
+    expect((await rpc.act("z", key(), { type: "set_city", city: "sin" }, t + 60_000)).status).toBe(200);
+    expect(await rpc.act("z", key(), { type: "claim_draw" }, t + 2 * 60_000)).toEqual({ status: 409, body: { error: "DRAW_ALREADY_CLAIMED" } });
   });
 });

@@ -2,7 +2,7 @@
 import { cityById } from "../feeds/cities";
 import type { WeatherType } from "../feeds/weather-type";
 import { GameError } from "./actions";
-import { uidKey, type Grant } from "./book";
+import type { Grant } from "./book";
 import { GAME, MATERIAL_OF } from "./config";
 import type { Ctx } from "./game";
 import type { PlayerRow } from "./player";
@@ -73,7 +73,7 @@ export function claimJars(ctx: Ctx, p: PlayerRow): Pending {
     if (pend.to > p.last_claim_hour) ctx.sql.exec("UPDATE player SET last_claim_hour = ? WHERE uid = ?", pend.to, ctx.uid);
     return { ...pend, grants: [] };
   }
-  const res = ctx.book.mint(ctx.uid, pend.grants, "harvest", `jar:${uidKey(ctx.uid)}:${pend.to}`, "jar_claim", { from: pend.from, to: pend.to });
+  const res = ctx.book.mint(ctx.pid, pend.grants, "harvest", `jar:${ctx.pid}:${pend.to}`, "jar_claim", { from: pend.from, to: pend.to });
   if (!res?.applied) return { ...pend, grants: [] };
   ctx.sql.exec("UPDATE player SET last_claim_hour = ? WHERE uid = ?", pend.to, ctx.uid);
   addFogLot(ctx.sql, ctx.uid, pend.grants.find((g) => g.asset === "fog_silver")?.amount ?? 0, ctx.now);

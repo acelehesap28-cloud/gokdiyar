@@ -22,6 +22,7 @@ export function activePlayers7d(sql: SqlStorage, now: number): number {
   if (hit) return Number(hit.active);
   const active = Math.max(GAME.demand.minActivePlayers, countActivePlayers7d(sql, now));
   sql.exec("DELETE FROM demand_cache WHERE hour < ?", hour - 24 * 3_600_000);
+  sql.exec("DELETE FROM activity WHERE day < ?", utcDayStr(now - 7 * DAY_MS)); // only the trailing week is ever read
   sql.exec("INSERT OR REPLACE INTO demand_cache (hour, active) VALUES (?, ?)", hour, active);
   return active;
 }
@@ -90,7 +91,7 @@ export function sellSurvey(ctx: Ctx, surveyId: string, patron: PatronId): { pric
   if (salesToday(ctx.sql, ctx.uid, ctx.now) >= GAME.limits.dailyPatronSales) throw new GameError("DAILY_SALE_CAP", 409);
   const price = quote(ctx.sql, patron, s.category, ctx.now);
   if (spentToday(ctx.sql, patron, ctx.now) + price > dailyBudget(ctx.sql, patron, ctx.now)) throw new GameError("PATRON_BUDGET_EXHAUSTED", 409);
-  ctx.book.pay(ctx.uid, patron, price, `sale:${surveyId}`, { patron, category: s.category });
+  ctx.book.pay(ctx.pid, patron, price, `sale:${surveyId}`, { patron, category: s.category });
   ctx.sql.exec("UPDATE survey SET sold_to = ?, sold_at = ?, price_minor = ? WHERE id = ?", patron, ctx.now, price, surveyId);
   return { priceMinor: price, currency: GAME.patrons[patron].currency };
 }
