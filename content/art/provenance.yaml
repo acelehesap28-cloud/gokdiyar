@@ -38,3 +38,9 @@ assets:
     files: [prototypes/style-v4/gen/dawn.jpg, prototypes/style-v4/gen/day.jpg, prototypes/style-v4/gen/night.jpg, prototypes/style-v4/gen/rain.jpg]
     generator: "@cf/black-forest-labs/flux-2-klein-9b edit of r1.jpg on Cloudflare Workers AI (free tier), seed 7"
     licence: "Generated output; FLUX.2 [klein] terms via Cloudflare partner model — re-check before launch"
+  - id: v5-layers
+    kind: image
+    files: [prototypes/style-v4/gen/clean_dawn.jpg, prototypes/style-v4/gen/clean_day.jpg, prototypes/style-v4/gen/clean_r1.jpg, prototypes/style-v4/gen/clean_night.jpg, prototypes/style-v4/gen/clean_rain.jpg, prototypes/style-v4/gen/mask_jelly.jpg, prototypes/style-v4/gen/mask_lake.jpg, prototypes/style-v4/gen/depth.jpg]
+    generator: "@cf/black-forest-labs/flux-2-klein-9b edits (clean plates, masks, depth) on Cloudflare Workers AI (free tier), seed 7"
+    licence: "Generated output; FLUX.2 [klein] terms via Cloudflare partner model — re-check before launch"
+    unused: [prototypes/style-v4/gen/mask_sky.jpg]   # failed mask, kept for the record

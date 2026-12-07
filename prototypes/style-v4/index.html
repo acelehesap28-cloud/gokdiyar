@@ -59,9 +59,9 @@
 
 <main class="wrap" lang="tr">
   <header>
-    <span class="eyebrow">Gökdiyar · görünüm v4 · canlı tablo</span>
+    <span class="eyebrow">Gökdiyar · görünüm v5 · canlı tablo</span>
     <h1>Gerçekçi ışık, masal gibi bir gök</h1>
-    <p class="lede">Sahne, ressam elinden çıkmış gibi boyanmış dört saat dilimi ve yağmurlu hâlinden oluşuyor; saat ilerledikçe birbirine geçiyor. Medüzler süzülüyor, göl ışıldıyor, sis geziniyor, ateş çıtırdıyor.</p>
+    <p class="lede">Medüzler artık gökte serbestçe yüzüyor, gövdeleri nefes alıyor, kolları dalgalanıyor ve arkalarında ışık tozu bırakıyor. Bulutlar akıyor, göl dalgalanıyor, alev dans ediyor, duman yükseliyor, çam rüzgârda sallanıyor; sahne derinlikle hafifçe dönüyor. Parmağını sahnenin üstünde gezdir.</p>
   </header>
 
   <div class="stage" id="stage">
@@ -120,13 +120,52 @@
   const fail = (e) => { console.error(e); status.hidden = false; status.innerHTML = '<div class="err">Tablo çizilemedi: ' + String(e.message || e).replace(/</g, "&lt;") + "</div>"; };
   const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error(src + " yüklenemedi")); i.src = src; });
 
+  // Medusa regions in art pixels: centre x, centre y, bell radius.
+  const JELLIES = [[163, 150, 62], [427, 40, 52], [511, 205, 36], [100, 255, 40], [283, 333, 24]];
+  // Pack masks into one RGBA texture: R medusae, G sky, B lake, A depth.
+  function packMasks(jellyImg, skyLakeImg, depthImg) {
+    const W = 768, H = 1344;
+    const read = (img) => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H); return x.getImageData(0, 0, W, H).data; };
+    const J = read(jellyImg), S = read(skyLakeImg), D = read(depthImg);
+    const out = new Uint8ClampedArray(W * H * 4);
+    const lum = (a, i) => (a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114) / 255;
+    const HORIZON = 776;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      let inJ = 0;
+      for (const [cx, cy, r] of JELLIES) {
+        const dx = (x - cx) / (r * 1.35), top = cy - r * 1.15, bottom = cy + r * 3.6;
+        if (Math.abs(dx) < 1 && y > top && y < bottom) { inJ = 1; break; }
+      }
+      const j = inJ ? Math.min(1, Math.max(0, (lum(J, i) - 0.62) / 0.2)) : 0;
+      const sl = lum(S, i) > 0.5 ? 1 : 0;
+      out[i] = j * 255;
+      out[i + 1] = sl && y < HORIZON ? 255 : 0;
+      out[i + 2] = sl && y >= HORIZON && x < 676 ? 255 : 0;
+      out[i + 3] = lum(D, i) * 255;
+    }
+    // soften the medusa matte (3x3 box on R)
+    const R = new Uint8ClampedArray(W * H);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      let s = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) s += out[((y + dy) * W + x + dx) * 4];
+      R[y * W + x] = s / 9;
+    }
+    for (let k = 0; k < W * H; k++) out[k * 4] = R[k];
+    return new ImageData(out, W, H);
+  }
+
   async function main() {
     const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
     if (!gl) return fail(new Error("Bu tarayıcıda WebGL yok"));
-    let fs, imgs;
+    const NAMES = ["night", "dawn", "day", "r1", "rain"];
+    let fs, cleans, origs, masks;
     try {
-      [fs, ...imgs] = await Promise.all([fetch("living.frag.glsl").then((r) => { if (!r.ok) throw new Error("shader yüklenemedi"); return r.text(); }),
-        ...["gen/dawn.jpg", "gen/day.jpg", "gen/r1.jpg", "gen/night.jpg", "gen/rain.jpg"].map(loadImg)]);
+      fs = await fetch("living2.frag.glsl").then((r) => { if (!r.ok) throw new Error("shader yüklenemedi"); return r.text(); });
+      [cleans, origs, masks] = await Promise.all([
+        Promise.all(NAMES.map((n) => loadImg("gen/clean_" + n + ".jpg"))),
+        Promise.all(NAMES.map((n) => loadImg("gen/" + n + ".jpg"))),
+        Promise.all(["gen/mask_jelly.jpg", "gen/mask_lake.jpg", "gen/depth.jpg"].map(loadImg)),
+      ]);
     } catch (e) { return fail(e); }
     const sh = (type, s) => { const o = gl.createShader(type); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const p = gl.createProgram();
@@ -142,16 +181,47 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(p, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = (n) => gl.getUniformLocation(p, n);
-    ["uDawn", "uDay", "uDusk", "uNight", "uWet"].forEach((name, i) => {
+    const mkTex = (src) => {
       const t = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgs[i]);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.uniform1i(U(name), i);
-    });
-    const uRes = U("uResolution"), uTime = U("uTime"), uHour = U("uHour"), uFog = U("uFog"), uRain = U("uRain");
+      return t;
+    };
+    const TC = cleans.map(mkTex), TO = origs.map(mkTex);
+    const TM = mkTex(packMasks(masks[0], masks[1], masks[2]));
+    ["uCleanA", "uOrigA", "uCleanB", "uOrigB", "uCleanW", "uOrigW", "uMask"].forEach((n, i) => gl.uniform1i(U(n), i));
+    const bind = (unit, tex) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); };
+    bind(4, TC[4]); bind(5, TO[4]); bind(6, TM);
+    const uRes = U("uResolution"), uTime = U("uTime"), uFog = U("uFog"), uRain = U("uRain"), uMix = U("uMixAB"), uTOD = U("uTOD"), uCam = U("uCam");
+    const ss = (e0, e1, x) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+    // Hour → (A, B, mix) over keys night(0) dawn(1) day(2) dusk(3); weights for effects.
+    function timeKeys(h) {
+      const segs = [[5.0, 6.75, 0, 1], [6.75, 9.5, 1, 2], [15.0, 17.0, 2, 3], [17.6, 19.4, 3, 0]];
+      if (h < 5.0 || h >= 19.4) return [0, 0, 0];
+      if (h >= 9.5 && h < 15.0) return [2, 2, 0];
+      if (h >= 17.0 && h < 17.6) return [3, 3, 0];
+      for (const [a, b, i, j] of segs) if (h >= a && h < b) return [i, j, ss(a, b, h)];
+      return [0, 0, 0];
+    }
+    const cam = { x: 0, y: 0, tx: 0, ty: 0, touch: false };
+    const stageEl = $("stage");
+    stageEl.addEventListener("pointermove", (e) => { const r = stageEl.getBoundingClientRect(); cam.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; cam.ty = ((e.clientY - r.top) / r.height - 0.5) * -2; cam.touch = true; });
+    stageEl.addEventListener("pointerleave", () => { cam.touch = false; });
+    function drawUniforms(w, h) {
+      const [ia, ib, mx] = timeKeys(state.hour);
+      bind(0, TC[ia]); bind(1, TO[ia]); bind(2, TC[ib]); bind(3, TO[ib]);
+      const wv = [0, 0, 0, 0]; wv[ia] += 1 - mx; wv[ib] += mx;
+      gl.uniform4f(uTOD, wv[0], wv[1], wv[2], wv[3]);
+      gl.uniform1f(uMix, mx);
+      if (!cam.touch) { cam.tx = Math.sin(state.t * 0.11) * 0.9; cam.ty = Math.sin(state.t * 0.07) * 0.5; }
+      cam.x += (cam.tx - cam.x) * 0.05; cam.y += (cam.ty - cam.y) * 0.05;
+      gl.uniform2f(uCam, cam.x, cam.y);
+      gl.uniform2f(uRes, w, h); gl.uniform1f(uTime, state.t); gl.uniform1f(uFog, state.fog); gl.uniform1f(uRain, state.rain);
+    }
 
     const LETTERS = [
       [5, 10, "Şafak mektubu", "Bu sabah sis erken çekildi; Mateo bir avuç gümüş sisle döndü."],
@@ -181,7 +251,7 @@
       if (state.live) state.hour = nowHour();
       const [w, h] = size();
       gl.viewport(0, 0, w, h);
-      gl.uniform2f(uRes, w, h); gl.uniform1f(uTime, state.t); gl.uniform1f(uHour, state.hour); gl.uniform1f(uFog, state.fog); gl.uniform1f(uRain, state.rain);
+      drawUniforms(w, h);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       state.frames++;
       if (now - state.fpsT > 2000) {
