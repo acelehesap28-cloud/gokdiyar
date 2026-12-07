@@ -14,6 +14,7 @@ const STATUS: Record<LedgerErrorCode, number> = {
   UNKNOWN_ASSET: 400,
   ASSET_MISMATCH: 400,
   AMOUNT_OVERFLOW: 400,
+  NON_TRANSFERABLE: 409,
   INSUFFICIENT_FUNDS: 409,
   IDEMPOTENCY_CONFLICT: 409,
 };
@@ -38,9 +39,9 @@ export class EconomyDO extends DurableObject<Env> {
       if (len > MAX_BODY_BYTES) return json({ error: "PAYLOAD_TOO_LARGE" }, 413);
       let body: unknown;
       try {
-        const text = await request.text();
-        if (text.length > MAX_BODY_BYTES) return json({ error: "PAYLOAD_TOO_LARGE" }, 413);
-        body = JSON.parse(text);
+        const buf = await request.arrayBuffer();
+        if (buf.byteLength > MAX_BODY_BYTES) return json({ error: "PAYLOAD_TOO_LARGE" }, 413);
+        body = JSON.parse(new TextDecoder().decode(buf));
       } catch {
         return json({ error: "INVALID_REQUEST" }, 400);
       }

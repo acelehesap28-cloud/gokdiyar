@@ -30,7 +30,8 @@ export type LedgerErrorCode =
   | "UNKNOWN_ASSET"
   | "ASSET_MISMATCH"
   | "IDEMPOTENCY_CONFLICT"
-  | "AMOUNT_OVERFLOW";
+  | "AMOUNT_OVERFLOW"
+  | "NON_TRANSFERABLE";
 
 export class LedgerError extends Error {
   constructor(public readonly code: LedgerErrorCode, message?: string) {
@@ -39,8 +40,11 @@ export class LedgerError extends Error {
   }
 }
 
+const ASSET_KINDS: ReadonlySet<string> = new Set(["currency", "material", "gear", "survey", "ai_credit"]);
 const PLAYER_KINDS: ReadonlySet<AccountKind> = new Set(["player", "escrow"]);
 const SYSTEM_KINDS: ReadonlySet<AccountKind> = new Set(["faucet", "sink", "fee", "house", "patron", "rounding"]);
+
+const FORBIDDEN_KEYS: ReadonlySet<string> = new Set(["__proto__", "constructor", "prototype"]);
 
 const PostingSchema = z
   .object({
@@ -56,7 +60,13 @@ const TransferSchema = z
     kind: z.string().min(1).max(64),
     actor: z.string().min(1).max(128),
     postings: z.array(PostingSchema).min(2).max(64),
-    meta: z.record(z.string(), z.unknown()).optional(),
+    meta: z
+      .record(
+        z.string().regex(/^[A-Za-z][A-Za-z0-9_]{0,63}$/).refine((k) => !FORBIDDEN_KEYS.has(k), "forbidden key"),
+        z.union([z.string().max(256), z.number().finite(), z.boolean(), z.null()]),
+      )
+      .refine((m) => Object.keys(m).length <= 32, "too many meta keys")
+      .optional(),
   })
   .strict();
 
@@ -104,7 +114,7 @@ export function journalHash(prevHash: string, r: JournalRecord): string {
   );
 }
 
-type AccountRow = { id: number; asset_id: string; kind: AccountKind; amount: number; is_system: number };
+type AccountRow = { id: number; asset_id: string; kind: AccountKind; owner_type: OwnerType; owner_id: string; amount: number; is_system: number; transferable: number };
 
 export class Ledger {
   private readonly sql: SqlStorage;
@@ -121,13 +131,24 @@ export class Ledger {
   }
 
   defineAsset(a: AssetDef): void {
-    if (!/^[a-z0-9_]{1,64}$/.test(a.id) || !Number.isSafeInteger(a.scale) || a.scale <= 0) throw new LedgerError("INVALID_REQUEST");
+    if (!/^[a-z0-9_]{1,64}$/.test(a.id) || !Number.isSafeInteger(a.scale) || a.scale <= 0 || !ASSET_KINDS.has(a.kind)) {
+      throw new LedgerError("INVALID_REQUEST");
+    }
+    const transferable = a.transferable === false ? 0 : 1;
+    const existing = this.sql
+      .exec<{ kind: string; scale: number; transferable: number }>("SELECT kind, scale, transferable FROM asset WHERE id = ?", a.id)
+      .toArray();
+    if (existing.length) {
+      const e = existing[0]!;
+      if (e.kind !== a.kind || Number(e.scale) !== a.scale || Number(e.transferable) !== transferable) throw new LedgerError("INVALID_REQUEST");
+      return;
+    }
     this.sql.exec(
       "INSERT OR IGNORE INTO asset (id, kind, scale, transferable) VALUES (?, ?, ?, ?)",
       a.id,
       a.kind,
       a.scale,
-      a.transferable === false ? 0 : 1,
+      transferable,
     );
   }
 
@@ -176,7 +197,16 @@ export class Ledger {
   }
 
   transfer(input: TransferRequest): TransferResult {
-    const parsed = TransferSchema.safeParse(input);
+    const rawMeta = (input as { meta?: unknown } | null)?.meta;
+    if (rawMeta !== null && typeof rawMeta === "object" && Object.prototype.hasOwnProperty.call(rawMeta, "__proto__")) {
+      throw new LedgerError("INVALID_REQUEST");
+    }
+    let parsed;
+    try {
+      parsed = TransferSchema.safeParse(input);
+    } catch {
+      throw new LedgerError("INVALID_REQUEST");
+    }
     if (!parsed.success) throw new LedgerError("INVALID_REQUEST");
     const req = parsed.data;
     const meta = canonicalJson(req.meta ?? {});
@@ -195,7 +225,7 @@ export class Ledger {
         if (!accounts.has(p.accountId)) {
           const rows = this.sql
             .exec<AccountRow>(
-              "SELECT a.id, a.asset_id, a.kind, b.amount, b.is_system FROM account a JOIN balance b ON b.account_id = a.id WHERE a.id = ?",
+              "SELECT a.id, a.asset_id, a.kind, a.owner_type, a.owner_id, b.amount, b.is_system, s.transferable FROM account a JOIN balance b ON b.account_id = a.id JOIN asset s ON s.id = a.asset_id WHERE a.id = ?",
               p.accountId,
             )
             .toArray();
@@ -206,20 +236,32 @@ export class Ledger {
       }
 
       // Double entry: postings sum to zero per asset.
-      const perAsset = new Map<string, number>();
-      for (const p of req.postings) perAsset.set(p.assetId, (perAsset.get(p.assetId) ?? 0) + p.amount);
-      for (const sum of perAsset.values()) if (sum !== 0) throw new LedgerError("UNBALANCED");
+      // Exact arithmetic: float sums of near-2^53 amounts can hide an imbalance.
+      const perAsset = new Map<string, bigint>();
+      for (const p of req.postings) perAsset.set(p.assetId, (perAsset.get(p.assetId) ?? 0n) + BigInt(p.amount));
+      for (const sum of perAsset.values()) if (sum !== 0n) throw new LedgerError("UNBALANCED");
+
+      // Non-transferable assets may only flow between one player and the system.
+      const playerOwners = new Map<string, Set<string>>();
+      for (const p of req.postings) {
+        const a = accounts.get(p.accountId)!;
+        if (Number(a.transferable) === 1 || a.owner_type !== "player") continue;
+        const set = playerOwners.get(p.assetId) ?? new Set<string>();
+        set.add(a.owner_id);
+        playerOwners.set(p.assetId, set);
+      }
+      for (const owners of playerOwners.values()) if (owners.size > 1) throw new LedgerError("NON_TRANSFERABLE");
 
       // Net effect per account; player-owned balances may never go negative.
-      const net = new Map<number, number>();
-      for (const p of req.postings) net.set(p.accountId, (net.get(p.accountId) ?? 0) + p.amount);
+      const net = new Map<number, bigint>();
+      for (const p of req.postings) net.set(p.accountId, (net.get(p.accountId) ?? 0n) + BigInt(p.amount));
       const next = new Map<number, number>();
       for (const [id, delta] of net) {
         const a = accounts.get(id)!;
-        const value = Number(a.amount) + delta;
-        if (!Number.isSafeInteger(value)) throw new LedgerError("AMOUNT_OVERFLOW");
-        if (Number(a.is_system) !== 1 && value < 0) throw new LedgerError("INSUFFICIENT_FUNDS");
-        next.set(id, value);
+        const exact = BigInt(Number(a.amount)) + delta;
+        if (exact > BigInt(MAX_AMOUNT) || exact < -BigInt(MAX_AMOUNT)) throw new LedgerError("AMOUNT_OVERFLOW");
+        if (Number(a.is_system) !== 1 && exact < 0n) throw new LedgerError("INSUFFICIENT_FUNDS");
+        next.set(id, Number(exact));
       }
 
       // Append to the hash-chained journal, then apply.
