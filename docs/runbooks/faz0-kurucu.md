@@ -23,7 +23,7 @@ Bu liste, Claude Code kod yazarken senin paralel yürüteceğin işler. Her madd
    - WIPO: https://branddb.wipo.int
    - Sonucu bana "temiz" ya da "benzer var: …" diye yaz.
 4. **MET Norway hava verisi şartları** — okuman yeterli, imza yok: https://api.met.no/doc/TermsOfService . Kısaca: kaynak gösterilecek ("Data from MET Norway"), istekler önbelleğe alınacak, kimlik belirten bir uygulama adı gönderilecek. Sunucu bunları zaten yapacak.
-5. **Telefonuna Firebase App Tester** (ileride) — ilk APK hazır olunca e-postayla davet gelecek; kabul edip kuracaksın.
+5. **Uygulamayı telefona kur** — `docs/runbooks/apk-telefona-kurulum.md` adımlarını izle ve ekranın altındaki fps satırının ekran görüntüsünü gönder.
 
 ## Bana haber vermen gerekenler
 
