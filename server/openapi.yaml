@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Gökdiyar API
-  version: 0.1.0
+  version: 0.2.0
   description: >
     Public API of the Gökdiyar Worker. Every /v1 route requires a Firebase Auth
     ID token (Authorization: Bearer) and a Firebase App Check token
@@ -46,10 +46,50 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
         "503":
-          description: Economy temporarily unavailable
+          description: Economy temporarily unavailable, or Google's auth keys unreachable (auth_unavailable)
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
+  /v1/act:
+    post:
+      summary: One player intent; the server decides every amount
+      description: >
+        Idempotent per (player, Idempotency-Key): a replay with the same body
+        returns the stored response (also for business errors); the same key
+        with a different body returns 409 IDEMPOTENCY_CONFLICT.
+      security:
+        - firebaseIdToken: []
+          appCheck: []
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, pattern: "^[0-9a-fA-F-]{36}$" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Action" }
+      responses:
+        "200":
+          description: Done. The body depends on the action type.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - { $ref: "#/components/schemas/ActSetCity" }
+                  - { $ref: "#/components/schemas/ActClaimJars" }
+                  - { $ref: "#/components/schemas/ActClaimDraw" }
+                  - { $ref: "#/components/schemas/ActCraftStart" }
+                  - { $ref: "#/components/schemas/ActCraftCollect" }
+                  - { $ref: "#/components/schemas/ActFlaskStore" }
+                  - { $ref: "#/components/schemas/ActSellSurvey" }
+        "400": { description: Invalid request or header, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "401": { description: Missing or invalid tokens, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "404": { description: UNKNOWN_CRAFT or SURVEY_NOT_FOUND, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: A business rule refused the intent (see ErrorCode), content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "413": { description: Body over 4 KB, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "503": { description: FEEDS_UNAVAILABLE or auth_unavailable, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
 components:
   securitySchemes:
     firebaseIdToken:
@@ -63,29 +103,177 @@ components:
       name: X-Firebase-AppCheck
       description: Firebase App Check token (Play Integrity provider)
   schemas:
+    CityId: { type: string, enum: [ist, ank, izm, ant, brs, trb, erz, dyb, kny, brg, dxb, lon, sin] }
+    WeatherType: { type: string, enum: [fog, rain, heat, frost, wind, clear_night, none] }
+    SurveyCategory: { type: string, enum: [species, map, route, botanical] }
+    PatronId: { type: string, enum: [sterling, academy] }
+    AssetId: { type: string, enum: [fog_silver, rain_glass, sun_amber, frost_quartz, wind_thread, star_salt, fog_flask, sky_sterling, academy_euro] }
+    Grant:
+      type: object
+      additionalProperties: false
+      required: [asset, amount]
+      properties:
+        asset: { $ref: "#/components/schemas/AssetId" }
+        amount: { type: integer, minimum: 1, description: "Materials in milli-units, currencies in minor units, flasks in units" }
+    PlayerView:
+      type: object
+      additionalProperties: false
+      required: [city, packingUntil, relocationAvailableAt]
+      properties:
+        city: { oneOf: [{ $ref: "#/components/schemas/CityId" }, { type: "null" }] }
+        packingUntil: { type: [integer, "null"] }
+        relocationAvailableAt: { type: [integer, "null"] }
     SyncResponse:
       type: object
-      required: [serverTime, balances, feeds]
+      additionalProperties: false
+      required: [serverTime, attribution, cities, player, balances, jars, draw, weather, fog, crafts, surveys, patrons]
       properties:
-        serverTime:
-          type: integer
-          description: Server clock, epoch milliseconds
+        serverTime: { type: integer, description: "Server clock, epoch ms" }
+        attribution: { type: string, const: "Data from MET Norway" }
+        cities:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, name]
+            properties: { id: { $ref: "#/components/schemas/CityId" }, name: { type: string } }
+        player: { $ref: "#/components/schemas/PlayerView" }
         balances:
           type: object
-          description: Player balances by asset id, integer minor units
+          description: "Player balances by asset id (integers; in-game units, no cash value)"
           additionalProperties: { type: integer }
-          example: { sis_gumusu: 2500 }
-        feeds:
+        jars:
+          oneOf:
+            - type: "null"
+            - type: object
+              additionalProperties: false
+              required: [from, to, grants, witnessedNow]
+              properties:
+                from: { type: integer }
+                to: { type: integer }
+                grants: { type: array, items: { $ref: "#/components/schemas/Grant" } }
+                witnessedNow: { type: boolean }
+        draw:
           type: object
-          required: [cities]
+          additionalProperties: false
+          required: [available, day, grants]
           properties:
-            cities:
+            available: { type: boolean }
+            day: { type: [string, "null"], description: "Local date YYYY-MM-DD of the camp city" }
+            grants: { type: array, items: { $ref: "#/components/schemas/Grant" } }
+        weather:
+          type: object
+          additionalProperties: false
+          required: [current, windows]
+          properties:
+            current: { oneOf: [{ $ref: "#/components/schemas/WeatherType" }, { type: "null" }] }
+            windows:
               type: array
-              items: { type: string }
-              description: City ids accepted by the weather feed
-              example: [ist, brg, dxb]
+              items:
+                type: object
+                additionalProperties: false
+                required: [type, start, end]
+                properties: { type: { $ref: "#/components/schemas/WeatherType" }, start: { type: integer }, end: { type: integer } }
+        fog:
+          type: object
+          additionalProperties: false
+          required: [protectedMilli, tarnishingMilli, nextTarnishAt]
+          properties:
+            protectedMilli: { type: integer }
+            tarnishingMilli: { type: integer }
+            nextTarnishAt: { type: [integer, "null"] }
+        crafts:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, recipe, readyAt]
+            properties: { id: { type: string }, recipe: { const: fog_flask }, readyAt: { type: integer } }
+        surveys:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, category]
+            properties: { id: { type: string }, category: { $ref: "#/components/schemas/SurveyCategory" } }
+        patrons:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, currency, quotes, salesLeftToday]
+            properties:
+              id: { $ref: "#/components/schemas/PatronId" }
+              currency: { type: string }
+              quotes:
+                type: object
+                additionalProperties: false
+                required: [species, map, route, botanical]
+                properties:
+                  species: { type: integer }
+                  map: { type: integer }
+                  route: { type: integer }
+                  botanical: { type: integer }
+              salesLeftToday: { type: integer, minimum: 0 }
+    Action:
+      oneOf:
+        - { type: object, additionalProperties: false, required: [type, city], properties: { type: { const: set_city }, city: { $ref: "#/components/schemas/CityId" } } }
+        - { type: object, additionalProperties: false, required: [type], properties: { type: { const: claim_jars } } }
+        - { type: object, additionalProperties: false, required: [type], properties: { type: { const: claim_draw } } }
+        - { type: object, additionalProperties: false, required: [type, recipe], properties: { type: { const: craft_start }, recipe: { const: fog_flask } } }
+        - { type: object, additionalProperties: false, required: [type, craftId], properties: { type: { const: craft_collect }, craftId: { type: string, format: uuid } } }
+        - { type: object, additionalProperties: false, required: [type], properties: { type: { const: flask_store } } }
+        - { type: object, additionalProperties: false, required: [type, surveyId, patron], properties: { type: { const: sell_survey }, surveyId: { type: string, format: uuid }, patron: { $ref: "#/components/schemas/PatronId" } } }
+    ActSetCity:
+      type: object
+      additionalProperties: false
+      required: [player, claimed]
+      properties:
+        player: { $ref: "#/components/schemas/PlayerView" }
+        claimed: { type: array, items: { $ref: "#/components/schemas/Grant" }, description: "Old camp's jars, claimed on a move" }
+    ActClaimJars:
+      type: object
+      additionalProperties: false
+      required: [grants, from, to]
+      properties:
+        grants: { type: array, items: { $ref: "#/components/schemas/Grant" } }
+        from: { type: integer }
+        to: { type: integer }
+    ActClaimDraw:
+      type: object
+      additionalProperties: false
+      required: [grants, day]
+      properties:
+        grants: { type: array, items: { $ref: "#/components/schemas/Grant" } }
+        day: { type: string }
+    ActCraftStart:
+      type: object
+      additionalProperties: false
+      required: [craftId, readyAt]
+      properties: { craftId: { type: string }, readyAt: { type: integer } }
+    ActCraftCollect:
+      type: object
+      additionalProperties: false
+      required: [grants]
+      properties: { grants: { type: array, items: { $ref: "#/components/schemas/Grant" } } }
+    ActFlaskStore:
+      type: object
+      additionalProperties: false
+      required: [protectedMilli, until]
+      properties: { protectedMilli: { type: integer }, until: { type: integer } }
+    ActSellSurvey:
+      type: object
+      additionalProperties: false
+      required: [priceMinor, currency]
+      properties: { priceMinor: { type: integer, minimum: 1 }, currency: { type: string } }
+    ErrorCode:
+      type: string
+      enum: [unauthorized, auth_unavailable, not_found, internal, INVALID_REQUEST, PAYLOAD_TOO_LARGE, IDEMPOTENCY_CONFLICT, RETRY, FEEDS_UNAVAILABLE,
+             CITY_NOT_SET, RELOCATION_COOLDOWN, DRAW_ALREADY_CLAIMED, INSUFFICIENT_FUNDS, CRAFT_QUEUE_FULL, CRAFT_NOT_READY, UNKNOWN_CRAFT,
+             NO_FLASK, NOTHING_TO_PROTECT, SURVEY_NOT_FOUND, SURVEY_ALREADY_SOLD, DAILY_SALE_CAP, PATRON_BUDGET_EXHAUSTED]
     Error:
       type: object
+      additionalProperties: false
       required: [error]
       properties:
-        error: { type: string, example: unauthorized }
+        error: { $ref: "#/components/schemas/ErrorCode" }

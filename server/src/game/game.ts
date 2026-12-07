@@ -2,26 +2,45 @@
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, utf8ToBytes } from "@noble/hashes/utils.js";
 import { canonicalJson, LedgerError, type Ledger } from "../economy/ledger";
-import { CITIES } from "../feeds/cities";
+import { CITIES, cityById, type CityId } from "../feeds/cities";
+import { MET_ATTRIBUTION } from "../feeds/met";
+import type { WeatherType } from "../feeds/weather-type";
 import { ActionSchema, GameError, type Action, type ActResult, type Json } from "./actions";
 import { Book } from "./book";
 import type { FeedsSource } from "./feeds-source";
 import { playerView, readPlayer, setCity, type PlayerRow } from "./player";
-import { craftCollect, craftStart, CRAFT_SCHEMA, flaskStore } from "./craft";
-import { claimDraw } from "./draw";
-import { applyTarnish } from "./fog";
-import { sellSurvey } from "./patrons";
-import { SURVEY_SCHEMA } from "./surveys";
-import { claimJars, JAR_SCHEMA, requirePlayer } from "./jars";
+import { activeCrafts, craftCollect, craftStart, CRAFT_SCHEMA, flaskStore } from "./craft";
+import { claimDraw, drawAvailable, drawGrants, localDay } from "./draw";
+import { applyTarnish, fogView } from "./fog";
+import { patronsView, sellSurvey } from "./patrons";
+import { SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
+import type { PatronId, SurveyCategory } from "./config";
+import type { Grant } from "./book";
+import { claimJars, JAR_SCHEMA, pendingJars, readWitnesses, requirePlayer } from "./jars";
 import { MATERIAL_OF } from "./config";
 import { isLive } from "./value";
 import { GAME_SCHEMA } from "./schema";
-import { HOUR_MS, type WeatherHour } from "./windows";
+import { detectWindows, HOUR_MS, type SkyWindow, type WeatherHour } from "./windows";
 
 /** What an action needs from outside the transaction (fetched before it, with await). */
 export type Prefetch = { hours: WeatherHour[] | null };
 export type Ctx = { uid: string; now: number; player: PlayerRow | null; pre: Prefetch; sql: SqlStorage; book: Book };
 type Handler = (ctx: Ctx, action: Action) => unknown;
+
+export type SyncResponse = {
+  serverTime: number;
+  attribution: string;
+  cities: { id: CityId; name: string }[];
+  player: { city: CityId | null; packingUntil: number | null; relocationAvailableAt: number | null };
+  balances: Record<string, number>;
+  jars: { from: number; to: number; grants: Grant[]; witnessedNow: boolean } | null;
+  draw: { available: boolean; day: string | null; grants: Grant[] };
+  weather: { current: WeatherType | null; windows: SkyWindow[] };
+  fog: { protectedMilli: number; tarnishingMilli: number; nextTarnishAt: number | null };
+  crafts: { id: string; recipe: "fog_flask"; readyAt: number }[];
+  surveys: { id: string; category: SurveyCategory }[];
+  patrons: { id: PatronId; currency: string; quotes: Record<SurveyCategory, number>; salesLeftToday: number }[];
+};
 
 export const utcDay = (now: number) => new Date(now).toISOString().slice(0, 10);
 const ECONOMIC: ReadonlySet<Action["type"]> = new Set(["claim_jars", "claim_draw", "craft_start", "craft_collect", "flask_store", "sell_survey"]);
@@ -133,24 +152,64 @@ export class Game {
     this.sql.exec("INSERT INTO action_log (uid, key, req_hash, status, response, created_at) VALUES (?, ?, ?, ?, ?, ?)", uid, key, reqHash, res.status, JSON.stringify(res.body), now);
   }
 
-  /** Phase-0 shaped sync (Task 10 fills in the full state). Records a witness during a live window. */
-  async sync(uid: string, now: number) {
-    this.storage.transactionSync(() => applyTarnish(this.sql, this.book, uid, now));
-    const p = readPlayer(this.sql, uid);
-    if (p && now >= p.packing_until) {
-      let cur = null;
+  /**
+   * Everything the app shows, in one call: applies tarnish, records a witness
+   * during a live window and the day the player was seen. Weather failures
+   * degrade (jars: null) instead of failing.
+   */
+  async sync(uid: string, now: number): Promise<SyncResponse> {
+    const before = readPlayer(this.sql, uid);
+    const nowHour = Math.floor(now / HOUR_MS) * HOUR_MS;
+    let hours: WeatherHour[] | null = null;
+    let cur: WeatherType | null = null;
+    if (before) {
       try {
-        cur = await this.feeds.currentType(p.city, now);
+        [hours, cur] = await Promise.all([this.feeds.hours(before.city, nowHour - 26 * HOUR_MS, nowHour + HOUR_MS), this.feeds.currentType(before.city, now)]);
       } catch {
+        hours = null;
         cur = null;
       }
-      if (cur && cur !== "none" && isLive(MATERIAL_OF[cur])) {
-        this.sql.exec("INSERT OR IGNORE INTO witness (uid, hour, type) VALUES (?, ?, ?)", uid, Math.floor(now / HOUR_MS) * HOUR_MS, cur);
-      }
     }
+    const p = this.storage.transactionSync(() => {
+      applyTarnish(this.sql, this.book, uid, now);
+      const q = readPlayer(this.sql, uid);
+      if (q && q.city === before?.city) {
+        if (cur && cur !== "none" && isLive(MATERIAL_OF[cur]) && now >= q.packing_until) {
+          this.sql.exec("INSERT OR IGNORE INTO witness (uid, hour, type) VALUES (?, ?, ?)", uid, nowHour, cur);
+        }
+        if (q.last_seen_day !== utcDay(now)) this.sql.exec("UPDATE player SET last_seen_day = ? WHERE uid = ?", utcDay(now), uid);
+      }
+      return q;
+    });
+
     const balances: Record<string, number> = {};
     for (const b of this.book.ledger.balancesOf(uid)) if (b.kind === "player") balances[b.assetId] = b.amount;
-    return { serverTime: now, balances, feeds: { cities: CITIES.map((c) => c.id) } };
+    let jars: SyncResponse["jars"] = null;
+    let draw: SyncResponse["draw"] = { available: false, day: null, grants: [] };
+    if (p) {
+      const city = cityById(p.city);
+      const day = localDay(city.tz, now);
+      draw = { available: drawAvailable(p.last_draw_day, day), day, grants: drawGrants(city, now) };
+      if (hours && p.city === before?.city) {
+        const witnesses = readWitnesses(this.sql, uid, nowHour - 48 * HOUR_MS);
+        const pend = pendingJars(p, hours, witnesses, now);
+        jars = { from: pend.from, to: pend.to, grants: pend.grants, witnessedNow: witnesses.some((w) => w.hour === nowHour) };
+      }
+    }
+    return {
+      serverTime: now,
+      attribution: MET_ATTRIBUTION,
+      cities: CITIES.map((c) => ({ id: c.id, name: c.name })),
+      player: playerView(p),
+      balances,
+      jars,
+      draw,
+      weather: { current: cur, windows: hours ? detectWindows(hours.filter((h) => h.start >= nowHour - 24 * HOUR_MS)) : [] },
+      fog: fogView(this.sql, uid, now),
+      crafts: activeCrafts(this.sql, uid),
+      surveys: unsoldSurveys(this.sql, uid),
+      patrons: patronsView(this.sql, uid, now),
+    };
   }
 }
 

@@ -1,19 +1,14 @@
 import type { Context } from "hono";
 import type { Env } from "../env";
-import { CITIES } from "../feeds/cities";
+import type { SyncResponse } from "../game/game";
 
-export type SyncResponse = {
-  serverTime: number;
-  balances: Record<string, number>;
-  feeds: { cities: string[] };
-};
-
+export type { SyncResponse } from "../game/game";
 
 /** The single global economy object (single writer). */
 export const economyStub = (env: Env) => env.ECONOMY.get(env.ECONOMY.idFromName("global"));
 
 export async function syncHandler(c: Context<{ Bindings: Env; Variables: { uid: string } }>): Promise<Response> {
   const uid = c.get("uid");
-  const body: SyncResponse = await economyStub(c.env).sync(uid);
+  const body = (await economyStub(c.env).sync(uid)) as SyncResponse;
   return c.json(body);
 }

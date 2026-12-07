@@ -16,6 +16,10 @@
 
 Durum: **G0 henüz kapanmadı** — iki ölçüm (kurucu telefonu, düşük donanımlı cihaz) bekleniyor. Teknik iş bitti.
 
+**Kurucu kararı (7 Ara 2026):** telefon ve Test Lab ölçümleri bu tur için ertelendi ("ölçüme bu tur gerek yok"); Faz 1 başladı. Ölçümler 1B'nin ilk kurulabilir yapısıyla yapılacak.
+
+**İlk telefon ölçümü (7 Ara 2026, Galaxy S21 FE, Android 16, Impeller/Vulkan, USB hata ayıklama):** sahne gölgelendiricisi tam çözünürlükte kare başına **~52 ms** (≈19 fps) → kademe doğru biçimde "low"a düştü. Ayrıca kademe ölçümü yükleme karelerini sayıyordu (düzeltildi). Plan §3 düzeltmeleri uygulandı: efektler kendi bölgeleri dışında atlanıyor, sahne orta kademede 0,6, yüksekte 0,8 çözünürlükte çiziliyor. Düzeltilmiş yapının ölçümü bekleniyor.
+
 ## Ayrıntılar
 
 ### Sunucu (Cloudflare Workers, ücretsiz plan)

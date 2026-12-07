@@ -56,9 +56,9 @@ describe("POST /v1/sync", () => {
       "X-Firebase-AppCheck": await ac.sign({}, appCheckOpts()),
     });
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { serverTime: number; balances: Record<string, number>; feeds: { cities: string[] } };
+    const body = (await res.json()) as { serverTime: number; balances: Record<string, number>; cities: { id: string }[] };
     expect(body.balances).toEqual({ sis_gumusu: 2500 });
-    expect(body.feeds.cities).toEqual(CITIES.map((c) => c.id)); // the ids /weather accepts
+    expect(body.cities.map((c) => c.id)).toEqual(CITIES.map((c) => c.id));
     expect(Math.abs(body.serverTime - Date.now())).toBeLessThan(60_000);
   });
 
