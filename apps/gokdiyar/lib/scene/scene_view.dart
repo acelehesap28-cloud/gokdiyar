@@ -72,7 +72,15 @@ class _SceneViewState extends State<SceneView> with SingleTickerProviderStateMix
   void didUpdateWidget(SceneView old) {
     super.didUpdateWidget(old);
     // Medium and high share one render path: only leaving low needs a load.
-    if (old.tier == QualityTier.low && widget.tier != QualityTier.low && _shader == null && !_failed && !_loading) _load();
+    if (old.tier == QualityTier.low && widget.tier != QualityTier.low) {
+      if (_shader == null && !_failed && !_loading) {
+        _load();
+      } else if (_shader != null && !_ticker.isActive) {
+        _ticker.start();
+      }
+    }
+    // On low the static picture is shown: stop asking for a frame every vsync.
+    if (widget.tier == QualityTier.low && _ticker.isActive) _ticker.stop();
   }
 
   bool _loading = false;
@@ -90,7 +98,7 @@ class _SceneViewState extends State<SceneView> with SingleTickerProviderStateMix
         _shader = program.fragmentShader();
         _images = images;
       });
-      _ticker.start();
+      if (widget.tier != QualityTier.low) _ticker.start();
       widget.onReady?.call();
     } catch (e, st) {
       debugPrint('SceneView: falling back to low tier: $e\n$st');
@@ -102,6 +110,7 @@ class _SceneViewState extends State<SceneView> with SingleTickerProviderStateMix
   }
 
   void _tick(Duration elapsed) {
+    if (elapsed < _last) _last = Duration.zero; // ticker restarted after a stop
     final dt = math.min((elapsed - _last).inMicroseconds / 1e6, 0.1);
     _last = elapsed;
     final k = 1 - math.exp(-dt * 2.5);
