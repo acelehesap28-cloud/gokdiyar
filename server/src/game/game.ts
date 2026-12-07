@@ -7,7 +7,9 @@ import { ActionSchema, GameError, type Action, type ActResult, type Json } from 
 import { Book } from "./book";
 import type { FeedsSource } from "./feeds-source";
 import { playerView, readPlayer, setCity, type PlayerRow } from "./player";
+import { craftCollect, craftStart, CRAFT_SCHEMA, flaskStore } from "./craft";
 import { claimDraw } from "./draw";
+import { applyTarnish } from "./fog";
 import { claimJars, JAR_SCHEMA, requirePlayer } from "./jars";
 import { MATERIAL_OF } from "./config";
 import { isLive } from "./value";
@@ -33,7 +35,7 @@ export class Game {
     this.book = new Book(ledger);
     this.book.bootstrap();
     storage.transactionSync(() => {
-      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA]) this.sql.exec(s);
+      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA]) this.sql.exec(s);
     });
     this.handlers.set_city = (ctx, a) => {
       const city = (a as Extract<Action, { type: "set_city" }>).city;
@@ -43,6 +45,9 @@ export class Game {
       return { player: playerView(p), claimed };
     };
     this.handlers.claim_draw = (ctx) => claimDraw(ctx);
+    this.handlers.craft_start = (ctx) => craftStart(ctx);
+    this.handlers.craft_collect = (ctx, a) => craftCollect(ctx, (a as Extract<Action, { type: "craft_collect" }>).craftId);
+    this.handlers.flask_store = (ctx) => flaskStore(ctx);
     this.handlers.claim_jars = (ctx) => {
       const r = claimJars(ctx, requirePlayer(ctx.player));
       return { grants: r.grants, from: r.from, to: r.to };
@@ -84,6 +89,7 @@ export class Game {
         if (again) return again;
         const player = readPlayer(this.sql, uid);
         if ((player?.city ?? null) !== (hint?.city ?? null)) return err(409, "RETRY");
+        applyTarnish(this.sql, this.book, uid, now);
         const out = handler({ uid, now, player, pre, sql: this.sql, book: this.book }, action);
         const res: ActResult = { status: 200, body: out as Json };
         this.writeLog(uid, key, reqHash, res, now);
@@ -123,6 +129,7 @@ export class Game {
 
   /** Phase-0 shaped sync (Task 10 fills in the full state). Records a witness during a live window. */
   async sync(uid: string, now: number) {
+    this.storage.transactionSync(() => applyTarnish(this.sql, this.book, uid, now));
     const p = readPlayer(this.sql, uid);
     if (p && now >= p.packing_until) {
       let cur = null;
