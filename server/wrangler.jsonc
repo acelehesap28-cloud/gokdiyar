@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gokdiyar-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "FIREBASE_PROJECT_ID": "gokdiyar-9b365",
+    "FIREBASE_PROJECT_NUMBER": "423665555857"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ECONOMY", "class_name": "EconomyDO" },
+      { "name": "FEEDS", "class_name": "FeedsDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["EconomyDO", "FeedsDO"] }
+  ],
+  "d1_databases": [
+    // database_id is filled in when the D1 database is created for deploy (Task 4 runbook).
+    { "binding": "DB", "database_name": "gokdiyar-core", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ]
+}
