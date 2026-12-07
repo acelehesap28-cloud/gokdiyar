@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import type { JWTVerifyGetKey } from "jose";
 import { AuthError, KeysUnavailableError, appCheckJwks, firebaseIdJwks, verifyAppCheck, verifyFirebaseIdToken } from "./auth/verify";
 import type { Env } from "./env";
+import { actHandler } from "./routes/act";
 import { syncHandler } from "./routes/sync";
 
 export { EconomyDO } from "./economy/economy-do";
@@ -38,6 +39,7 @@ export function createApp(deps: AppDeps) {
   });
 
   app.post("/v1/sync", syncHandler);
+  app.post("/v1/act", actHandler);
 
   // Local debugging only (ENV=dev): classified MET hours for a city. Public weather data, no auth.
   app.get("/debug/weather", async (c) => {

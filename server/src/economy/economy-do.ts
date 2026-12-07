@@ -1,5 +1,8 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Env } from "../env";
+import type { ActResult } from "../game/actions";
+import { feedsFromEnv, type FeedsSource } from "../game/feeds-source";
+import { Game } from "../game/game";
 import { Ledger, LedgerError, type LedgerErrorCode, type TransferRequest } from "./ledger";
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -25,11 +28,28 @@ const STATUS: Record<LedgerErrorCode, number> = {
  */
 export class EconomyDO extends DurableObject<Env> {
   private readonly ledger: Ledger;
+  private readonly game: Game;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.ledger = new Ledger(ctx.storage);
     this.ledger.migrate();
+    this.game = new Game(ctx.storage, this.ledger, feedsFromEnv(env));
+  }
+
+  /** RPC: one player intent (see Game.act). `now` is injectable for tests only. */
+  async act(uid: string, key: string, body: unknown, now: number = Date.now()): Promise<ActResult> {
+    return this.game.act(uid, key, body, now);
+  }
+
+  /** RPC: the player's state for the app. */
+  async sync(uid: string, now: number = Date.now()) {
+    return this.game.sync(uid, now);
+  }
+
+  /** Tests only: replace the weather source. */
+  setFeedsSourceForTest(f: FeedsSource): void {
+    this.game.setFeeds(f);
   }
 
   override async fetch(request: Request): Promise<Response> {

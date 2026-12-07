@@ -16,7 +16,7 @@ export const uidKey = (uid: string): string => bytesToHex(sha256(utf8ToBytes(uid
 const PATRON_ASSET: Record<PatronId, AssetId> = { sterling: "sky_sterling", academy: "academy_euro" };
 
 export class Book {
-  constructor(private readonly ledger: Ledger) {}
+  constructor(readonly ledger: Ledger) {}
 
   /** Defines every asset (idempotent). Accounts are created lazily. */
   bootstrap(): void {

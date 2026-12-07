@@ -1,0 +1,18 @@
+import type { Env } from "../env";
+import type { CityId } from "../feeds/cities";
+import type { WeatherType } from "../feeds/weather-type";
+import type { WeatherHour } from "./windows";
+
+/** Where the economy reads weather from (FeedsDO in production, a fake in tests). */
+export type FeedsSource = {
+  hours(city: CityId, from: number, to: number): Promise<WeatherHour[]>;
+  currentType(city: CityId, now: number): Promise<WeatherType | null>;
+};
+
+export function feedsFromEnv(env: Env): FeedsSource {
+  const stub = () => env.FEEDS.get(env.FEEDS.idFromName("feeds"));
+  return {
+    hours: async (city, from, to) => (await stub().hours(city, from, to)) as WeatherHour[],
+    currentType: async (city, now) => (await stub().currentType(city, now)) as WeatherType | null,
+  };
+}

@@ -14,11 +14,6 @@ export const economyStub = (env: Env) => env.ECONOMY.get(env.ECONOMY.idFromName(
 
 export async function syncHandler(c: Context<{ Bindings: Env; Variables: { uid: string } }>): Promise<Response> {
   const uid = c.get("uid");
-  const res = await economyStub(c.env).fetch(`https://economy/balances?owner=${encodeURIComponent(uid)}`);
-  if (!res.ok) return c.json({ error: "unavailable" }, 503);
-  const { balances } = (await res.json()) as { balances: { assetId: string; kind: string; amount: number }[] };
-  const out: Record<string, number> = {};
-  for (const b of balances) if (b.kind === "player") out[b.assetId] = b.amount;
-  const body: SyncResponse = { serverTime: Date.now(), balances: out, feeds: { cities: CITIES.map((c) => c.id) } };
+  const body: SyncResponse = await economyStub(c.env).sync(uid);
   return c.json(body);
 }

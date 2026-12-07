@@ -1,0 +1,11 @@
+// Game tables in the Economy DO (beside the ledger tables). Idempotent DDL.
+export const GAME_SCHEMA: readonly string[] = [
+  `CREATE TABLE IF NOT EXISTS player (
+     uid TEXT PRIMARY KEY, created_at INTEGER NOT NULL, city TEXT NOT NULL, city_set_at INTEGER NOT NULL,
+     packing_until INTEGER NOT NULL DEFAULT 0, last_claim_hour INTEGER NOT NULL,
+     last_draw_day TEXT, last_seen_day TEXT)`,
+  `CREATE TABLE IF NOT EXISTS activity (uid TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (uid, day))`,
+  `CREATE TABLE IF NOT EXISTS action_log (
+     uid TEXT NOT NULL, key TEXT NOT NULL, req_hash TEXT NOT NULL, status INTEGER NOT NULL, response TEXT NOT NULL,
+     created_at INTEGER NOT NULL, PRIMARY KEY (uid, key))`,
+];
