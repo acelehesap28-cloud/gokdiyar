@@ -7,6 +7,7 @@ import { ActionSchema, GameError, type Action, type ActResult, type Json } from 
 import { Book } from "./book";
 import type { FeedsSource } from "./feeds-source";
 import { playerView, readPlayer, setCity, type PlayerRow } from "./player";
+import { claimDraw } from "./draw";
 import { claimJars, JAR_SCHEMA, requirePlayer } from "./jars";
 import { MATERIAL_OF } from "./config";
 import { isLive } from "./value";
@@ -41,6 +42,7 @@ export class Game {
       const p = setCity(ctx.sql, readPlayer(ctx.sql, ctx.uid), ctx.uid, city, ctx.now);
       return { player: playerView(p), claimed };
     };
+    this.handlers.claim_draw = (ctx) => claimDraw(ctx);
     this.handlers.claim_jars = (ctx) => {
       const r = claimJars(ctx, requirePlayer(ctx.player));
       return { grants: r.grants, from: r.from, to: r.to };
