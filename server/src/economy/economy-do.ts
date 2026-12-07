@@ -1,0 +1,61 @@
+import { DurableObject } from "cloudflare:workers";
+import type { Env } from "../env";
+import { Ledger, LedgerError, type LedgerErrorCode, type TransferRequest } from "./ledger";
+
+const MAX_BODY_BYTES = 64 * 1024;
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8" } });
+
+const STATUS: Record<LedgerErrorCode, number> = {
+  INVALID_REQUEST: 400,
+  UNBALANCED: 400,
+  UNKNOWN_ACCOUNT: 400,
+  UNKNOWN_ASSET: 400,
+  ASSET_MISMATCH: 400,
+  AMOUNT_OVERFLOW: 400,
+  INSUFFICIENT_FUNDS: 409,
+  IDEMPOTENCY_CONFLICT: 409,
+};
+
+/**
+ * Single-writer economy. Internal only: the public Worker authenticates the
+ * player and forwards intents here; this object never trusts the client.
+ */
+export class EconomyDO extends DurableObject<Env> {
+  private readonly ledger: Ledger;
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    this.ledger = new Ledger(ctx.storage);
+    this.ledger.migrate();
+  }
+
+  override async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+    if (request.method === "POST" && url.pathname === "/transfer") {
+      const len = Number(request.headers.get("content-length") ?? "0");
+      if (len > MAX_BODY_BYTES) return json({ error: "PAYLOAD_TOO_LARGE" }, 413);
+      let body: unknown;
+      try {
+        const text = await request.text();
+        if (text.length > MAX_BODY_BYTES) return json({ error: "PAYLOAD_TOO_LARGE" }, 413);
+        body = JSON.parse(text);
+      } catch {
+        return json({ error: "INVALID_REQUEST" }, 400);
+      }
+      try {
+        return json(this.ledger.transfer(body as TransferRequest));
+      } catch (e) {
+        if (e instanceof LedgerError) return json({ error: e.code }, STATUS[e.code]);
+        throw e;
+      }
+    }
+    if (request.method === "GET" && url.pathname === "/balances") {
+      const owner = url.searchParams.get("owner") ?? "";
+      if (owner.length < 1 || owner.length > 128) return json({ error: "INVALID_REQUEST" }, 400);
+      return json({ balances: this.ledger.balancesOf(owner) });
+    }
+    return json({ error: "not_found" }, 404);
+  }
+}

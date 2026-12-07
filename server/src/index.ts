@@ -3,7 +3,7 @@ import type { Env } from "./env";
 
 // Placeholder index so the Durable Object stubs below exist in the bundle;
 // Task 3 (EconomyDO) and Task 5 (FeedsDO) replace this file's exports.
-export { EconomyDO } from "./economy/do";
+export { EconomyDO } from "./economy/economy-do";
 export { FeedsDO } from "./feeds/do";
 
 const app = new Hono<{ Bindings: Env }>();
