@@ -46,27 +46,27 @@ describe("POST /v1/act", () => {
 
 describe("EconomyDO.act idempotency", () => {
   it("replays stored response", async () => {
-    const { stub } = await freshEconomy();
+    const { stub, rpc } = await freshEconomy();
     const k = key();
-    const a = await stub.act("i1", k, { type: "set_city", city: "ist" }, T0);
-    const b = await stub.act("i1", k, { type: "set_city", city: "ist" }, T0 + 5_000);
+    const a = await rpc.act("i1", k, { type: "set_city", city: "ist" }, T0);
+    const b = await rpc.act("i1", k, { type: "set_city", city: "ist" }, T0 + 5_000);
     expect(b).toEqual(a);
     const rows = await runInDurableObject(stub, (_i: EconomyDO, s) => s.storage.sql.exec("SELECT * FROM action_log WHERE uid = 'i1'").toArray().length);
     expect(rows).toBe(1);
   });
   it("same key different body → 409", async () => {
-    const { stub } = await freshEconomy();
+    const { stub, rpc } = await freshEconomy();
     const k = key();
-    await stub.act("i2", k, { type: "set_city", city: "ist" }, T0);
-    expect(await stub.act("i2", k, { type: "set_city", city: "ank" }, T0)).toEqual({ status: 409, body: { error: "IDEMPOTENCY_CONFLICT" } });
+    await rpc.act("i2", k, { type: "set_city", city: "ist" }, T0);
+    expect(await rpc.act("i2", k, { type: "set_city", city: "ank" }, T0)).toEqual({ status: 409, body: { error: "IDEMPOTENCY_CONFLICT" } });
   });
   it("replayed 409 returns same body with no state change", async () => {
-    const { stub } = await freshEconomy();
-    await stub.act("i3", key(), { type: "set_city", city: "ist" }, T0);
+    const { stub, rpc } = await freshEconomy();
+    await rpc.act("i3", key(), { type: "set_city", city: "ist" }, T0);
     const k = key();
-    const first = await stub.act("i3", k, { type: "set_city", city: "brg" }, T0 + DAY);
+    const first = await rpc.act("i3", k, { type: "set_city", city: "brg" }, T0 + DAY);
     // 40 days later the same request would succeed — but a replay must return the stored 409.
-    const replay = await stub.act("i3", k, { type: "set_city", city: "brg" }, T0 + 40 * DAY);
+    const replay = await rpc.act("i3", k, { type: "set_city", city: "brg" }, T0 + 40 * DAY);
     expect(first).toEqual({ status: 409, body: { error: "RELOCATION_COOLDOWN" } });
     expect(replay).toEqual(first);
     const city = await runInDurableObject(stub, (_i: EconomyDO, s) => s.storage.sql.exec<{ city: string }>("SELECT city FROM player WHERE uid = 'i3'").one().city);

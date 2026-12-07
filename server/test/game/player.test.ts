@@ -9,8 +9,8 @@ const row = (stub: DurableObjectStub<EconomyDO>, uid: string) =>
 
 describe("set_city", () => {
   it("first set_city starts harvest now", async () => {
-    const { stub } = await freshEconomy();
-    const r = await stub.act("u1", key(), { type: "set_city", city: "ist" }, T0 + 25 * 60_000);
+    const { stub, rpc } = await freshEconomy();
+    const r = await rpc.act("u1", key(), { type: "set_city", city: "ist" }, T0 + 25 * 60_000);
     expect(r.status).toBe(200);
     const p = (await row(stub, "u1"))!;
     expect(p.city).toBe("ist");
@@ -20,18 +20,18 @@ describe("set_city", () => {
   });
 
   it("relocation inside 30 days → RELOCATION_COOLDOWN", async () => {
-    const { stub } = await freshEconomy();
-    await stub.act("u2", key(), { type: "set_city", city: "ist" }, T0);
-    const r = await stub.act("u2", key(), { type: "set_city", city: "brg" }, T0 + 29 * DAY);
+    const { stub, rpc } = await freshEconomy();
+    await rpc.act("u2", key(), { type: "set_city", city: "ist" }, T0);
+    const r = await rpc.act("u2", key(), { type: "set_city", city: "brg" }, T0 + 29 * DAY);
     expect(r).toEqual({ status: 409, body: { error: "RELOCATION_COOLDOWN" } });
     expect((await row(stub, "u2"))!.city).toBe("ist");
   });
 
   it("relocation after 30 days sets packing_until = now + 72 h", async () => {
-    const { stub } = await freshEconomy();
-    await stub.act("u3", key(), { type: "set_city", city: "ist" }, T0);
+    const { stub, rpc } = await freshEconomy();
+    await rpc.act("u3", key(), { type: "set_city", city: "ist" }, T0);
     const now = T0 + 30 * DAY;
-    const r = await stub.act("u3", key(), { type: "set_city", city: "brg" }, now);
+    const r = await rpc.act("u3", key(), { type: "set_city", city: "brg" }, now);
     expect(r.status).toBe(200);
     const p = (await row(stub, "u3"))!;
     expect(p.city).toBe("brg");
@@ -39,8 +39,8 @@ describe("set_city", () => {
   });
 
   it("unknown city → 400", async () => {
-    const { stub } = await freshEconomy();
-    const r = await stub.act("u4", key(), { type: "set_city", city: "par" }, T0);
+    const { stub, rpc } = await freshEconomy();
+    const r = await rpc.act("u4", key(), { type: "set_city", city: "par" }, T0);
     expect(r).toEqual({ status: 400, body: { error: "INVALID_REQUEST" } });
   });
 });

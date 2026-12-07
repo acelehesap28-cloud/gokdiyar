@@ -7,6 +7,9 @@ import { ActionSchema, GameError, type Action, type ActResult, type Json } from 
 import { Book } from "./book";
 import type { FeedsSource } from "./feeds-source";
 import { playerView, readPlayer, setCity, type PlayerRow } from "./player";
+import { claimJars, JAR_SCHEMA, requirePlayer } from "./jars";
+import { MATERIAL_OF } from "./config";
+import { isLive } from "./value";
 import { GAME_SCHEMA } from "./schema";
 import { HOUR_MS, type WeatherHour } from "./windows";
 
@@ -29,11 +32,18 @@ export class Game {
     this.book = new Book(ledger);
     this.book.bootstrap();
     storage.transactionSync(() => {
-      for (const s of GAME_SCHEMA) this.sql.exec(s);
+      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA]) this.sql.exec(s);
     });
     this.handlers.set_city = (ctx, a) => {
-      const p = setCity(ctx.sql, ctx.player, ctx.uid, (a as Extract<Action, { type: "set_city" }>).city, ctx.now);
-      return { player: playerView(p) };
+      const city = (a as Extract<Action, { type: "set_city" }>).city;
+      // Moving: harvest the old camp first (same transaction; rolled back if the move is refused).
+      const claimed = ctx.player && ctx.player.city !== city ? claimJars(ctx, ctx.player).grants : [];
+      const p = setCity(ctx.sql, readPlayer(ctx.sql, ctx.uid), ctx.uid, city, ctx.now);
+      return { player: playerView(p), claimed };
+    };
+    this.handlers.claim_jars = (ctx) => {
+      const r = claimJars(ctx, requirePlayer(ctx.player));
+      return { grants: r.grants, from: r.from, to: r.to };
     };
   }
 
@@ -109,8 +119,20 @@ export class Game {
     this.sql.exec("INSERT INTO action_log (uid, key, req_hash, status, response, created_at) VALUES (?, ?, ?, ?, ?, ?)", uid, key, reqHash, res.status, JSON.stringify(res.body), now);
   }
 
-  /** Phase-0 shaped sync (Task 10 fills in the full state). */
-  sync(uid: string, now: number) {
+  /** Phase-0 shaped sync (Task 10 fills in the full state). Records a witness during a live window. */
+  async sync(uid: string, now: number) {
+    const p = readPlayer(this.sql, uid);
+    if (p && now >= p.packing_until) {
+      let cur = null;
+      try {
+        cur = await this.feeds.currentType(p.city, now);
+      } catch {
+        cur = null;
+      }
+      if (cur && cur !== "none" && isLive(MATERIAL_OF[cur])) {
+        this.sql.exec("INSERT OR IGNORE INTO witness (uid, hour, type) VALUES (?, ?, ?)", uid, Math.floor(now / HOUR_MS) * HOUR_MS, cur);
+      }
+    }
     const balances: Record<string, number> = {};
     for (const b of this.book.ledger.balancesOf(uid)) if (b.kind === "player") balances[b.assetId] = b.amount;
     return { serverTime: now, balances, feeds: { cities: CITIES.map((c) => c.id) } };
