@@ -38,6 +38,18 @@ void main() {
       p.add(const Duration(milliseconds: 30));
       expect(p.decide(), QualityTier.low);
     });
+    test('High must fit after the 0.6 → 0.8 render-scale step', () {
+      // Measured at Medium (0.6 scale); High draws (0.8/0.6)² ≈ 1.78× the pixels.
+      final ok = TierProbe(warmup: 0, window: 3);
+      final tight = TierProbe(warmup: 0, window: 3);
+      for (var i = 0; i < 3; i++) {
+        ok.add(const Duration(microseconds: 6500));
+        tight.add(const Duration(milliseconds: 10));
+      }
+      expect(ok.decide(), QualityTier.high);
+      expect(tight.decide(), QualityTier.medium); // 10 ms × 1.78 ≈ 18 ms at High: would drop frames
+    });
+
     test('decideEarly needs at least 30 measured frames', () {
       final p = TierProbe();
       for (var i = 0; i < 59; i++) {
