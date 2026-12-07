@@ -64,6 +64,9 @@ vec4 medusa(vec2 uv, vec2 c, float r, float ph, float t, out float glow) {
                 sin(t * 0.053 + ph * 1.3) * 0.016 + sin(t * 0.61 + ph) * 0.006);
   float s = 1.0 + 0.055 * sin(t * 1.55 + ph);                       // bell contraction
   vec2 d = uv - (c + o);
+  glow = exp(-length(iso(d) / r) * 1.4);
+  // Outside the bell + tentacle box nothing is drawn: skip the texture reads.
+  if (abs(d.x) * IMG_ASPECT > 1.7 * r || d.y > 1.6 * r || d.y < -4.2 * r) return vec4(0.0);
   float below = clamp(-d.y / (r * 3.2), 0.0, 1.0);
   vec2 q = d;
   q.x /= mix(s, 1.0, below);
@@ -73,8 +76,8 @@ vec4 medusa(vec2 uv, vec2 c, float r, float ph, float t, out float glow) {
   vec2 sp = c + q;
   vec2 dd = iso(sp - c);
   float region = (1.0 - smoothstep(1.15, 1.45, abs(dd.x) / r)) * (1.0 - smoothstep(0.0, 0.25 * r, sp.y - c.y - 1.1 * r)) * (1.0 - smoothstep(3.3 * r, 3.8 * r, c.y - sp.y));
+  if (region <= 0.0) return vec4(0.0);
   float a = msk(sp).r * region;
-  glow = exp(-length(iso(d) / r) * 1.4);
   return vec4(orig(sp), a);
 }
 
@@ -107,8 +110,11 @@ void main() {
   float aur = night * (1.0 - uRain);
   warp.y += sin(uv.x * 40.0 + t * 0.9 + sin(uv.x * 9.0 - t * 0.4) * 2.0) * 0.003 * aur * smoothstep(0.55, 0.8, uv.y);
   // lake: flowing ripples, stronger in rain
-  float r1 = noise2(vec2(uv.x * 40.0, uv.y * 340.0 - t * 1.1)) - 0.5;
-  float r2 = noise2(vec2(uv.x * 110.0 + t * 0.35, uv.y * 800.0 - t * 2.0)) - 0.5;
+  float r1 = 0.0, r2 = 0.0;
+  if (lake > 0.001) {
+    r1 = noise2(vec2(uv.x * 40.0, uv.y * 340.0 - t * 1.1)) - 0.5;
+    r2 = noise2(vec2(uv.x * 110.0 + t * 0.35, uv.y * 800.0 - t * 2.0)) - 0.5;
+  }
   vec2 lakeD = vec2(r1 * 0.0035 + r2 * 0.0014, r2 * 0.0008) * (1.0 + 1.8 * uRain);
   // pine sway (right edge, near), stronger toward the top
   float pine = smoothstep(0.83, 0.88, uvp.x) * smoothstep(0.75, 0.9, depth);
@@ -117,7 +123,7 @@ void main() {
   vec2 fire = P(527.0, 1102.0);
   vec2 fd = iso(uvp - fire);
   float flameBox = exp(-pow(fd.x / 0.05, 2.0)) * smoothstep(-0.02, 0.0, fd.y) * (1.0 - smoothstep(0.03, 0.09, fd.y));
-  vec2 flameD = vec2((noise2(vec2(fd.x * 60.0, fd.y * 25.0 - t * 7.0)) - 0.5) * 0.006, -abs(noise2(vec2(fd.x * 30.0 + 3.0, fd.y * 18.0 - t * 9.0)) - 0.3) * 0.010) * flameBox;
+  vec2 flameD = flameBox < 0.001 ? vec2(0.0) : vec2((noise2(vec2(fd.x * 60.0, fd.y * 25.0 - t * 7.0)) - 0.5) * 0.006, -abs(noise2(vec2(fd.x * 30.0 + 3.0, fd.y * 18.0 - t * 9.0)) - 0.3) * 0.010) * flameBox;
 
   vec2 suvA = uvp + warp * sky - drift * ph * sky;
   vec2 suvB = uvp + warp * sky - drift * fract(ph + 0.5) * sky;
@@ -132,7 +138,7 @@ void main() {
   }
 
   // Lake glints and a soft light that slides over the water.
-  float gl = pow(noise2(vec2(uv.x * 230.0 + t * 0.5, uv.y * 950.0 - t * 2.4)), 24.0);
+  float gl = lake > 0.001 ? pow(noise2(vec2(uv.x * 230.0 + t * 0.5, uv.y * 950.0 - t * 2.4)), 24.0) : 0.0;
   col += col * gl * lake * 1.8 * smoothstep(0.3, 0.75, luma(col));
   col *= 1.0 + 0.05 * lake * sin(uv.x * 12.0 - t * 0.5 + uv.y * 80.0);
 
@@ -148,7 +154,7 @@ void main() {
   vec3 jellyTint = mix(vec3(0.75, 0.9, 1.0), vec3(0.45, 0.85, 1.0), night);
   col += jellyTint * clamp(tg, 0.0, 1.5) * (0.035 + 0.10 * night + 0.05 * dawn) * (0.6 + 0.4 * pulse) * (1.0 - 0.6 * uRain);
   // spores drifting down from the medusae (magic dust)
-  for (int i = 0; i < 18; i++) {
+  if (uvp.y > 0.50 && uvp.x > 0.10 && uvp.x < 0.78 && uRain < 0.999) for (int i = 0; i < 18; i++) {
     float fi = float(i);
     float life = fract(t * 0.045 + hash11(fi * 3.7));
     vec2 src = mix(P(163.0, 230.0), P(427.0, 120.0), hash11(fi * 1.3));
@@ -166,9 +172,9 @@ void main() {
   col += vec3(1.0, 0.45, 0.15) * exp(-fdist * 8.0) * (fl - 0.55) * (0.08 + 0.32 * night + 0.12 * dusk) * (1.0 - 0.5 * day);
   // rising smoke column (always faint, clearer by day and dawn)
   vec2 sm = fd - vec2(sin(fd.y * 9.0 - t * 0.7) * 0.015 * fd.y * 6.0, 0.03);
-  float smoke = fbm2(vec2(sm.x * 24.0, sm.y * 7.0 - t * 0.55)) * exp(-pow(sm.x / (0.012 + sm.y * 0.25), 2.0)) * smoothstep(0.0, 0.04, sm.y) * (1.0 - smoothstep(0.12, 0.38, sm.y));
+  float smoke = (abs(fd.x) > 0.12 || fd.y < -0.01 || fd.y > 0.42) ? 0.0 : fbm2(vec2(sm.x * 24.0, sm.y * 7.0 - t * 0.55)) * exp(-pow(sm.x / (0.012 + sm.y * 0.25), 2.0)) * smoothstep(0.0, 0.04, sm.y) * (1.0 - smoothstep(0.12, 0.38, sm.y));
   col = mix(col, vec3(0.82, 0.84, 0.88) * (0.35 + 0.65 * (1.0 - night)), smoke * (0.18 + 0.25 * day + 0.25 * dawn + 0.1 * uRain));
-  for (int i = 0; i < 16; i++) {
+  if (abs(fd.x) < 0.06 && fd.y > -0.01 && fd.y < 0.28) for (int i = 0; i < 16; i++) {
     float fi = float(i);
     float life = fract(t * 0.32 + hash11(fi * 5.3));
     vec2 sp = fire + vec2((hash11(fi) - 0.5) * 0.03 + sin(t * 1.7 + fi) * 0.014 * life, 0.012 + life * 0.24);
@@ -180,14 +186,14 @@ void main() {
 
   // ---- living particles ----
   // fireflies over the shore at dusk and night
-  for (int i = 0; i < 16; i++) {
+  if (uvp.y < 0.37 && night + dusk > 0.001 && uRain < 0.999) for (int i = 0; i < 16; i++) {
     float fi = float(i);
     vec2 fp = vec2(0.05 + 0.75 * hash11(fi * 1.7) + 0.03 * sin(t * 0.23 + fi), 0.10 + 0.22 * hash11(fi * 4.1) + 0.02 * sin(t * 0.41 + fi * 3.0));
     float tw = pow(0.5 + 0.5 * sin(t * 1.7 + fi * 7.0), 3.0);
     col += vec3(0.75, 1.0, 0.45) * exp(-length(iso(uvp - fp)) * 700.0) * tw * (night + 0.6 * dusk) * (1.0 - uRain);
   }
   // birds crossing by day and at dawn
-  for (int i = 0; i < 3; i++) {
+  if (day + dawn > 0.001 && uvp.y > 0.52 && uvp.y < 0.70) for (int i = 0; i < 3; i++) {
     float fi = float(i);
     float x = fract(t * 0.018 + hash11(fi * 9.1)) * 1.3 - 0.15;
     vec2 bc = vec2(x, 0.55 + 0.12 * hash11(fi * 3.3) + 0.01 * sin(t * 0.6 + fi));
@@ -207,17 +213,17 @@ void main() {
   // Dusk light rays from behind the peaks.
   vec2 sd2 = uvp - P(480.0, 470.0);
   float ang = atan(sd2.x, -sd2.y);
-  float rays = smoothstep(0.55, 1.0, noise2(vec2(ang * 9.0, t * 0.08))) * smoothstep(0.0, 0.05, -sd2.y) * exp(-length(sd2) * 2.2);
+  float rays = dusk < 0.001 ? 0.0 : smoothstep(0.55, 1.0, noise2(vec2(ang * 9.0, t * 0.08))) * smoothstep(0.0, 0.05, -sd2.y) * exp(-length(sd2) * 2.2);
   col += vec3(1.0, 0.75, 0.45) * rays * 0.22 * dusk * (1.0 - uRain);
 
   // Mist rolling along the far shore and over the water.
-  float mn = fbm2(vec2(uv.x * 3.0 + t * 0.018, uv.y * 18.0 - t * 0.005));
   float band = exp(-pow((uvp.y - 0.425) / 0.045, 2.0)) + 0.5 * exp(-pow((uvp.y - 0.33) / 0.06, 2.0)) * lake;
+  float mn = band > 0.002 ? fbm2(vec2(uv.x * 3.0 + t * 0.018, uv.y * 18.0 - t * 0.005)) : 0.0;
   float mistAmt = band * smoothstep(0.35, 0.8, mn) * (0.08 + 0.30 * dawn + 0.12 * night + 0.55 * uFog + 0.2 * uRain);
   col = mix(col, mix(vec3(luma(col)) + 0.12, vec3(0.75, 0.80, 0.88) * (0.25 + 0.75 * (1.0 - night)), 0.6), clamp(mistAmt, 0.0, 0.85));
 
   // Live rain (two depths) and fog.
-  for (int k = 0; k < 2; k++) {
+  if (uRain > 0.001) for (int k = 0; k < 2; k++) {
     float fk = float(k);
     vec2 rq = vec2(suv.x * A * (60.0 + fk * 50.0) + suv.y * 12.0, suv.y * (8.0 + fk * 6.0) + t * (13.0 + fk * 6.0));
     float rh = hash12(floor(rq) + fk * 17.0), rf = fract(rq.y + rh * 3.0);
@@ -225,10 +231,12 @@ void main() {
     col = mix(col, vec3(0.78, 0.82, 0.88) * (0.35 + 0.65 * (1.0 - night)), streak * uRain * (0.30 - fk * 0.12));
   }
   // rain rings on the lake
-  vec2 rc = floor(uvp * vec2(60.0, 220.0));
-  float rt = fract(t * 0.9 + hash12(rc));
-  float ring = abs(length((fract(uvp * vec2(60.0, 220.0)) - 0.5) * vec2(1.0, 0.35)) - rt * 0.45);
-  col += vec3(0.5) * (1.0 - smoothstep(0.0, 0.04, ring)) * (1.0 - rt) * step(0.7, hash12(rc + 3.0)) * lake * uRain * 0.35;
+  if (uRain > 0.001 && lake > 0.001) {
+    vec2 rc = floor(uvp * vec2(60.0, 220.0));
+    float rt = fract(t * 0.9 + hash12(rc));
+    float ring = abs(length((fract(uvp * vec2(60.0, 220.0)) - 0.5) * vec2(1.0, 0.35)) - rt * 0.45);
+    col += vec3(0.5) * (1.0 - smoothstep(0.0, 0.04, ring)) * (1.0 - rt) * step(0.7, hash12(rc + 3.0)) * lake * uRain * 0.35;
+  }
   col = mix(col, vec3(0.72, 0.75, 0.80) * (0.18 + 0.82 * (1.0 - night)), uFog * 0.38 * (0.5 + 0.5 * smoothstep(0.15, 0.6, suv.y)));
 
   // Grade.

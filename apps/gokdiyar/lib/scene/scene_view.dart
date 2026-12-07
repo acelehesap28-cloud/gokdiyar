@@ -15,6 +15,13 @@ Future<ui.FragmentProgram> defaultShaderLoader() => ui.FragmentProgram.fromAsset
 
 enum Weather { clear, fog, rain }
 
+/** Share of the screen's physical pixels the shader renders (spec §4.1: 0.6–0.8). */
+double renderScale(QualityTier t) => t == QualityTier.high ? 0.8 : 0.6;
+
+/** Offscreen pixel size for a physical size and scale; at least 1×1. */
+Size offscreenSize(Size physical, double scale) =>
+    Size(math.max(1, (physical.width * scale).roundToDouble()), math.max(1, (physical.height * scale).roundToDouble()));
+
 /// The living scene. Medium/High run the layered shader; Low (or any shader or
 /// asset failure) shows the static painted variant for the current hour.
 class SceneView extends StatefulWidget {
@@ -127,7 +134,16 @@ class _SceneViewState extends State<SceneView> with SingleTickerProviderStateMix
     return RepaintBoundary(
       child: CustomPaint(
         size: Size.infinite,
-        painter: ScenePainter(shader: shader, images: images, time: _t, hour: () => _hour, fog: () => _fog, rain: () => _rain),
+        painter: ScenePainter(
+          shader: shader,
+          images: images,
+          time: _t,
+          hour: () => _hour,
+          fog: () => _fog,
+          rain: () => _rain,
+          pixelRatio: MediaQuery.devicePixelRatioOf(context),
+          scale: renderScale(widget.tier),
+        ),
       ),
     );
   }
@@ -148,8 +164,16 @@ class LowTierScene extends StatelessWidget {
 }
 
 class ScenePainter extends CustomPainter {
-  ScenePainter({required this.shader, required this.images, required this.time, required this.hour, required this.fog, required this.rain})
-      : super(repaint: time);
+  ScenePainter({
+    required this.shader,
+    required this.images,
+    required this.time,
+    required this.hour,
+    required this.fog,
+    required this.rain,
+    this.pixelRatio = 1,
+    this.scale = 1,
+  }) : super(repaint: time);
 
   final ui.FragmentShader shader;
   final SceneImages images;
@@ -157,16 +181,21 @@ class ScenePainter extends CustomPainter {
   final double Function() hour;
   final double Function() fog;
   final double Function() rain;
+  final double pixelRatio;
+  final double scale;
 
   @override
   void paint(Canvas canvas, Size size) {
+    // The shader runs on an offscreen image of scale × the physical pixels,
+    // which is then stretched over the screen (cost falls with scale²).
+    final target = offscreenSize(size * pixelRatio, scale);
     final t = time.value;
     final b = blendForHour(hour());
     final w = b.weights;
     // Uniform order matches shaders/scene.frag.
     shader
-      ..setFloat(0, size.width)
-      ..setFloat(1, size.height)
+      ..setFloat(0, target.width)
+      ..setFloat(1, target.height)
       ..setFloat(2, math.sin(t * 0.11) * 0.9)
       ..setFloat(3, math.sin(t * 0.07) * 0.5)
       ..setFloat(4, t)
@@ -184,9 +213,14 @@ class ScenePainter extends CustomPainter {
       ..setImageSampler(4, images.rainClean)
       ..setImageSampler(5, images.rainOrig)
       ..setImageSampler(6, images.mask);
-    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
+    final rec = ui.PictureRecorder();
+    Canvas(rec).drawRect(Offset.zero & target, Paint()..shader = shader);
+    final img = rec.endRecording().toImageSync(target.width.toInt(), target.height.toInt());
+    canvas.drawImageRect(img, Offset.zero & target, Offset.zero & size, Paint()..filterQuality = FilterQuality.low);
+    img.dispose(); // the recorded frame keeps its own reference
   }
 
   @override
-  bool shouldRepaint(covariant ScenePainter old) => old.shader != shader || old.images != images;
+  bool shouldRepaint(covariant ScenePainter old) =>
+      old.shader != shader || old.images != images || old.scale != scale || old.pixelRatio != pixelRatio;
 }
