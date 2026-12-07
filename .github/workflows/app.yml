@@ -32,3 +32,52 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Tests
         run: flutter test
+
+  apk:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/gokdiyar
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform scaffolding + release signing config
+        run: |
+          flutter create --org com.gokdiyar --project-name gokdiyar --platforms android,web .
+          rm -f test/widget_test.dart
+          python3 tool/patch_android_signing.py android/app/build.gradle.kts
+      - name: Decode upload keystore (secret, never printed)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64" || { echo "missing ANDROID_KEYSTORE_BASE64"; exit 1; }
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+      - name: Build release APKs (per ABI)
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: flutter build apk --release --split-per-abi --build-number ${{ github.run_number }}
+      - name: Check signature and 16 KB page alignment
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+            "$BT/zipalign" -c -P 16 -v 4 "$apk" > /dev/null && echo "16KB aligned: $apk"
+            "$BT/apksigner" verify --print-certs "$apk" | grep -E "Signer #1 certificate DN" 
+          done
+          rm -f "$RUNNER_TEMP/upload.jks"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gokdiyar-apk-${{ github.run_number }}
+          path: apps/gokdiyar/build/app/outputs/flutter-apk/app-*-release.apk
+          retention-days: 30
