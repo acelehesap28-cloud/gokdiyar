@@ -114,4 +114,5 @@ Diğer üç ekip üyesinin el yazısı fontları (Amara, Mateo, Lin) Faz 2'de se
 
 - Örnek sayfa: `prototypes/style-samples/index.html` (küre, tür levhası, mektup). Telefonda görmek için özel bağlantı: https://claude.ai/artifact/3LEPZskXnbrcKKboecHLiA (v0.1, 7 Aralık 2026).
 - v0.1 (kâğıt üstüne suluboya defter): kurucu reddetti, 7 Aralık 2026 — "tarz çok basit oldu, harbi göze güzel gelecek bir şey istiyorum".
-- v2 (tam ekran ışıklı sahneler, 3 tarz: Işıltı / Altın Saat / Yağlı Boya): https://claude.ai/artifact/HbuACHZ218QRr5XfYGHuGm — kurucu seçimi bekleniyor. Seçilen tarza göre bu kitap baştan yazılacak.
+- v2 (3 tarz: Işıltı / Altın Saat / Yağlı Boya): https://claude.ai/artifact/HbuACHZ218QRr5XfYGHuGm — kurucu: "1 ve 2 yi harmanla, çok daha gerçekçi, daha iyisini yap".
+- v3 "Harman" (fizik tabanlı atmosfer, ışıklı 2.5D dağ katmanları, yansımalı göl, Işıltı ışıkları + Altın Saat katmanları): https://claude.ai/artifact/AG53Xcdqo1a1Qay7QP3aei — kurucu kararı bekleniyor. Onaydan sonra bu kitap v3 tarzına göre yeniden yazılacak.
