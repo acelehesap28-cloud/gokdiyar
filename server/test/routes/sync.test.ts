@@ -57,7 +57,7 @@ describe("POST /v1/sync", () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as { serverTime: number; balances: Record<string, number>; feeds: { cities: string[] } };
     expect(body.balances).toEqual({ sis_gumusu: 2500 });
-    expect(body.feeds.cities).toEqual(["istanbul", "bergen", "dubai"]);
+    expect(body.feeds.cities).toEqual(["ist", "brg", "dxb"]); // the ids /weather accepts
     expect(Math.abs(body.serverTime - Date.now())).toBeLessThan(60_000);
   });
 

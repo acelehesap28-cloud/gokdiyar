@@ -18,6 +18,24 @@ void main() {
     expect(find.byType(CustomPaint).evaluate().where((e) => (e.widget as CustomPaint).painter is ScenePainter), isEmpty);
   });
 
+  testWidgets('tier changes keep the loaded scene; leaving low loads exactly once', (tester) async {
+    var calls = 0;
+    Future<ui.FragmentProgram> counting() async {
+      calls++;
+      throw Exception('no GPU in tests');
+    }
+
+    Widget at(QualityTier t) => MaterialApp(home: SceneView(tier: t, loader: counting, imagesLoader: neverImages, hour: 12));
+    await tester.pumpWidget(at(QualityTier.low));
+    await tester.pump();
+    expect(calls, 0);
+    await tester.pumpWidget(at(QualityTier.high)); // low → high: load
+    await tester.pump();
+    await tester.pumpWidget(at(QualityTier.medium)); // high → medium: same render path, no reload
+    await tester.pump();
+    expect(calls, 1);
+  });
+
   testWidgets('low tier never loads the shader', (tester) async {
     var called = false;
     Future<ui.FragmentProgram> spy() async {

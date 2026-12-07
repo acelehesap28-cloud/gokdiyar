@@ -7,7 +7,11 @@ info:
     ID token (Authorization: Bearer) and a Firebase App Check token
     (X-Firebase-AppCheck). The server is authoritative; clients only send intents.
 servers:
-  - url: https://gokdiyar-api.workers.dev
+  - url: https://gokdiyar-api.{subdomain}.workers.dev
+    variables:
+      subdomain:
+        default: CHANGE-ME
+        description: Cloudflare account workers.dev subdomain (set at first deploy)
 paths:
   /health:
     get:
@@ -78,7 +82,8 @@ components:
             cities:
               type: array
               items: { type: string }
-              example: [istanbul, bergen, dubai]
+              description: City ids accepted by the weather feed
+              example: [ist, brg, dxb]
     Error:
       type: object
       required: [error]

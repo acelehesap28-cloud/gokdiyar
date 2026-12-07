@@ -2,7 +2,8 @@
 // ≤ 4 decimals, honour Expires / If-Modified-Since, attribute "Data from MET Norway".
 import type { City } from "./cities";
 
-export const MET_USER_AGENT = "Gokdiyar/0.1 github.com/gokdiyar-studio/gokdiyar";
+// Contact must be reachable by MET staff: the public org page (the repo itself is private).
+export const MET_USER_AGENT = "Gokdiyar/0.1 https://github.com/gokdiyar-studio";
 export const MET_ATTRIBUTION = "Data from MET Norway";
 const TIMEOUT_MS = 8_000;
 const DEFAULT_TTL_MS = 30 * 60_000;
@@ -94,11 +95,12 @@ export async function refreshCity(city: City, prev: CacheEntry | null, fetchFn: 
     return { ...prev, fetchedAt: now, expires: Math.max(expires, now + 60_000), stale: false };
   }
   if (res.status !== 200) return fail(`status ${res.status}`);
-  const body = await res.text();
+  let body: string;
   try {
+    body = await res.text(); // may fail mid-stream (timeout, reset)
     parseMet(body);
   } catch {
-    return fail("unparseable body");
+    return fail("body read or parse failed");
   }
   return { body, fetchedAt: now, expires: Math.max(expires, now + 60_000), lastModified: res.headers.get("last-modified"), stale: false };
 }

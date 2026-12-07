@@ -35,7 +35,7 @@ describe("MET Norway proxy", () => {
     expect(m.calls).toHaveLength(1);
     expect(m.calls[0]!.url).toBe("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=41.0082&lon=28.9784");
     expect(m.calls[0]!.headers.get("user-agent")).toBe(MET_USER_AGENT);
-    expect(MET_USER_AGENT).toBe("Gokdiyar/0.1 github.com/gokdiyar-studio/gokdiyar");
+    expect(MET_USER_AGENT).toBe("Gokdiyar/0.1 https://github.com/gokdiyar-studio"); // public org page MET can open
     expect(e.stale).toBe(false);
     expect(e.body).toBe(BODY);
     expect(metUrl({ ...IST, lat: 41.008249, lon: 28.97843 })).toContain("lat=41.0082&lon=28.9784");
@@ -70,6 +70,15 @@ describe("MET Norway proxy", () => {
     const garbage = await refreshCity(IST, prev, mockFetch(() => ok("{not json")).fn, T0 + 5 * 60_000);
     expect(garbage.body).toBe(BODY);
     expect(garbage.stale).toBe(true);
+  });
+
+  it("marks stale and backs off when the body read fails mid-stream", async () => {
+    const prev: CacheEntry = { body: BODY, fetchedAt: T0, expires: T0 + 60_000, lastModified: "x", stale: false };
+    const broken = new ReadableStream({ start(c) { c.error(new DOMException("timed out", "TimeoutError")); } });
+    const e = await refreshCity(IST, prev, mockFetch(() => new Response(broken, { status: 200 })).fn, T0 + 5 * 60_000);
+    expect(e.body).toBe(BODY);
+    expect(e.stale).toBe(true);
+    expect(e.expires).toBe(T0 + 10 * 60_000);
   });
 
   it("throws when there is no cache and upstream fails", async () => {
