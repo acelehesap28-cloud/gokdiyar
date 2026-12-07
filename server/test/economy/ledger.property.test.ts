@@ -165,9 +165,10 @@ describe("Ledger properties", () => {
     await inObject((storage) =>
       fc.assert(
       fc.property(
-        fc.integer({ min: 1, max: 10_000 }),
-        fc.integer({ min: -10_000, max: 10_000 }).filter((d) => d !== 0),
-        (amount, delta) =>
+        fc
+          .tuple(fc.integer({ min: 1, max: 10_000 }), fc.integer({ min: -10_000, max: 10_000 }))
+          .filter(([amount, delta]) => delta !== 0 && amount + delta !== 0), // zero postings are INVALID_REQUEST, covered below
+        ([amount, delta]) =>
           {
             const w = freshWorld(storage);
             const a = ASSETS[1];
@@ -183,6 +184,18 @@ describe("Ledger properties", () => {
       { numRuns: RUNS },
       ),
     );
+  });
+
+  it("rejects zero-amount postings as invalid", async () => {
+    await inObject((storage) => {
+      const w = freshWorld(storage);
+      const a = ASSETS[1];
+      const err = tryTransfer(w, [
+        { accountId: w.faucet[a]!, assetId: a, amount: 0 },
+        { accountId: w.player.p3![a]!, assetId: a, amount: 0 },
+      ]);
+      expect((err as LedgerError).code).toBe("INVALID_REQUEST");
+    });
   });
 
   it("idempotent", async () => {
