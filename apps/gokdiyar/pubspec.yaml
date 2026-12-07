@@ -1,0 +1,24 @@
+name: gokdiyar
+description: "Gökdiyar — gerçek gökyüzü ile yaşayan bir keşif dünyası."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.9.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  vector_math: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  shaders:
+    - shaders/scene.frag
+  assets:
+    - assets/scene/mistcoast/

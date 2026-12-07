@@ -1,0 +1,32 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gokdiyar/quality/tier.dart';
+import 'package:gokdiyar/scene/time_of_day.dart';
+
+List<Duration> ms(List<double> v) => [for (final x in v) Duration(microseconds: (x * 1000).round())];
+
+void main() {
+  group('pickTier', () {
+    test('median ≤ 12 ms → high', () => expect(pickTier(ms([8, 12, 30])), QualityTier.high));
+    test('median just above 12 ms → medium', () => expect(pickTier(ms([12.1, 12.1, 5])), QualityTier.medium));
+    test('median ≤ 20 ms → medium', () => expect(pickTier(ms([20, 19, 40])), QualityTier.medium));
+    test('median > 20 ms → low', () => expect(pickTier(ms([25, 22, 9])), QualityTier.low));
+    test('even count uses the mean of the two middle values', () => expect(pickTier(ms([10, 14, 11, 30])), QualityTier.high));
+    test('no data → low (safe default)', () => expect(pickTier([]), QualityTier.low));
+  });
+
+  group('blendForHour', () {
+    test('deep night', () => expect(blendForHour(2).weights, [1, 0, 0, 0]));
+    test('midday', () => expect(blendForHour(12).weights, [0, 0, 1, 0]));
+    test('dawn transition is a cross-fade', () {
+      final b = blendForHour(5.875);
+      expect(b.a, SceneTime.night);
+      expect(b.b, SceneTime.dawn);
+      expect(b.mix, closeTo(0.5, 1e-9));
+    });
+    test('weights always sum to 1', () {
+      for (var h = 0.0; h < 24; h += 0.25) {
+        expect(blendForHour(h).weights.reduce((a, b) => a + b), closeTo(1, 1e-9), reason: 'h=$h');
+      }
+    });
+  });
+}

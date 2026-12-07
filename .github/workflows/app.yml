@@ -1,0 +1,34 @@
+name: app
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["apps/**", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["apps/**", ".github/workflows/app.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/gokdiyar
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Platform scaffolding (android, web) — keeps our lib/, test/, pubspec
+        run: |
+          flutter create --org com.gokdiyar --project-name gokdiyar --platforms android,web .
+          rm -f test/widget_test.dart
+      - run: flutter pub get
+      - run: flutter --version
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+      - name: Tests
+        run: flutter test
