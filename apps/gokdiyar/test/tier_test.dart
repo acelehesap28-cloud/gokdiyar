@@ -10,7 +10,10 @@ void main() {
     test('median just above 12 ms → medium', () => expect(pickTier(ms([12.1, 12.1, 5])), QualityTier.medium));
     test('median ≤ 20 ms → medium', () => expect(pickTier(ms([20, 19, 40])), QualityTier.medium));
     test('median > 20 ms → low', () => expect(pickTier(ms([25, 22, 9])), QualityTier.low));
-    test('even count uses the mean of the two middle values', () => expect(pickTier(ms([10, 14, 11, 30])), QualityTier.high));
+    test('even count uses the mean of the two middle values', () {
+      expect(pickTier(ms([10, 13, 11, 30])), QualityTier.high); // (11+13)/2 = 12
+      expect(pickTier(ms([10, 14, 11, 30])), QualityTier.medium); // (11+14)/2 = 12.5
+    });
     test('no data → low (safe default)', () => expect(pickTier([]), QualityTier.low));
   });
 

@@ -11,7 +11,7 @@ void main() {
     expect(sunDeclinationDeg(t), closeTo(-23.44, 0.5));
     expect(subsolarLongitudeDeg(t), closeTo(0, 1.0));
     final v = sunDirection(t);
-    expect(v.length, closeTo(1, 1e-9));
+    expect(v.length, closeTo(1, 1e-6)); // Vector3 is float32
     expect(deg(math.asin(v.y)), closeTo(-23.44, 0.5));
     expect(deg(math.atan2(v.x, v.z)), closeTo(0, 1.0));
   });
