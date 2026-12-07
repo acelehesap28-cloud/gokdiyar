@@ -113,4 +113,5 @@ Diğer üç ekip üyesinin el yazısı fontları (Amara, Mateo, Lin) Faz 2'de se
 ## 9. Onay
 
 - Örnek sayfa: `prototypes/style-samples/index.html` (küre, tür levhası, mektup). Telefonda görmek için özel bağlantı: https://claude.ai/artifact/3LEPZskXnbrcKKboecHLiA (v0.1, 7 Aralık 2026).
-- Kurucu kararı: _bekleniyor_
+- v0.1 (kâğıt üstüne suluboya defter): kurucu reddetti, 7 Aralık 2026 — "tarz çok basit oldu, harbi göze güzel gelecek bir şey istiyorum".
+- v2 (tam ekran ışıklı sahneler, 3 tarz: Işıltı / Altın Saat / Yağlı Boya): https://claude.ai/artifact/HbuACHZ218QRr5XfYGHuGm — kurucu seçimi bekleniyor. Seçilen tarza göre bu kitap baştan yazılacak.
