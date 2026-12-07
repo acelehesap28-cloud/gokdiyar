@@ -153,9 +153,14 @@ export class Ledger {
   }
 
   openAccount(ownerType: OwnerType, ownerId: string, assetId: string, kind: AccountKind): number {
+    return this.storage.transactionSync(() => this.accountFor(ownerType, ownerId, assetId, kind));
+  }
+
+  /** Get-or-create an account inside the caller's transaction. */
+  accountFor(ownerType: OwnerType, ownerId: string, assetId: string, kind: AccountKind): number {
     const allowed = ownerType === "player" ? PLAYER_KINDS : SYSTEM_KINDS;
     if (!allowed.has(kind) || ownerId.length < 1 || ownerId.length > 128) throw new LedgerError("INVALID_REQUEST");
-    return this.storage.transactionSync(() => {
+    {
       if (this.sql.exec("SELECT 1 FROM asset WHERE id = ?", assetId).toArray().length === 0) throw new LedgerError("UNKNOWN_ASSET");
       this.sql.exec(
         "INSERT OR IGNORE INTO account (owner_type, owner_id, asset_id, kind) VALUES (?, ?, ?, ?)",
@@ -171,7 +176,7 @@ export class Ledger {
       );
       this.sql.exec("INSERT OR IGNORE INTO balance (account_id, amount, is_system) VALUES (?, 0, ?)", id, ownerType === "system" ? 1 : 0);
       return id;
-    });
+    }
   }
 
   balance(accountId: number): number {
@@ -196,7 +201,16 @@ export class Ledger {
     return rows.length ? rows[0]!.hash : GENESIS_HASH;
   }
 
+  /** Validates and applies a transfer in its own transaction. */
   transfer(input: TransferRequest): TransferResult {
+    return this.storage.transactionSync(() => this.applyTransfer(input));
+  }
+
+  /**
+   * Same checks and effects as transfer(), but runs inside the caller's
+   * transactionSync so game state and the journal commit or roll back together.
+   */
+  applyTransfer(input: TransferRequest): TransferResult {
     const rawMeta = (input as { meta?: unknown } | null)?.meta;
     if (rawMeta !== null && typeof rawMeta === "object" && Object.prototype.hasOwnProperty.call(rawMeta, "__proto__")) {
       throw new LedgerError("INVALID_REQUEST");
@@ -212,7 +226,7 @@ export class Ledger {
     const meta = canonicalJson(req.meta ?? {});
     const reqHash = hex(canonicalJson({ kind: req.kind, actor: req.actor, meta, postings: sortPostings(req.postings) }));
 
-    return this.storage.transactionSync((): TransferResult => {
+    {
       const dup = this.sql.exec<{ id: string; req_hash: string }>("SELECT id, req_hash FROM journal WHERE idem_key = ?", req.idemKey).toArray();
       if (dup.length) {
         if (dup[0]!.req_hash !== reqHash) throw new LedgerError("IDEMPOTENCY_CONFLICT");
@@ -286,6 +300,6 @@ export class Ledger {
       for (const p of req.postings) this.sql.exec("INSERT INTO posting (journal_id, account_id, amount) VALUES (?, ?, ?)", id, p.accountId, p.amount);
       for (const [accId, value] of next) this.sql.exec("UPDATE balance SET amount = ? WHERE account_id = ?", value, accId);
       return { journalId: id, applied: true };
-    });
+    }
   }
 }
