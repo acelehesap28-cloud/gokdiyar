@@ -4,7 +4,7 @@ Bu liste, Claude Code kod yazarken senin paralel yürüteceğin işler. Her madd
 
 ## Tamamlananlar (7 Aralık 2026)
 
-- ✅ GitHub özel deposu: `acelehesap28-cloud/gokdiyar`
+- ✅ GitHub özel deposu: `gokdiyar-studio/gokdiyar`
 - ✅ Firebase projesi (ücretsiz Spark): `gokdiyar-9b365` — misafir girişi ve Google ile giriş açık
 - ✅ Cloudflare hesabı (ücretsiz Workers) — iki anahtar GitHub'ın gizli ayarlarında: sunucu yükleme (`CLOUDFLARE_API_TOKEN`) ve yapay zekâ görselleri (`CF_AI_TOKEN`)
 
