@@ -8,7 +8,7 @@ import type { WeatherType } from "../feeds/weather-type";
 import { ActionSchema, GameError, type Action, type ActResult, type Json } from "./actions";
 import { Book } from "./book";
 import type { FeedsSource } from "./feeds-source";
-import { playerView, readPlayer, setCity, type PlayerRow } from "./player";
+import { DAY_MS, playerView, readPlayer, setCity, type PlayerRow } from "./player";
 import { activeCrafts, craftCollect, craftStart, CRAFT_SCHEMA, flaskStore } from "./craft";
 import { claimDraw, drawAvailable, drawGrants, localDay } from "./draw";
 import { applyTarnish, fogView } from "./fog";
@@ -118,7 +118,10 @@ export class Game {
         const out = handler({ uid, now, player, pre, sql: this.sql, book: this.book }, action);
         const res: ActResult = { status: 200, body: out as Json };
         this.writeLog(uid, key, reqHash, res, now);
-        if (ECONOMIC.has(action.type)) this.sql.exec("INSERT OR IGNORE INTO activity (uid, day) VALUES (?, ?)", uid, utcDay(now));
+        if (ECONOMIC.has(action.type)) {
+          this.sql.exec("INSERT OR IGNORE INTO activity (uid, day) VALUES (?, ?)", uid, utcDay(now));
+          this.sql.exec("DELETE FROM activity WHERE day < ?", utcDay(now - 7 * DAY_MS)); // only the trailing week is ever read
+        }
         return res;
       });
     } catch (e) {

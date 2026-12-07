@@ -4,7 +4,7 @@ import type { EconomyDO } from "../../src/economy/economy-do";
 import { activePlayers7d, dailyBudget, quote } from "../../src/game/patrons";
 import { grantSurvey } from "../../src/game/surveys";
 import { utcDay } from "../../src/game/game";
-import { DAY, T0, freshEconomy, key } from "./helpers";
+import { DAY, H, T0, freshEconomy, key } from "./helpers";
 
 type Stub = DurableObjectStub<EconomyDO>;
 const inDO = <T>(stub: Stub, fn: (sql: SqlStorage) => T) => runInDurableObject(stub, (_i: EconomyDO, s) => fn(s.storage.sql));
@@ -37,7 +37,7 @@ describe("patrons", () => {
   it("flooded patron quotes floor(0.6·base)", async () => {
     const { stub } = await freshEconomy();
     const q = await inDO(stub, (sql) => {
-      seedSales(sql, "academy", 50, T0);
+      seedSales(sql, "academy", 600, T0); // target = 10 × launch floor 20 = 200; 600 sold → (1/3)^0.5 < 0.6
       return quote(sql, "academy", "species", T0);
     });
     expect(q).toBe(Math.floor(0.6 * 1400));
@@ -68,12 +68,13 @@ describe("patrons", () => {
 
   it("budget never overspent", async () => {
     const { stub, rpc } = await freshEconomy();
-    const ids = await inDO(stub, (sql) => Array.from({ length: 5 }, () => grantSurvey(sql, "s", "species", T0)));
+    const sellers = ["s1", "s2", "s3"];
+    const ids = await inDO(stub, (sql) => sellers.flatMap((u) => Array.from({ length: 15 }, () => [u, grantSurvey(sql, u, "species", T0)] as const)));
     const results = [];
-    for (const id of ids) results.push(await rpc.act("s", key(), { type: "sell_survey", surveyId: id, patron: "sterling" }, T0));
+    for (const [u, id] of ids) results.push(await rpc.act(u, key(), { type: "sell_survey", surveyId: id, patron: "sterling" }, T0));
     const paid = results.filter((r) => r.status === 200).reduce((s, r) => s + (r.body as { priceMinor: number }).priceMinor, 0);
     const budget = await inDO(stub, (sql) => dailyBudget(sql, "sterling", T0));
-    expect(budget).toBe(Math.floor((1200 * 1.5 * 10) / 7));
+    expect(budget).toBe(Math.floor((1200 * 1.5 * 10 * 20) / 7)); // launch floor: 20 active players
     expect(paid).toBeLessThanOrEqual(budget);
     expect(results.at(-1)).toEqual({ status: 409, body: { error: "PATRON_BUDGET_EXHAUSTED" } });
   });
@@ -81,7 +82,7 @@ describe("patrons", () => {
   it("100 sync-only accounts change neither quote nor budget", async () => {
     const { stub, rpc } = await freshEconomy();
     const before = await inDO(stub, (sql) => {
-      seedActive(sql, 3, T0);
+      seedActive(sql, 25, T0); // above the launch floor, so the count is visible
       return { q: quote(sql, "sterling", "species", T0), b: dailyBudget(sql, "sterling", T0), n: activePlayers7d(sql, T0) };
     });
     for (let i = 0; i < 100; i++) {
@@ -89,8 +90,9 @@ describe("patrons", () => {
       await rpc.sync(`bot${i}`, T0 - DAY);
       await rpc.sync(`bot${i}`, T0);
     }
-    const after = await inDO(stub, (sql) => ({ q: quote(sql, "sterling", "species", T0), b: dailyBudget(sql, "sterling", T0), n: activePlayers7d(sql, T0) }));
+    // A new hour: the cache is recomputed, bots included in the scan.
+    const after = await inDO(stub, (sql) => ({ q: quote(sql, "sterling", "species", T0 + H), b: dailyBudget(sql, "sterling", T0 + H), n: activePlayers7d(sql, T0 + H) }));
     expect(after).toEqual(before);
-    expect(before.n).toBe(3);
+    expect(before.n).toBe(25);
   });
 });

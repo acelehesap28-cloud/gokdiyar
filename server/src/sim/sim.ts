@@ -114,7 +114,7 @@ export function simulate(o: SimOptions): SimResult {
     const now = START + d * DAY_MS + 12 * HOUR_MS;
     const day = new Date(now).toISOString().slice(0, 10);
     for (const a of activity) a.push(day);
-    const active = Math.max(1, [...activity, ...sybilActivity].filter((a) => countsAsActive(created, a, now)).length);
+    const active = Math.max(GAME.demand.minActivePlayers, [...activity, ...sybilActivity].filter((a) => countsAsActive(created, a, now)).length);
     activeSum += active;
     const target = GAME.demand.targetPerActivePlayerWeek * active;
     for (const p of PATRON_IDS) {

@@ -39,6 +39,7 @@ export const GameConfigSchema = z.strictObject({
   demand: z.strictObject({
     exponent: pos, min: pos, max: pos, targetPerActivePlayerWeek: pos, dailyBudgetFactor: pos,
     activeMinDays: z.number().int().positive(), activeMinAgeDays: z.number().int().min(0),
+    minActivePlayers: z.number().int().positive(),
   }),
   limits: z.strictObject({ dailyPatronSales: z.number().int().positive() }),
   relocation: z.strictObject({ cooldownDays: z.number().int().positive(), packingHours: z.number().int().positive() }),

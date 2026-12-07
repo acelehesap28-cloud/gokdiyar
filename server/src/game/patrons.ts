@@ -11,7 +11,23 @@ const startOfUtcDay = (t: number) => Math.floor(t / DAY_MS) * DAY_MS;
  * Players who count for demand: accounts older than 7 days with economic
  * activity on ≥ 2 distinct UTC days in the trailing 7. Sync alone never counts. Min 1.
  */
+/**
+ * Players who count for demand, cached per UTC hour (sync quotes 8 prices; the
+ * scan runs once an hour, not per request). Never below the launch floor, so a
+ * young world is not starved of patron budget.
+ */
 export function activePlayers7d(sql: SqlStorage, now: number): number {
+  const hour = Math.floor(now / 3_600_000) * 3_600_000;
+  const hit = sql.exec<{ active: number }>("SELECT active FROM demand_cache WHERE hour = ?", hour).toArray()[0];
+  if (hit) return Number(hit.active);
+  const active = Math.max(GAME.demand.minActivePlayers, countActivePlayers7d(sql, now));
+  sql.exec("DELETE FROM demand_cache WHERE hour < ?", hour - 24 * 3_600_000);
+  sql.exec("INSERT OR REPLACE INTO demand_cache (hour, active) VALUES (?, ?)", hour, active);
+  return active;
+}
+
+/** Uncached count (see countsAsActive). */
+export function countActivePlayers7d(sql: SqlStorage, now: number): number {
   const rows = sql
     .exec<{ uid: string; created_at: number; day: string }>(
       "SELECT p.uid, p.created_at, a.day FROM player p JOIN activity a ON a.uid = p.uid WHERE a.day >= ? AND a.day <= ?",
@@ -26,7 +42,7 @@ export function activePlayers7d(sql: SqlStorage, now: number): number {
   }
   let n = 0;
   for (const e of byUid.values()) if (countsAsActive(e.createdAt, e.days, now)) n++;
-  return Math.max(1, n);
+  return n;
 }
 
 /** Pure rule behind activePlayers7d (shared with the economy simulation). */
