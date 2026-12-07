@@ -1,6 +1,7 @@
 import { env, runInDurableObject } from "cloudflare:test";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { EconomyDO } from "../../src/economy/economy-do";
+import { CITIES } from "../../src/feeds/cities";
 import { Ledger } from "../../src/economy/ledger";
 import { createApp } from "../../src/index";
 import { appCheckOpts, idTokenOpts, makeKeySet, type KeySet } from "../auth/keys";
@@ -57,7 +58,7 @@ describe("POST /v1/sync", () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as { serverTime: number; balances: Record<string, number>; feeds: { cities: string[] } };
     expect(body.balances).toEqual({ sis_gumusu: 2500 });
-    expect(body.feeds.cities).toEqual(["ist", "brg", "dxb"]); // the ids /weather accepts
+    expect(body.feeds.cities).toEqual(CITIES.map((c) => c.id)); // the ids /weather accepts
     expect(Math.abs(body.serverTime - Date.now())).toBeLessThan(60_000);
   });
 

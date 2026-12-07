@@ -21,8 +21,9 @@ const ok = (body = BODY, expiresMs = T0 + 30 * 60_000, lastMod = "Mon, 07 Dec 20
   new Response(body, { status: 200, headers: { expires: new Date(expiresMs).toUTCString(), "last-modified": lastMod, "content-type": "application/json" } });
 
 describe("MET Norway proxy", () => {
-  it("lists the three Phase 0 cities with exact coordinates", () => {
-    expect(CITIES.map((c) => [c.id, c.lat, c.lon])).toEqual([
+  it("keeps the Phase 0 cities' exact coordinates", () => {
+    const pick = (id: string) => CITIES.filter((c) => c.id === id).map((c) => [c.id, c.lat, c.lon]);
+    expect([...pick("ist"), ...pick("brg"), ...pick("dxb")]).toEqual([
       ["ist", 41.0082, 28.9784],
       ["brg", 60.3913, 5.3221],
       ["dxb", 25.2048, 55.2708],

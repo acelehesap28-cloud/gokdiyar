@@ -26,8 +26,8 @@ describe("FeedsDO", () => {
       const stale = inst.weather("ist", firstHour)!;
       return { calls, fresh, stale, cities: CITIES.map((c) => inst.read(c.id) !== null) };
     });
-    expect(out.calls).toBe(3);
-    expect(out.cities).toEqual([true, true, true]);
+    expect(out.calls).toBe(CITIES.length); // one MET call per city
+    expect(out.cities).toEqual(CITIES.map(() => true));
     expect(out.fresh.stale).toBe(false);
     expect(out.fresh.attribution).toBe("Data from MET Norway");
     expect(out.fresh.hours.length).toBeGreaterThan(24);
