@@ -27,3 +27,14 @@ assets:
     delivery: Google Fonts CSS; self-host before launch
 # Paper, washes, planet map and species are generated procedurally in code
 # (globe.frag.glsl, watercolor.frag.glsl, ink.frag.glsl, index.html); no texture files.
+  - id: v4-camp-keyart
+    kind: image
+    files: [prototypes/style-v4/gen/r1.jpg]
+    generator: "@cf/black-forest-labs/flux-2-dev on Cloudflare Workers AI (free tier), seed 7, 768x1344"
+    licence: "Generated output; FLUX.2 [dev] model terms via Cloudflare partner model (https://bfl.ai/legal/terms-of-service) — commercial-use terms to be re-checked before launch"
+    prompt_script: prototypes/style-v4/gen.js
+  - id: v4-camp-variants
+    kind: image
+    files: [prototypes/style-v4/gen/dawn.jpg, prototypes/style-v4/gen/day.jpg, prototypes/style-v4/gen/night.jpg, prototypes/style-v4/gen/rain.jpg]
+    generator: "@cf/black-forest-labs/flux-2-klein-9b edit of r1.jpg on Cloudflare Workers AI (free tier), seed 7"
+    licence: "Generated output; FLUX.2 [klein] terms via Cloudflare partner model — re-check before launch"
