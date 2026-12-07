@@ -75,3 +75,77 @@ describe("FeedsDO backoff and cron", () => {
     expect(calls).toBe(1);
   });
 });
+
+describe("FeedsDO weather hour history", () => {
+  const H = 3_600_000;
+  const t13 = Date.UTC(2026, 11, 7, 13, 20);
+  const okFetch = (() => {
+    const f = (async () => new Response(BODY, { status: 200, headers: { expires: new Date(t13 + 50 * 60_000).toUTCString() } })) as typeof fetch;
+    return f;
+  })();
+  const downFetch = (async () => new Response("", { status: 502 })) as typeof fetch;
+  const fresh = () => env.FEEDS.get(env.FEEDS.newUniqueId());
+
+  it("pass records the current hour", async () => {
+    const rows = await runInDurableObject(fresh(), async (inst: FeedsDO) => {
+      await inst.refreshAll(okFetch, t13);
+      return inst.hours("ist", Date.UTC(2026, 11, 7, 13), Date.UTC(2026, 11, 7, 14));
+    });
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.start).toBe(Date.UTC(2026, 11, 7, 13));
+    expect(typeof rows[0]!.type).toBe("string");
+  });
+
+  it("records even when cache is unexpired and no fetch happens", async () => {
+    const out = await runInDurableObject(fresh(), async (inst: FeedsDO) => {
+      await inst.refreshAll(okFetch, t13 - 10 * 60_000); // 13:10, expires 14:10
+      let calls = 0;
+      const counting = (async () => {
+        calls++;
+        return new Response(BODY);
+      }) as typeof fetch;
+      await inst.refreshAll(counting, t13 + 40 * 60_000 + H - H); // 14:00 — still before expiry
+      return { calls, rows: inst.hours("ist", Date.UTC(2026, 11, 7, 13), Date.UTC(2026, 11, 7, 15)) };
+    });
+    expect(out.calls).toBe(0);
+    expect(out.rows.map((r) => r.start)).toEqual([Date.UTC(2026, 11, 7, 13), Date.UTC(2026, 11, 7, 14)]);
+  });
+
+  it("records from stale cache during MET outage", async () => {
+    const rows = await runInDurableObject(fresh(), async (inst: FeedsDO) => {
+      await inst.refreshAll(okFetch, t13);
+      await inst.refreshAll(downFetch, t13 + 2 * H);
+      return inst.hours("ist", Date.UTC(2026, 11, 7, 15), Date.UTC(2026, 11, 7, 16));
+    });
+    expect(rows).toHaveLength(1);
+  });
+
+  it("placeholder cache records nothing", async () => {
+    const rows = await runInDurableObject(fresh(), async (inst: FeedsDO) => {
+      await inst.refreshAll(downFetch, t13);
+      return inst.hours("ist", 0, Number.MAX_SAFE_INTEGER);
+    });
+    expect(rows).toEqual([]);
+  });
+
+  it("later pass in the same hour overwrites and currentType reads the row", async () => {
+    const out = await runInDurableObject(fresh(), async (inst: FeedsDO, state) => {
+      await inst.refreshAll(okFetch, t13);
+      state.storage.sql.exec("UPDATE weather_hour SET type = 'none' WHERE city = 'ist'");
+      await inst.refreshAll(okFetch, t13 + 5 * 60_000);
+      return { rows: inst.hours("ist", 0, Number.MAX_SAFE_INTEGER), cur: inst.currentType("ist", t13), none: inst.currentType("ist", t13 + 30 * H) };
+    });
+    expect(out.rows).toHaveLength(1);
+    expect(out.cur).toBe(out.rows[0]!.type);
+    expect(out.none).toBeNull();
+  });
+
+  it("rows older than 8 days pruned", async () => {
+    const rows = await runInDurableObject(fresh(), async (inst: FeedsDO, state) => {
+      state.storage.sql.exec("INSERT INTO weather_hour (city, start, type) VALUES ('ist', ?, 'fog')", t13 - 9 * 24 * H);
+      await inst.refreshAll(okFetch, t13);
+      return inst.hours("ist", 0, Number.MAX_SAFE_INTEGER);
+    });
+    expect(rows).toHaveLength(1);
+  });
+});
