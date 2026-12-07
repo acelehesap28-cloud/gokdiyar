@@ -5,7 +5,7 @@ import type { Env } from "./env";
 import { syncHandler } from "./routes/sync";
 
 export { EconomyDO } from "./economy/economy-do";
-export { FeedsDO } from "./feeds/do";
+export { FeedsDO } from "./feeds/feeds-do";
 
 type AppEnv = { Bindings: Env; Variables: { uid: string; appId: string } };
 export type AppDeps = { idJwks: JWTVerifyGetKey; appCheckJwks: JWTVerifyGetKey };
@@ -37,6 +37,13 @@ export function createApp(deps: AppDeps) {
   });
 
   app.post("/v1/sync", syncHandler);
+
+  // Local debugging only (ENV=dev): classified MET hours for a city. Public weather data, no auth.
+  app.get("/debug/weather", async (c) => {
+    if (c.env.ENV !== "dev") return c.json({ error: "not_found" }, 404);
+    const city = c.req.query("city") ?? "";
+    return c.env.FEEDS.get(c.env.FEEDS.idFromName("feeds")).fetch(`https://feeds/weather?city=${encodeURIComponent(city)}`);
+  });
 
   app.notFound((c) => c.json({ error: "not_found" }, 404));
   app.onError((err, c) => {
