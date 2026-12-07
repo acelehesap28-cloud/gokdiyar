@@ -1,15 +1,49 @@
 import { Hono } from "hono";
+import type { JWTVerifyGetKey } from "jose";
+import { AuthError, appCheckJwks, firebaseIdJwks, verifyAppCheck, verifyFirebaseIdToken } from "./auth/verify";
 import type { Env } from "./env";
+import { syncHandler } from "./routes/sync";
 
-// Placeholder index so the Durable Object stubs below exist in the bundle;
-// Task 3 (EconomyDO) and Task 5 (FeedsDO) replace this file's exports.
 export { EconomyDO } from "./economy/economy-do";
 export { FeedsDO } from "./feeds/do";
 
-const app = new Hono<{ Bindings: Env }>();
+type AppEnv = { Bindings: Env; Variables: { uid: string; appId: string } };
+export type AppDeps = { idJwks: JWTVerifyGetKey; appCheckJwks: JWTVerifyGetKey };
 
-app.get("/health", (c) => c.json({ ok: true, version: "0.1.0" }));
+/** Builds the API. Tests inject local JWKS; production uses Google's. */
+export function createApp(deps: AppDeps) {
+  const app = new Hono<AppEnv>();
 
-app.notFound((c) => c.json({ error: "not_found" }, 404));
+  app.get("/health", (c) => c.json({ ok: true, version: "0.1.0" }));
 
-export default app;
+  // Every /v1 route needs a Firebase ID token AND an App Check token.
+  app.use("/v1/*", async (c, next) => {
+    const auth = c.req.header("Authorization") ?? "";
+    const appCheck = c.req.header("X-Firebase-AppCheck") ?? "";
+    const m = /^Bearer ([A-Za-z0-9_\-.]{20,4096})$/.exec(auth);
+    if (!m || appCheck.length < 20 || appCheck.length > 4096) return c.json({ error: "unauthorized" }, 401);
+    try {
+      const [user, app_] = await Promise.all([
+        verifyFirebaseIdToken(m[1]!, c.env.FIREBASE_PROJECT_ID, deps.idJwks),
+        verifyAppCheck(appCheck, c.env.FIREBASE_PROJECT_NUMBER, deps.appCheckJwks),
+      ]);
+      c.set("uid", user.uid);
+      c.set("appId", app_.appId);
+    } catch (e) {
+      if (e instanceof AuthError) return c.json({ error: "unauthorized" }, 401);
+      throw e;
+    }
+    await next();
+  });
+
+  app.post("/v1/sync", syncHandler);
+
+  app.notFound((c) => c.json({ error: "not_found" }, 404));
+  app.onError((err, c) => {
+    console.error(err);
+    return c.json({ error: "internal" }, 500);
+  });
+  return app;
+}
+
+export default createApp({ idJwks: firebaseIdJwks, appCheckJwks });

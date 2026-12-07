@@ -1,0 +1,86 @@
+openapi: 3.1.0
+info:
+  title: Gökdiyar API
+  version: 0.1.0
+  description: >
+    Public API of the Gökdiyar Worker. Every /v1 route requires a Firebase Auth
+    ID token (Authorization: Bearer) and a Firebase App Check token
+    (X-Firebase-AppCheck). The server is authoritative; clients only send intents.
+servers:
+  - url: https://gokdiyar-api.workers.dev
+paths:
+  /health:
+    get:
+      summary: Liveness probe
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, version]
+                properties:
+                  ok: { type: boolean, const: true }
+                  version: { type: string, example: "0.1.0" }
+  /v1/sync:
+    post:
+      summary: One call on app open — returns everything the client needs
+      security:
+        - firebaseIdToken: []
+          appCheck: []
+      responses:
+        "200":
+          description: Sync payload (grows in later phases)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SyncResponse" }
+        "401":
+          description: Missing or invalid ID token or App Check token
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "503":
+          description: Economy temporarily unavailable
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  securitySchemes:
+    firebaseIdToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Firebase Auth ID token (issuer https://securetoken.google.com/<projectId>)
+    appCheck:
+      type: apiKey
+      in: header
+      name: X-Firebase-AppCheck
+      description: Firebase App Check token (Play Integrity provider)
+  schemas:
+    SyncResponse:
+      type: object
+      required: [serverTime, balances, feeds]
+      properties:
+        serverTime:
+          type: integer
+          description: Server clock, epoch milliseconds
+        balances:
+          type: object
+          description: Player balances by asset id, integer minor units
+          additionalProperties: { type: integer }
+          example: { sis_gumusu: 2500 }
+        feeds:
+          type: object
+          required: [cities]
+          properties:
+            cities:
+              type: array
+              items: { type: string }
+              example: [istanbul, bergen, dubai]
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string, example: unauthorized }
