@@ -10,6 +10,16 @@ Future<ui.FragmentProgram> throwingLoader() async => throw Exception('shader com
 Future<SceneImages> neverImages() async => throw StateError('images must not load when the shader failed');
 
 void main() {
+  test('render scale: medium 0.6, high 0.8 (spec §4.1)', () {
+    expect(renderScale(QualityTier.medium), 0.6);
+    expect(renderScale(QualityTier.high), 0.8);
+  });
+
+  test('offscreen size rounds and never collapses to zero', () {
+    expect(offscreenSize(const Size(1080, 2340), 0.6), const Size(648, 1404));
+    expect(offscreenSize(const Size(1, 1), 0.6), const Size(1, 1));
+  });
+
   testWidgets('falls back to low tier when shader load throws', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: SceneView(tier: QualityTier.high, loader: throwingLoader, imagesLoader: neverImages, hour: 12)));
     await tester.pump();
