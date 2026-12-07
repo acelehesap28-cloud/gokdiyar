@@ -10,6 +10,8 @@ import { playerView, readPlayer, setCity, type PlayerRow } from "./player";
 import { craftCollect, craftStart, CRAFT_SCHEMA, flaskStore } from "./craft";
 import { claimDraw } from "./draw";
 import { applyTarnish } from "./fog";
+import { sellSurvey } from "./patrons";
+import { SURVEY_SCHEMA } from "./surveys";
 import { claimJars, JAR_SCHEMA, requirePlayer } from "./jars";
 import { MATERIAL_OF } from "./config";
 import { isLive } from "./value";
@@ -35,7 +37,7 @@ export class Game {
     this.book = new Book(ledger);
     this.book.bootstrap();
     storage.transactionSync(() => {
-      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA]) this.sql.exec(s);
+      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA]) this.sql.exec(s);
     });
     this.handlers.set_city = (ctx, a) => {
       const city = (a as Extract<Action, { type: "set_city" }>).city;
@@ -48,6 +50,10 @@ export class Game {
     this.handlers.craft_start = (ctx) => craftStart(ctx);
     this.handlers.craft_collect = (ctx, a) => craftCollect(ctx, (a as Extract<Action, { type: "craft_collect" }>).craftId);
     this.handlers.flask_store = (ctx) => flaskStore(ctx);
+    this.handlers.sell_survey = (ctx, a) => {
+      const x = a as Extract<Action, { type: "sell_survey" }>;
+      return sellSurvey(ctx, x.surveyId, x.patron);
+    };
     this.handlers.claim_jars = (ctx) => {
       const r = claimJars(ctx, requirePlayer(ctx.player));
       return { grants: r.grants, from: r.from, to: r.to };
