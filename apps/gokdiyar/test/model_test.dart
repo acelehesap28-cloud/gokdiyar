@@ -31,9 +31,9 @@ void main() {
   });
 
   test('unknown future fields are ignored', () {
-    final j = fixture('sync_established.json')
-      ..['somethingNew'] = {'x': 1}
-      ..['player'] = {...(fixture('sync_established.json')['player'] as Map), 'extra': true};
+    final j = fixture('sync_established.json');
+    j['somethingNew'] = <String, dynamic>{'x': 1};
+    j['player'] = Map<String, dynamic>.from(j['player'] as Map)..['extra'] = true;
     expect(() => SyncState.fromJson(j), returnsNormally);
   });
 }

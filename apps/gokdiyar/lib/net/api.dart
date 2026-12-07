@@ -1,0 +1,105 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:http/http.dart' as http;
+
+import '../model/sync.dart';
+import 'auth.dart';
+
+/// The server could not be reached or answered with a transient error.
+class ApiUnavailable implements Exception {
+  const ApiUnavailable(this.reason);
+  final String reason;
+  @override
+  String toString() => 'ApiUnavailable($reason)';
+}
+
+/// One player intent with its idempotency key (created once, reused on every retry).
+class Intent {
+  const Intent(this.key, this.body);
+  final String key;
+  final Map<String, dynamic> body;
+  Map<String, dynamic> toJson() => {'key': key, 'body': body};
+  factory Intent.fromJson(Map<String, dynamic> j) => Intent(j['key'] as String, (j['body'] as Map).cast<String, dynamic>());
+}
+
+sealed class ActOutcome {
+  const ActOutcome();
+}
+
+class ActOk extends ActOutcome {
+  const ActOk(this.body);
+  final Map<String, dynamic> body;
+}
+
+/// A business rule said no (stored by the server: retrying returns the same answer).
+class ActRefused extends ActOutcome {
+  const ActRefused(this.code, this.status);
+  final String code;
+  final int status;
+}
+
+/// The server asks to send the same intent again (409 RETRY).
+class ActRetry extends ActOutcome {
+  const ActRetry();
+}
+
+class Api {
+  Api(this.base, this.tokens, this.client, {this.timeout = const Duration(seconds: 15)});
+  final Uri base;
+  final TokenSource tokens;
+  final http.Client client;
+  final Duration timeout;
+
+  Future<SyncState> sync() async {
+    final r = await _send('POST', '/v1/sync');
+    if (r.statusCode != 200) throw ApiUnavailable('sync ${r.statusCode}');
+    return SyncState.fromJson(jsonDecode(r.body) as Map<String, dynamic>);
+  }
+
+  Future<ActOutcome> act(Intent i) async {
+    final r = await _send('POST', '/v1/act', body: jsonEncode(i.body), key: i.key);
+    final body = r.body.isEmpty ? const <String, dynamic>{} : jsonDecode(r.body) as Map<String, dynamic>;
+    if (r.statusCode == 200) return ActOk(body);
+    final code = body['error'] as String? ?? 'UNKNOWN';
+    if (r.statusCode == 409 && code == 'RETRY') return const ActRetry();
+    if (r.statusCode == 400 || r.statusCode == 404 || r.statusCode == 409 || r.statusCode == 413) return ActRefused(code, r.statusCode);
+    throw ApiUnavailable('act ${r.statusCode}');
+  }
+
+  Future<void> deleteAccount() async {
+    final r = await _send('DELETE', '/v1/account');
+    if (r.statusCode != 204) throw ApiUnavailable('delete ${r.statusCode}');
+  }
+
+  /// Sends with both tokens; on 401 refreshes them once and retries.
+  /// Transport errors, 5xx and 429 become [ApiUnavailable].
+  Future<http.Response> _send(String method, String path, {String? body, String? key}) async {
+    for (var attempt = 0; attempt < 2; attempt++) {
+      final refresh = attempt == 1;
+      final req = http.Request(method, base.resolve(path))
+        ..headers['Authorization'] = 'Bearer ${await tokens.idToken(refresh: refresh)}'
+        ..headers['X-Firebase-AppCheck'] = await tokens.appCheckToken(refresh: refresh);
+      if (key != null) req.headers['Idempotency-Key'] = key;
+      if (body != null) {
+        req.headers['content-type'] = 'application/json';
+        req.body = body;
+      }
+      final http.Response r;
+      try {
+        r = await http.Response.fromStream(await client.send(req).timeout(timeout)).timeout(timeout);
+      } on SocketException catch (e) {
+        throw ApiUnavailable('socket: ${e.message}');
+      } on http.ClientException catch (e) {
+        throw ApiUnavailable('client: ${e.message}');
+      } on TimeoutException {
+        throw const ApiUnavailable('timeout');
+      }
+      if (r.statusCode == 401 && attempt == 0) continue;
+      if (r.statusCode == 401 || r.statusCode == 429 || r.statusCode >= 500) throw ApiUnavailable('$method $path ${r.statusCode}');
+      return r;
+    }
+    throw const ApiUnavailable('unreachable');
+  }
+}
