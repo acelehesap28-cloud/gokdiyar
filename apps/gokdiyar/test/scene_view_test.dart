@@ -18,6 +18,15 @@ void main() {
     expect(find.byType(CustomPaint).evaluate().where((e) => (e.widget as CustomPaint).painter is ScenePainter), isEmpty);
   });
 
+  testWidgets('reports a shader failure to the parent', (tester) async {
+    var failed = false;
+    await tester.pumpWidget(MaterialApp(
+        home: SceneView(tier: QualityTier.medium, loader: throwingLoader, imagesLoader: neverImages, hour: 12, onFailed: () => failed = true)));
+    await tester.pump();
+    await tester.pump();
+    expect(failed, isTrue);
+  });
+
   testWidgets('tier changes keep the loaded scene; leaving low loads exactly once', (tester) async {
     var calls = 0;
     Future<ui.FragmentProgram> counting() async {

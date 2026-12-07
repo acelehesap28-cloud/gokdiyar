@@ -17,6 +17,38 @@ void main() {
     test('no data → low (safe default)', () => expect(pickTier([]), QualityTier.low));
   });
 
+  group('TierProbe', () {
+    test('slow warm-up frames do not demote a fast phone', () {
+      final p = TierProbe();
+      for (var i = 0; i < 30; i++) {
+        p.add(const Duration(milliseconds: 250)); // shader compile, texture upload
+      }
+      expect(p.decide(), isNull);
+      for (var i = 0; i < 120; i++) {
+        p.add(const Duration(milliseconds: 5));
+      }
+      expect(p.decide(), QualityTier.high);
+    });
+    test('undecided until the window is full', () {
+      final p = TierProbe(warmup: 2, window: 3);
+      for (var i = 0; i < 4; i++) {
+        p.add(const Duration(milliseconds: 30));
+      }
+      expect(p.decide(), isNull);
+      p.add(const Duration(milliseconds: 30));
+      expect(p.decide(), QualityTier.low);
+    });
+    test('decideEarly needs at least 30 measured frames', () {
+      final p = TierProbe();
+      for (var i = 0; i < 59; i++) {
+        p.add(const Duration(milliseconds: 15));
+      }
+      expect(p.decideEarly(), isNull); // 29 measured
+      p.add(const Duration(milliseconds: 15));
+      expect(p.decideEarly(), QualityTier.medium);
+    });
+  });
+
   group('blendForHour', () {
     test('deep night', () => expect(blendForHour(2).weights, [1, 0, 0, 0]));
     test('midday', () => expect(blendForHour(12).weights, [0, 0, 1, 0]));
