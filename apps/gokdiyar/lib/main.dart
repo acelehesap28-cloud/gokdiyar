@@ -29,7 +29,8 @@ class GokdiyarApp extends StatelessWidget {
 }
 
 /// Phase 0 home: the living scene, the HUD, and the diagnostics readout.
-/// Starts on Medium, measures 3 s of frames, then settles on a tier.
+/// Starts on Medium; once the scene draws, skips warm-up frames, measures
+/// 120 frames (or what it has after 8 s) and settles on a tier.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
   @override
@@ -38,26 +39,43 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   QualityTier _tier = QualityTier.medium;
-  final _samples = <Duration>[];
-  bool _measuring = true;
+  final _probe = TierProbe();
+  bool _measuring = false;
+  Timer? _timeout;
   Weather _weather = Weather.clear;
 
-  @override
-  void initState() {
-    super.initState();
+  void _startMeasuring() {
+    if (_measuring || _probe.done) return;
+    _measuring = true;
     SchedulerBinding.instance.addTimingsCallback(_collect);
-    Timer(const Duration(seconds: 4), _decide);
+    _timeout = Timer(const Duration(seconds: 8), () => _settle(_probe.decideEarly()));
   }
 
   void _collect(List<ui.FrameTiming> t) {
-    if (_measuring) _samples.addAll(t.map((f) => f.rasterDuration));
+    for (final f in t) {
+      _probe.add(f.rasterDuration);
+    }
+    if (_probe.done) _settle(_probe.decide());
   }
 
-  void _decide() {
+  /// Ends measurement; a null tier keeps the current one.
+  void _settle(QualityTier? tier) {
+    if (!_measuring) return;
     _measuring = false;
+    _timeout?.cancel();
     SchedulerBinding.instance.removeTimingsCallback(_collect);
-    final tier = _samples.isEmpty ? QualityTier.medium : pickTier(_samples);
-    if (mounted && tier != _tier) setState(() => _tier = tier);
+    if (tier != null && mounted && tier != _tier) setState(() => _tier = tier);
+  }
+
+  void _onSceneFailed() {
+    _settle(null);
+    if (mounted && _tier != QualityTier.low) setState(() => _tier = QualityTier.low);
+  }
+
+  @override
+  void dispose() {
+    _settle(null);
+    super.dispose();
   }
 
   @override
@@ -67,7 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          SceneView(tier: _tier, weather: _weather),
+          SceneView(tier: _tier, weather: _weather, onReady: _startMeasuring, onFailed: _onSceneFailed),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),

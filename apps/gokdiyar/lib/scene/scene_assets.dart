@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:isolate';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -72,9 +73,18 @@ Future<Uint8List> _rgba(ui.Image img) async =>
 
 /// Packs the AI masks into one RGBA image: R medusae (thresholded, limited to
 /// [jellyRegions], 3×3 softened), G sky, B lake (split at the horizon), A depth.
+/// The pixel work runs on a background isolate so the first frames stay smooth.
 Future<ui.Image> packMasks(ui.Image jelly, ui.Image skyLake, ui.Image depth) async {
   final w = jelly.width, h = jelly.height;
   final j = await _rgba(jelly), s = await _rgba(skyLake), d = await _rgba(depth);
+  final out = await Isolate.run(() => packMaskBytes(j, s, d, w, h));
+  final c = Completer<ui.Image>();
+  ui.decodeImageFromPixels(out, w, h, ui.PixelFormat.rgba8888, c.complete);
+  return c.future;
+}
+
+/// Pure pixel packing (see [packMasks]); inputs are RGBA bytes of equal size.
+Uint8List packMaskBytes(Uint8List j, Uint8List s, Uint8List d, int w, int h) {
   final out = Uint8List(w * h * 4);
   final horizon = (776 * h / 1344).round();
   final lakeMaxX = (676 * w / 768).round();
@@ -114,7 +124,5 @@ Future<ui.Image> packMasks(ui.Image jelly, ui.Image skyLake, ui.Image depth) asy
   for (var k = 0; k < w * h; k++) {
     out[k * 4] = r[k];
   }
-  final c = Completer<ui.Image>();
-  ui.decodeImageFromPixels(out, w, h, ui.PixelFormat.rgba8888, c.complete);
-  return c.future;
+  return out;
 }

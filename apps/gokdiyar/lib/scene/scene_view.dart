@@ -25,6 +25,8 @@ class SceneView extends StatefulWidget {
     this.imagesLoader = SceneImages.load,
     this.hour,
     this.weather = Weather.clear,
+    this.onReady,
+    this.onFailed,
   });
 
   final QualityTier tier;
@@ -32,6 +34,12 @@ class SceneView extends StatefulWidget {
   final ImagesLoader imagesLoader;
   final double? hour; // null = real local time
   final Weather weather;
+
+  /// Called once the shader scene starts drawing (tier measurement starts here).
+  final VoidCallback? onReady;
+
+  /// Called when the shader or its images fail and the static scene is shown.
+  final VoidCallback? onFailed;
 
   @override
   State<SceneView> createState() => _SceneViewState();
@@ -76,9 +84,11 @@ class _SceneViewState extends State<SceneView> with SingleTickerProviderStateMix
         _images = images;
       });
       _ticker.start();
+      widget.onReady?.call();
     } catch (e, st) {
       debugPrint('SceneView: falling back to low tier: $e\n$st');
       if (mounted) setState(() => _failed = true);
+      widget.onFailed?.call();
     } finally {
       _loading = false;
     }
