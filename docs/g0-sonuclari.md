@@ -1,0 +1,43 @@
+# G0 kapısı — sonuçlar (Faz 0)
+
+> Tarih: 7 Aralık 2026 · Dal: `faz0` · Depo: `gokdiyar-studio/gokdiyar` (gizli)
+> Kapı tanımı: onaylı plan §6, Faz 0 satırı. Bu belge her ölçümde güncellenir.
+
+## Özet
+
+| Kontrol | Hedef | Durum | Kanıt |
+|---|---|---|---|
+| Kurucunun görsel onayı | Örnek görseller onaylı | ✅ Geçti | v4 "canlı tablo" onaylandı (7 Ara 2026, "usta çok iyi oldu"); v5 animasyon: https://claude.ai/artifact/UhcMHGYw8WQdqPqnxdSAuQ · `content/art/art-bible.md` v1.0 |
+| Sahne kurucunun telefonunda | Yüksek ≥ 60 fps / Orta ≥ 50 fps | ⏳ Bekliyor | Kurucu telefonda deneyecek (`docs/runbooks/apk-telefona-kurulum.md`) |
+| Düşük donanımlı cihaz (≈3 GB, Android 9–10) | Düşük ≥ 30 fps | ⏳ Bekliyor | Firebase Test Lab Robo testi; APK 22 MB, tarayıcı aracının 10 MB sınırı yüzünden yüklemeyi kurucu yapacak (aşağıda) |
+| CI'dan imzalı APK telefonda kurulu | Kurulu ve açılıyor | 🟡 Kısmen | İmzalı APK'lar CI'da üretiliyor (CN=Gokdiyar, 16 KB hizalı: arm64-v8a, armeabi-v7a, x86_64 — run 47840772467); telefona kurulum bekliyor |
+| Defter özellik testleri CI'da yeşil | Yeşil | ✅ Geçti | `server.yml` yeşil: 55 test (6 özellik testi × 200 çalıştırma + bağımsız inceleme düzeltmeleri) |
+| Bağımsız ekonomi + kimlik incelemesi | Kritik bulgu yok | 🟡 Sürüyor | Ekonomi: 3 açılı inceleme (wf_1da20ea2-cf1), 4 hata düzeltildi + 1 sağlamlaştırma. Tüm dal incelemesi: wf_e05ca0ce-c2f |
+
+Durum: **G0 henüz kapanmadı** — iki ölçüm (kurucu telefonu, düşük donanımlı cihaz) bekleniyor. Teknik iş bitti.
+
+## Ayrıntılar
+
+### Sunucu (Cloudflare Workers, ücretsiz plan)
+- `/health`, kimlik doğrulamalı `POST /v1/sync` (Firebase ID token + App Check), `openapi.yaml`.
+- Economy DO: çift taraflı defter, `transactionSync` içinde, eksi bakiye yok, idempotency (aynı anahtar + farklı içerik → 409), SHA-256 hash zinciri, BigInt toplama, devredilemez varlık koruması.
+- Feeds DO: MET Norway (İstanbul, Bergen, Dubai), `If-Modified-Since`/`Expires`, hata durumunda 5 dk bekleme ve eski veriyi "stale" işaretiyle sunma. Gerçek veri denemesi: Bergen 49 saat → 13 yağmur, 4 açık gece, 1 rüzgâr.
+- Testler: 55/55 (vitest, gerçek Workers çalışma zamanı).
+
+### Uygulama (Flutter 3.50.2, CI'da)
+- Canlı sahne gölgelendiricisi (`apps/gokdiyar/shaders/scene.frag`), saat geçişleri, kalite kademesi seçimi (ilk 4 sn ölçüm), gölgelendirici hatasında durağan resme düşüş, tanı satırı (fps · ms · kademe · Impeller/Skia).
+- Testler: 15/15 (güneş konumu, kademe eşikleri, saat geçişleri, düşük kademeye düşüş).
+- Yerel Flutter kurulumu laptopun belleği yetmediği için iptal oldu → tüm Flutter işleri GitHub Actions'ta.
+
+### Ölçüm nasıl yapılacak
+1. **Kurucu telefonu:** APK'yı kur, 15–20 sn bekle, alttaki tanı satırının ekran görüntüsü + telefon modeli.
+2. **Düşük donanımlı cihaz:** Firebase Console → Test Lab → Robo Test → **Browse** → `app-armeabi-v7a-release.apk` ya da `app-arm64-v8a-release.apk` (APK'lar CI artifact'ında) → fiziksel cihaz listesinden ≈3 GB RAM'li, Android 9–10 bir model (ör. Samsung Galaxy A serisi) → Başlat. Sonuç sayfasındaki **Performance → FPS** grafiğinin ekran görüntüsü.
+   - Not: Firebase Test Lab 30 Eylül 2027'de kapanacak (yerine Google Cloud Developer Device Platform). Lansman dönemi testleri için geçiş planlanacak.
+
+### fps hedefi tutmazsa (plan §3)
+Düzeltmelerden sonra (çözünürlük ölçeği, örnek sayısı azaltma, katman sayısı) hâlâ Orta < 50 fps veya düşük cihazda < 30 fps ise Godot yeniden değerlendirmesi başlatılır ve burada kaydedilir.
+
+## Açık riskler
+- Kişisel GitHub hesapları başarısız kart onayı yüzünden kilitli; iş `gokdiyar-studio` organizasyonunda sürüyor.
+- FLUX.2 modellerinin ticari kullanım şartları lansmandan önce doğrulanacak (`content/art/provenance.yaml`).
+- `applicationId` = `com.gokdiyar.gokdiyar`; marka araştırmasından sonra, Play'e ilk yüklemeden önce kesinleşir.

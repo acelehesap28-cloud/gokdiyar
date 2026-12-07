@@ -25,6 +25,8 @@ Bu liste, Claude Code kod yazarken senin paralel yürüteceğin işler. Her madd
 4. **MET Norway hava verisi şartları** — okuman yeterli, imza yok: https://api.met.no/doc/TermsOfService . Kısaca: kaynak gösterilecek ("Data from MET Norway"), istekler önbelleğe alınacak, kimlik belirten bir uygulama adı gönderilecek. Sunucu bunları zaten yapacak.
 5. **Uygulamayı telefona kur** — `docs/runbooks/apk-telefona-kurulum.md` adımlarını izle ve ekranın altındaki fps satırının ekran görüntüsünü gönder.
 
+6. **Düşük donanımlı telefonda bulut testi** (bilgisayar başındayken, 2 dk) — `docs/g0-sonuclari.md` → "Ölçüm nasıl yapılacak" 2. madde: Firebase Test Lab sayfasına APK dosyasını sürükle, ≈3 GB RAM ve Android 9–10 olan bir telefon seç, başlat; bitince FPS grafiğinin ekran görüntüsünü at.
+
 ## Bana haber vermen gerekenler
 
 - Play Console hesabı açıldığında: "Play hesabı tamam".
