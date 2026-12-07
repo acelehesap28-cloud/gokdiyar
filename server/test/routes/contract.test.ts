@@ -3,6 +3,8 @@ import { Validator, type Schema } from "@cfworker/json-schema";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import spec from "../../openapi.yaml?raw";
+import appEstablished from "../../../apps/gokdiyar/test/fixtures/sync_established.json?raw";
+import appNew from "../../../apps/gokdiyar/test/fixtures/sync_new.json?raw";
 import type { EconomyDO } from "../../src/economy/economy-do";
 import { grantSurvey } from "../../src/game/surveys";
 import { DAY, H, T0, freshEconomy, key } from "../game/helpers";
@@ -47,5 +49,10 @@ describe("responses match openapi.yaml", () => {
     for (const e of errors) check("Error", e.body);
     const documented = (doc.components.schemas.ErrorCode as { enum: string[] }).enum;
     for (const c of codes) expect(documented).toContain(c);
+  });
+
+  it("the app's test fixtures match SyncResponse", () => {
+    check("SyncResponse", JSON.parse(appEstablished));
+    check("SyncResponse", JSON.parse(appNew));
   });
 });

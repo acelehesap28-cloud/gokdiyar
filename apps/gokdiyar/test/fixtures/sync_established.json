@@ -1,0 +1,158 @@
+{
+  "serverTime": 1796638200000,
+  "attribution": "Data from MET Norway",
+  "cities": [
+    {
+      "id": "ist",
+      "name": "İstanbul"
+    },
+    {
+      "id": "ank",
+      "name": "Ankara"
+    },
+    {
+      "id": "izm",
+      "name": "İzmir"
+    },
+    {
+      "id": "ant",
+      "name": "Antalya"
+    },
+    {
+      "id": "brs",
+      "name": "Bursa"
+    },
+    {
+      "id": "trb",
+      "name": "Trabzon"
+    },
+    {
+      "id": "erz",
+      "name": "Erzurum"
+    },
+    {
+      "id": "dyb",
+      "name": "Diyarbakır"
+    },
+    {
+      "id": "kny",
+      "name": "Konya"
+    },
+    {
+      "id": "brg",
+      "name": "Bergen"
+    },
+    {
+      "id": "dxb",
+      "name": "Dubai"
+    },
+    {
+      "id": "lon",
+      "name": "London"
+    },
+    {
+      "id": "sin",
+      "name": "Singapore"
+    }
+  ],
+  "player": {
+    "city": "ist",
+    "packingUntil": null,
+    "relocationAvailableAt": 1799146800000,
+    "accountCode": "302bb19e79863f7e"
+  },
+  "balances": {
+    "fog_silver": 2000,
+    "rain_glass": 2000,
+    "star_salt": 1000
+  },
+  "jars": {
+    "from": 1796554800000,
+    "to": 1796637600000,
+    "grants": [
+      {
+        "asset": "fog_silver",
+        "amount": 8708
+      },
+      {
+        "asset": "rain_glass",
+        "amount": 5742
+      }
+    ],
+    "witnessedNow": true
+  },
+  "draw": {
+    "available": true,
+    "day": "2026-12-07",
+    "grants": [
+      {
+        "asset": "rain_glass",
+        "amount": 2000
+      },
+      {
+        "asset": "fog_silver",
+        "amount": 2000
+      },
+      {
+        "asset": "star_salt",
+        "amount": 1000
+      }
+    ]
+  },
+  "weather": {
+    "current": "fog",
+    "windows": [
+      {
+        "type": "fog",
+        "start": 1796554800000,
+        "end": 1796605200000
+      },
+      {
+        "type": "rain",
+        "start": 1796605200000,
+        "end": 1796637600000
+      },
+      {
+        "type": "fog",
+        "start": 1796637600000,
+        "end": 1796641200000
+      }
+    ]
+  },
+  "fog": {
+    "protectedMilli": 0,
+    "tarnishingMilli": 0,
+    "nextTarnishAt": 1797256800000
+  },
+  "crafts": [],
+  "surveys": [
+    {
+      "id": "70b16af7-ee8f-4232-b20c-dc1341b7306b",
+      "category": "botanical"
+    }
+  ],
+  "patrons": [
+    {
+      "id": "sterling",
+      "currency": "sky_sterling",
+      "quotes": {
+        "species": 1800,
+        "map": 2340,
+        "route": 2340,
+        "botanical": 1800
+      },
+      "salesLeftToday": 15
+    },
+    {
+      "id": "academy",
+      "currency": "academy_euro",
+      "quotes": {
+        "species": 2100,
+        "map": 2100,
+        "route": 2100,
+        "botanical": 2730
+      },
+      "salesLeftToday": 15
+    }
+  ]
+}
