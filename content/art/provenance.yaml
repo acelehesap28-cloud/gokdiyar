@@ -1,0 +1,29 @@
+# Every external asset used by Gökdiyar art: source, licence, where it is used.
+# Rule (art-bible §5, §8): only CC0 / public domain / OFL; each file checked one by one.
+assets:
+  - id: font-alegreya
+    kind: font
+    name: Alegreya
+    source: https://fonts.google.com/specimen/Alegreya
+    licence: SIL Open Font License 1.1
+    turkish_glyphs: verified-in-browser  # ğ ş ı İ ç ö ü rendered on the style sample page
+    used_in: [prototypes/style-samples/index.html]
+    delivery: Google Fonts CSS (fonts.googleapis.com); self-host before launch
+  - id: font-caveat
+    kind: font
+    name: Caveat
+    source: https://fonts.google.com/specimen/Caveat
+    licence: SIL Open Font License 1.1
+    turkish_glyphs: verified-in-browser
+    used_in: [prototypes/style-samples/index.html]
+    delivery: Google Fonts CSS; self-host before launch
+  - id: font-ibm-plex-mono
+    kind: font
+    name: IBM Plex Mono
+    source: https://fonts.google.com/specimen/IBM+Plex+Mono
+    licence: SIL Open Font License 1.1
+    turkish_glyphs: verified-in-browser
+    used_in: [prototypes/style-samples/index.html]
+    delivery: Google Fonts CSS; self-host before launch
+# Paper, washes, planet map and species are generated procedurally in code
+# (globe.frag.glsl, watercolor.frag.glsl, ink.frag.glsl, index.html); no texture files.
