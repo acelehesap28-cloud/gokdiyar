@@ -42,6 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final _probe = TierProbe();
   bool _measuring = false;
   Timer? _timeout;
+  int _logged = 0;
   Weather _weather = Weather.clear;
 
   void _startMeasuring() {
@@ -54,6 +55,10 @@ class _HomeScreenState extends State<HomeScreen> {
   void _collect(List<ui.FrameTiming> t) {
     for (final f in t) {
       _probe.add(f.rasterDuration);
+      if (_logged++ < 200) {
+        debugPrint('tierprobe build=${f.buildDuration.inMicroseconds} raster=${f.rasterDuration.inMicroseconds} '
+            'total=${f.totalSpan.inMicroseconds} vsyncOverhead=${f.vsyncOverhead.inMicroseconds}');
+      }
     }
     if (_probe.done) _settle(_probe.decide());
   }
