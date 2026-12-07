@@ -33,6 +33,13 @@ class SceneImages {
   final ui.Image rainOrig;
   final ui.Image mask;
 
+  /// Frees GPU/CPU memory of every image.
+  void dispose() {
+    for (final i in [...clean.values, ...orig.values, rainClean, rainOrig, mask]) {
+      i.dispose();
+    }
+  }
+
   static Future<ui.Image> _decode(AssetBundle b, String path) async {
     final data = await b.load(path);
     final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
@@ -53,6 +60,9 @@ class SceneImages {
       _decode(b, '$_dir/depth.jpg'),
     ]);
     final packed = await packMasks(masks[0], masks[1], masks[2]);
+    for (final m in masks) {
+      m.dispose(); // sources are not needed once packed
+    }
     return SceneImages(clean, orig, await _decode(b, rainCleanAsset), await _decode(b, rainOrigAsset), packed);
   }
 }

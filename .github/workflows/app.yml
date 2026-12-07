@@ -72,12 +72,15 @@ jobs:
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
-            "$BT/zipalign" -c -P 16 -v 4 "$apk" > /dev/null && echo "16KB aligned: $apk"
+            "$BT/zipalign" -c -P 16 -v 4 "$apk" > /dev/null || { echo "NOT 16KB aligned: $apk"; exit 1; }
+            echo "16KB aligned: $apk"
             DN=$("$BT/apksigner" verify --print-certs "$apk" | grep -m1 "certificate DN" || true)
             echo "$apk -> $DN"
             echo "$DN" | grep -q "CN=Gokdiyar" || { echo "APK is not signed with the Gökdiyar upload key"; exit 1; }
           done
-          rm -f "$RUNNER_TEMP/upload.jks"
+      - name: Remove decoded keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
       - uses: actions/upload-artifact@v7
         with:
           name: gokdiyar-apk-${{ github.run_number }}

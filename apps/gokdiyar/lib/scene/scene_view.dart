@@ -53,11 +53,24 @@ class _SceneViewState extends State<SceneView> with SingleTickerProviderStateMix
     if (widget.tier != QualityTier.low) _load();
   }
 
+  @override
+  void didUpdateWidget(SceneView old) {
+    super.didUpdateWidget(old);
+    // Medium and high share one render path: only leaving low needs a load.
+    if (old.tier == QualityTier.low && widget.tier != QualityTier.low && _shader == null && !_failed && !_loading) _load();
+  }
+
+  bool _loading = false;
+
   Future<void> _load() async {
+    _loading = true;
     try {
       final program = await widget.loader();
       final images = await widget.imagesLoader();
-      if (!mounted) return;
+      if (!mounted) {
+        images.dispose();
+        return;
+      }
       setState(() {
         _shader = program.fragmentShader();
         _images = images;
@@ -66,6 +79,8 @@ class _SceneViewState extends State<SceneView> with SingleTickerProviderStateMix
     } catch (e, st) {
       debugPrint('SceneView: falling back to low tier: $e\n$st');
       if (mounted) setState(() => _failed = true);
+    } finally {
+      _loading = false;
     }
   }
 
@@ -89,6 +104,7 @@ class _SceneViewState extends State<SceneView> with SingleTickerProviderStateMix
     _ticker.dispose();
     _t.dispose();
     _shader?.dispose();
+    _images?.dispose();
     super.dispose();
   }
 

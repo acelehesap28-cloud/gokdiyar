@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import 'diagnostics/overlay.dart';
+import 'hud/clock_text.dart';
 import 'quality/tier.dart';
 import 'scene/scene_view.dart';
 
@@ -61,13 +62,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final now = TimeOfDay.now();
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          SceneView(key: ValueKey(_tier), tier: _tier, weather: _weather),
+          SceneView(tier: _tier, weather: _weather),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text('SİS KIYISI · 41. GÜN', style: TextStyle(color: Colors.white, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700, shadows: _shadow)),
-                  Text(now.format(context), style: const TextStyle(color: Colors.white, fontSize: 52, height: 1, shadows: _shadow)),
+                  const ClockText(style: TextStyle(color: Colors.white, fontSize: 52, height: 1, shadows: _shadow)),
                   const Spacer(),
                   Row(children: [
                     for (final w in Weather.values)
