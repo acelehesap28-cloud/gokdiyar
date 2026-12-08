@@ -42,6 +42,13 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Tests
         run: flutter test
+      - name: Sample letters for the founder (build/ornekler.html)
+        run: SAMPLES=1 flutter test test/tool/sample_letters_test.dart
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ornek-mektuplar-${{ github.run_number }}
+          path: apps/gokdiyar/build/ornekler.html
+          retention-days: 30
 
   apk:
     needs: test
