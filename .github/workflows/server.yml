@@ -3,9 +3,9 @@ name: server
 on:
   workflow_dispatch:
   push:
-    paths: ["server/**", "content/economy/**", "content/species/**", "content/moderation/**", "apps/gokdiyar/test/fixtures/**", ".github/workflows/server.yml"]
+    paths: ["server/**", "content/economy/**", "content/species/**", "content/moderation/**", "content/art/provenance.yaml", "apps/gokdiyar/test/fixtures/**", ".github/workflows/server.yml"]
   pull_request:
-    paths: ["server/**", "content/economy/**", "content/species/**", "content/moderation/**", "apps/gokdiyar/test/fixtures/**", ".github/workflows/server.yml"]
+    paths: ["server/**", "content/economy/**", "content/species/**", "content/moderation/**", "content/art/provenance.yaml", "apps/gokdiyar/test/fixtures/**", ".github/workflows/server.yml"]
 
 concurrency:
   group: server-${{ github.ref }}
@@ -34,6 +34,9 @@ jobs:
         run: npx tsc --noEmit
       - name: Tests
         run: npx vitest run
+      - name: Species plate pipeline (prompt tests + plate/provenance check)
+        working-directory: .
+        run: node --test "content/species/build/*.test.js" && node content/species/build/check.js
 
   security:
     runs-on: ubuntu-latest

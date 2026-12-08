@@ -1,0 +1,12 @@
+{
+  "name": "gokdiyar-species-build",
+  "private": true,
+  "type": "module",
+  "description": "Build-time species plate pipeline (FLUX.2 dev on Workers AI -> WebP plate, thumb, mask). Never runs at app runtime.",
+  "scripts": {
+    "test": "node --test ."
+  },
+  "devDependencies": {
+    "sharp": "0.33.5"
+  }
+}
