@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,7 +56,7 @@ class Harness {
     return http.Response.bytes(utf8.encode(jsonEncode(j)), 200);
   });
 
-  Future<Widget> app(SharedPreferences prefs, {Locale locale = const Locale('tr'), Widget child = const Text('CAMP')}) async {
+  Future<Widget> app(SharedPreferences prefs, {Locale locale = const Locale('tr'), Widget child = const Text('CAMP'), String? uid}) async {
     final api = Api(Uri.parse('https://api.test'), FakeTokens(), client);
     return ProviderScope(
       overrides: [
@@ -64,6 +65,7 @@ class Harness {
         prefsProvider.overrideWithValue(prefs),
         crashReportsProvider.overrideWithValue((bool on) async => crash.add(on)),
         accountServicesProvider.overrideWithValue(FakeServices()),
+        firebaseUidProvider.overrideWithValue(uid),
       ],
       child: MaterialApp(
         locale: locale,
@@ -127,6 +129,7 @@ void main() {
     final prefs = await freshPrefs({'privacy_notice_accepted': privacyNoticeVersion, 'crash_reports': true});
     await t.pumpWidget(await h.app(prefs, child: const SettingsScreen()));
     await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('delete-account')));
     await t.tap(find.byKey(const Key('delete-account')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('delete-yes')));
@@ -170,5 +173,46 @@ void main() {
     await t.pumpWidget(await Harness().app(prefs, locale: const Locale('en')));
     await t.pumpAndSettle();
     expect(find.textContaining('anonymous'), findsWidgets);
+  });
+
+  group('settings: the Firebase user id (for ADMIN_UIDS)', () {
+    testWidgets('shows the uid as selectable text with a copy button (TR)', (t) async {
+      String? copied;
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (c) async {
+        if (c.method == 'Clipboard.setData') copied = (c.arguments as Map)['text'] as String?;
+        return null;
+      });
+      addTearDown(() => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      final h = Harness()..city = 'ist';
+      final prefs = await freshPrefs({'privacy_notice_accepted': privacyNoticeVersion});
+      await t.pumpWidget(await h.app(prefs, child: const SettingsScreen(), uid: 'uid-founder-123'));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const Key('copy-uid')));
+      expect(find.text('Kurucu kimliği'), findsOneWidget);
+      expect(t.widget<SelectableText>(find.byKey(const Key('settings-uid'))).data, 'uid-founder-123');
+      await t.tap(find.byKey(const Key('copy-uid')));
+      await t.pump();
+      expect(copied, 'uid-founder-123');
+      expect(find.text('Kopyalandı'), findsOneWidget);
+    });
+
+    testWidgets('English label', (t) async {
+      final h = Harness()..city = 'ist';
+      final prefs = await freshPrefs({'privacy_notice_accepted': privacyNoticeVersion});
+      await t.pumpWidget(await h.app(prefs, locale: const Locale('en'), child: const SettingsScreen(), uid: 'uid-founder-123'));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const Key('copy-uid')));
+      expect(find.text('Your user ID'), findsOneWidget);
+      expect(find.byTooltip('Copy'), findsOneWidget);
+    });
+
+    testWidgets('no signed-in user: no row', (t) async {
+      final h = Harness()..city = 'ist';
+      final prefs = await freshPrefs({'privacy_notice_accepted': privacyNoticeVersion});
+      await t.pumpWidget(await h.app(prefs, child: const SettingsScreen()));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('settings-uid')), findsNothing);
+      expect(find.byKey(const Key('copy-uid')), findsNothing);
+    });
   });
 }
