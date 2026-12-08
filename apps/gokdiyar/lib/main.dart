@@ -4,16 +4,22 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'app/bootstrap.dart';
+import 'app/game_controller.dart';
 import 'diagnostics/overlay.dart';
+import 'l10n/app_localizations.dart';
 import 'hud/clock_text.dart';
 import 'quality/tier.dart';
 import 'scene/scene_view.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  runApp(const GokdiyarApp());
+  final overrides = await bootstrap();
+  runApp(ProviderScope(overrides: overrides, child: const GokdiyarApp()));
 }
 
 class GokdiyarApp extends StatelessWidget {
@@ -23,7 +29,19 @@ class GokdiyarApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
         title: 'Gökdiyar',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(brightness: Brightness.dark, colorSchemeSeed: const Color(0xFFFFB36B), useMaterial3: true),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: ThemeData(
+          brightness: Brightness.dark,
+          colorSchemeSeed: const Color(0xFFFFB36B),
+          useMaterial3: true,
+          fontFamily: 'Manrope',
+        ),
         home: const HomeScreen(),
       );
 }
@@ -31,13 +49,23 @@ class GokdiyarApp extends StatelessWidget {
 /// Phase 0 home: the living scene, the HUD, and the diagnostics readout.
 /// Starts on Medium; once the scene draws, skips warm-up frames, measures
 /// 120 frames (or what it has after 8 s) and settles on a tier.
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  late final AppLifecycleListener _life;
+
+  @override
+  void initState() {
+    super.initState();
+    // First sync on open; again (throttled to 30 s) whenever the app comes back.
+    WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(gameProvider.notifier).refresh(force: true));
+    _life = AppLifecycleListener(onResume: () => ref.read(gameProvider.notifier).refresh());
+  }
+
   QualityTier _tier = QualityTier.medium;
   final _probe = TierProbe();
   bool _measuring = false;
@@ -79,6 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _life.dispose();
     _settle(null);
     super.dispose();
   }
@@ -99,6 +128,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   const Text('SİS KIYISI · 41. GÜN', style: TextStyle(color: Colors.white, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700, shadows: _shadow)),
                   const ClockText(style: TextStyle(color: Colors.white, fontSize: 52, height: 1, shadows: _shadow)),
+                  if (ref.watch(gameProvider).offline)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(10)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Text(AppLocalizations.of(context).offlineBanner, style: const TextStyle(color: Colors.white, fontSize: 13)),
+                        ),
+                      ),
+                    ),
                   const Spacer(),
                   Row(children: [
                     for (final w in Weather.values)

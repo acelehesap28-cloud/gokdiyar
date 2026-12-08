@@ -44,3 +44,26 @@ assets:
     generator: "@cf/black-forest-labs/flux-2-klein-9b edits (clean plates, masks, depth) on Cloudflare Workers AI (free tier), seed 7"
     licence: "Generated output; FLUX.2 [klein] terms via Cloudflare partner model — re-check before launch"
     unused: [prototypes/style-v4/gen/mask_sky.jpg]   # failed mask, kept for the record
+
+  # Faz 1B — bundled in the app (apps/gokdiyar/assets/fonts), downloaded 2026-12-08 from github.com/google/fonts (ofl/)
+  - id: font-fraunces-app
+    kind: font
+    name: Fraunces (variable: SOFT, WONK, opsz, wght)
+    source: https://github.com/google/fonts/tree/main/ofl/fraunces  # original file Fraunces[SOFT,WONK,opsz,wght].ttf
+    licence: SIL Open Font License 1.1 (apps/gokdiyar/assets/fonts/OFL-Fraunces.txt)
+    used_in: [apps/gokdiyar — headings, clock]
+    delivery: bundled as Fraunces-Variable.ttf
+  - id: font-manrope-app
+    kind: font
+    name: Manrope (variable: wght)
+    source: https://github.com/google/fonts/tree/main/ofl/manrope  # original file Manrope[wght].ttf
+    licence: SIL Open Font License 1.1 (apps/gokdiyar/assets/fonts/OFL-Manrope.txt)
+    used_in: [apps/gokdiyar — UI text]
+    delivery: bundled as Manrope-Variable.ttf
+  - id: font-caveat-app
+    kind: font
+    name: Caveat (variable: wght)
+    source: https://github.com/google/fonts/tree/main/ofl/caveat  # original file Caveat[wght].ttf
+    licence: SIL Open Font License 1.1 (apps/gokdiyar/assets/fonts/OFL-Caveat.txt)
+    used_in: [apps/gokdiyar — crew handwriting]
+    delivery: bundled as Caveat-Variable.ttf
