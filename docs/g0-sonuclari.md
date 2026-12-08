@@ -47,6 +47,14 @@ Düzeltmelerden sonra (çözünürlük ölçeği, örnek sayısı azaltma, katma
 - FeedsDO saatlik alarmı ilk kullanıma kadar başlamıyor; üretimden önce zamanlanmış tetikleyici (cron) eklenecek.
 - App Check token'ındaki uygulama kimliği, Android uygulaması Firebase'e kaydedilince sabitlenecek.
 
+## FLUX.2 dev nöron maliyeti
+
+- Ölçüm: 8 Aralık 2026, `content/species/build/gen-plates.js` (Faz 1D Görev 2), `@cf/black-forest-labs/flux-2-dev`, 768×1024, 28 adım.
+- Kaynak: Workers AI yanıt başlığı `cf-ai-neurons` (pano yerine doğrudan yanıttan okundu; `art-out/log.jsonl`'a da yazılıyor).
+- Sonuç: **görsel başına 3.150 nöron** (3 çağrının üçü de aynı). Süre 10–13 sn, JPEG 350 KB civarı.
+- Günlük ücretsiz kota 10.000 nöron → günde en çok **3 görsel**. Plan formülü `floor(8500 / 3150)` = **`--batch 2`** (1.500 nöron pay bırakır); pay gerekmiyorsa 3.
+- Sonuç: 36 tür × 2 aday = 72 görsel, günde 2–3 görselle **24–36 gün** sürer (plandaki "1–2 gün" tahmini tutmuyor). Seçenekler kurucu/orkestratörün: tür başına 1 aday, daha az adım ya da daha küçük boyut (maliyet büyük olasılıkla adım × piksel ile ölçekleniyor; ölçülmedi).
+
 ## Açık riskler
 - Kişisel GitHub hesapları başarısız kart onayı yüzünden kilitli; iş `gokdiyar-studio` organizasyonunda sürüyor.
 - FLUX.2 modellerinin ticari kullanım şartları lansmandan önce doğrulanacak (`content/art/provenance.yaml`).
