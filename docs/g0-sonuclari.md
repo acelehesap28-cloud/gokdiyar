@@ -8,9 +8,9 @@
 | Kontrol | Hedef | Durum | Kanıt |
 |---|---|---|---|
 | Kurucunun görsel onayı | Örnek görseller onaylı | ✅ Geçti | v4 "canlı tablo" onaylandı (7 Ara 2026, "usta çok iyi oldu"); v5 animasyon: https://claude.ai/artifact/UhcMHGYw8WQdqPqnxdSAuQ · `content/art/art-bible.md` v1.0 |
-| Sahne kurucunun telefonunda | Yüksek ≥ 60 fps / Orta ≥ 50 fps | ⏳ Bekliyor | Kurucu telefonda deneyecek (`docs/runbooks/apk-telefona-kurulum.md`) |
+| Sahne kurucunun telefonunda | Yüksek ≥ 60 fps / Orta ≥ 50 fps | ✅ Geçti | 8 Ara 2026, Galaxy S21 FE (Android 16, Impeller/Vulkan), TESTER yapısı (run 48042342517): tanı satırı **60 fps · 6,4 ms · high**; kademe ölçümü 170 kare: medyan raster 3,3 ms, p90 4,9 ms (orta kademe ölçeğinde). Önce tam çözünürlükte ~52 ms idi; plan §3 düzeltmeleri (bölge atlama + 0,6/0,8 çözünürlük) sonrası. |
 | Düşük donanımlı cihaz (≈3 GB, Android 9–10) | Düşük ≥ 30 fps | ⏳ Bekliyor | Firebase Test Lab Robo testi; APK 22 MB, tarayıcı aracının 10 MB sınırı yüzünden yüklemeyi kurucu yapacak (aşağıda) |
-| CI'dan imzalı APK telefonda kurulu | Kurulu ve açılıyor | 🟡 Kısmen | İmzalı APK'lar CI'da üretiliyor (CN=Gokdiyar, 16 KB hizalı: arm64-v8a, armeabi-v7a, x86_64 — run 47840772467); telefona kurulum bekliyor |
+| CI'dan imzalı APK telefonda kurulu | Kurulu ve açılıyor | ✅ Geçti (8 Ara 2026: TESTER APK kuruldu, gizlilik → şehir → kamp ekranı, Sabit Çekim sunucuya işlendi) | İmzalı APK'lar CI'da üretiliyor (CN=Gokdiyar, 16 KB hizalı: arm64-v8a, armeabi-v7a, x86_64 — run 47840772467); telefona kurulum bekliyor |
 | Defter özellik testleri CI'da yeşil | Yeşil | ✅ Geçti | `server.yml` yeşil: 55 test (6 özellik testi × 200 çalıştırma + bağımsız inceleme düzeltmeleri) |
 | Bağımsız ekonomi + kimlik incelemesi | Kritik bulgu yok | ✅ Geçti | Ekonomi incelemesi (wf_1da20ea2-cf1): 4 hata düzeltildi. Tüm dal incelemesi (wf_e05ca0ce-c2f): 9 bulgu düzeltildi (ör. CI 16 KB kontrolü etkisizdi, fps hesabı yanlıştı), 3 küçük bulgu Faz 1'e ertelendi. Son durum: sunucu 56/56, uygulama 21/21, APK run 47851765215 |
 
