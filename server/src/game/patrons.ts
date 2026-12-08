@@ -85,13 +85,17 @@ export const salesToday = (sql: SqlStorage, uid: string, now: number) =>
   Number(sql.exec<{ n: number }>("SELECT COUNT(*) n FROM survey WHERE uid = ? AND sold_to IS NOT NULL AND sold_at >= ?", uid, startOfUtcDay(now)).one().n);
 
 export function sellSurvey(ctx: Ctx, surveyId: string, patron: PatronId): { priceMinor: number; currency: string } {
-  const s = ctx.sql.exec<{ category: SurveyCategory; sold_to: string | null }>("SELECT category, sold_to FROM survey WHERE id = ? AND uid = ?", surveyId, ctx.uid).toArray()[0];
+  const s = ctx.sql
+    .exec<{ category: SurveyCategory; sold_to: string | null; species_id: string | null; premium_bp: number }>(
+      "SELECT category, sold_to, species_id, premium_bp FROM survey WHERE id = ? AND uid = ?", surveyId, ctx.uid)
+    .toArray()[0];
   if (!s) throw new GameError("SURVEY_NOT_FOUND", 404);
   if (s.sold_to !== null) throw new GameError("SURVEY_ALREADY_SOLD", 409);
   if (salesToday(ctx.sql, ctx.uid, ctx.now) >= GAME.limits.dailyPatronSales) throw new GameError("DAILY_SALE_CAP", 409);
-  const price = quote(ctx.sql, patron, s.category, ctx.now);
+  // A discovery survey carries its first-finder premium (D7), applied after the quote.
+  const price = Math.floor((quote(ctx.sql, patron, s.category, ctx.now) * (10000 + Number(s.premium_bp))) / 10000);
   if (spentToday(ctx.sql, patron, ctx.now) + price > dailyBudget(ctx.sql, patron, ctx.now)) throw new GameError("PATRON_BUDGET_EXHAUSTED", 409);
-  ctx.book.pay(ctx.pid, patron, price, `sale:${surveyId}`, { patron, category: s.category });
+  ctx.book.pay(ctx.pid, patron, price, `sale:${surveyId}`, { patron, category: s.category, speciesId: s.species_id });
   ctx.sql.exec("UPDATE survey SET sold_to = ?, sold_at = ?, price_minor = ? WHERE id = ?", patron, ctx.now, price, surveyId);
   return { priceMinor: price, currency: GAME.patrons[patron].currency };
 }

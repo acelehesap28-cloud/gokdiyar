@@ -24,6 +24,7 @@ export function grantSurvey(sql: SqlStorage, uid: string, category: SurveyCatego
 
 export const unsoldSurveys = (sql: SqlStorage, uid: string) =>
   sql
-    .exec<{ id: string; category: SurveyCategory }>("SELECT id, category FROM survey WHERE uid = ? AND sold_to IS NULL ORDER BY created_at, id", uid)
+    .exec<{ id: string; category: SurveyCategory; species_id: string | null; premium_bp: number }>(
+      "SELECT id, category, species_id, premium_bp FROM survey WHERE uid = ? AND sold_to IS NULL ORDER BY created_at, id", uid)
     .toArray()
-    .map((r) => ({ id: r.id, category: r.category }));
+    .map((r) => ({ id: r.id, category: r.category, speciesId: r.species_id, premiumBp: Number(r.premium_bp) }));
