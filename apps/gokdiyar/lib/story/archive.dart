@@ -40,7 +40,7 @@ class LetterArchive {
   Future<ArchivedLetter> getOrRender(String day, String kind, String Function(Memory memory) render) =>
       _inFlight.putIfAbsent('$day|$kind', () => _getOrRender(day, kind, render).whenComplete(() {
         _inFlight.remove('$day|$kind'); // block body: returning the removed Future would make it await itself
-      }));$day|$kind')));
+      }));
 
   Future<ArchivedLetter> _getOrRender(String day, String kind, String Function(Memory memory) render) async {
     final have = find(day, kind);
