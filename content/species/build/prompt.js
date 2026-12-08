@@ -1,4 +1,4 @@
-// Turns a catalog species (genome) into a FLUX.2 [dev] prompt. Deterministic; build time only.
+// Turns a catalog species (genome) into a FLUX.2 [klein] 4B prompt. Deterministic; build time only.
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

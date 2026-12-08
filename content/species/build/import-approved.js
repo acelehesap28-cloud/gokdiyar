@@ -12,7 +12,7 @@ const APPROVALS = resolve(REPO_ROOT, "content/species/approvals.json");
 const PROVENANCE = resolve(REPO_ROOT, "content/art/provenance.yaml");
 const PLATES_REL = "content/species/plates";
 const LICENCE =
-  "Generated output; FLUX.2 [dev] model terms via Cloudflare partner model (https://bfl.ai/legal/terms-of-service) — commercial-use terms to be re-checked before launch";
+  "Generated output; FLUX.2 [klein] 4B model terms via Cloudflare partner model (https://bfl.ai/legal/terms-of-service) — commercial-use terms to be re-checked before launch";
 
 // Sets "art": "approved" on one species in the catalog text, keeping the file's own formatting.
 export function setArtApproved(text, id) {

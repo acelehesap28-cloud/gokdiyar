@@ -28,6 +28,8 @@ test("provenance entries go before open_risks", () => {
   assert.match(entry, new RegExp(`^  - id: species-${s.id}\\n`));
   assert.ok(entry.includes("@cf/black-forest-labs/flux-2-klein-4b"), entry); // founder's pick, 8 Dec 2026
   assert.ok(!entry.includes("steps"), entry); // klein is distilled: no steps parameter
+  assert.ok(entry.includes("FLUX.2 [klein] 4B"), entry); // the licence names the model actually used
+  assert.ok(!/FLUX\.2 \[?dev\]?/.test(entry), entry);
   const yaml = "assets:\n  - id: a\n    kind: font\nopen_risks:\n  - id: r\n";
   const out = insertAsset(yaml, entry);
   assert.ok(out.indexOf(`species-${s.id}`) < out.indexOf("open_risks:"));
