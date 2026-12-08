@@ -26,6 +26,8 @@ jobs:
         run: |
           flutter create --org com.gokdiyar --project-name gokdiyar --platforms android,web .
           rm -f test/widget_test.dart
+      - name: Android patch is idempotent and complete
+        run: python3 tool/test_patch_android.py android
       - run: flutter pub get
       - run: flutter --version
       - name: Analyze
@@ -37,6 +39,11 @@ jobs:
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        flavor: [release, tester]
+    env:
+      API_BASE: https://gokdiyar-api.berkecansuskun1998.workers.dev
     defaults:
       run:
         working-directory: apps/gokdiyar
@@ -50,11 +57,18 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Platform scaffolding + release signing config
+      - name: Platform scaffolding, Firebase config, Android patch
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
           flutter create --org com.gokdiyar --project-name gokdiyar --platforms android,web .
           rm -f test/widget_test.dart
-          python3 tool/patch_android_signing.py android/app/build.gradle.kts
+          if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
+            python3 tool/patch_android.py android --firebase
+          else
+            python3 tool/patch_android.py android
+          fi
       - name: Decode upload keystore (secret, never printed)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -67,7 +81,21 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: flutter build apk --release --split-per-abi --build-number ${{ github.run_number }}
+          APPCHECK_DEBUG_TOKEN: ${{ secrets.APPCHECK_DEBUG_TOKEN }}
+        run: |
+          DEFINES="--dart-define=API_BASE=$API_BASE"
+          # The App Check debug token goes only into tester builds.
+          if [ "${{ matrix.flavor }}" = "tester" ]; then DEFINES="$DEFINES --dart-define=APPCHECK_DEBUG_TOKEN=$APPCHECK_DEBUG_TOKEN"; fi
+          flutter build apk --release --split-per-abi --build-number ${{ github.run_number }} $DEFINES
+      - name: Release builds never contain the debug token
+        if: matrix.flavor == 'release'
+        env:
+          APPCHECK_DEBUG_TOKEN: ${{ secrets.APPCHECK_DEBUG_TOKEN }}
+        run: |
+          for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+            if unzip -p "$apk" 'lib/*/libapp.so' | grep -aqF "$APPCHECK_DEBUG_TOKEN"; then echo "debug token found in $apk"; exit 1; fi
+          done
+          echo "no debug token in release APKs"
       - name: Check signature and 16 KB page alignment
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
@@ -83,6 +111,6 @@ jobs:
         run: rm -f "$RUNNER_TEMP/upload.jks"
       - uses: actions/upload-artifact@v7
         with:
-          name: gokdiyar-apk-${{ github.run_number }}
+          name: gokdiyar-${{ matrix.flavor == 'tester' && 'TESTER' || 'release' }}-${{ github.run_number }}
           path: apps/gokdiyar/build/app/outputs/flutter-apk/app-*-release.apk
           retention-days: 30
