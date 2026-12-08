@@ -1,0 +1,2 @@
+# False positive: localStorage key name ("gokdiyar-plate-choices-v1") in the founder's contact sheet, not a secret.
+745e41280dfa21a64ae24e33067dacb03a175ce9:content/species/build/contact-sheet.js:generic-api-key:154

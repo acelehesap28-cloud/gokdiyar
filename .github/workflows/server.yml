@@ -3,9 +3,9 @@ name: server
 on:
   workflow_dispatch:
   push:
-    paths: ["server/**", "content/economy/**", "content/species/**", "content/moderation/**", "content/art/provenance.yaml", "apps/gokdiyar/test/fixtures/**", ".github/workflows/server.yml"]
+    paths: ["server/**", "content/economy/**", "content/species/**", "content/moderation/**", "content/art/provenance.yaml", "apps/gokdiyar/test/fixtures/**", ".gitleaksignore", ".github/workflows/server.yml"]
   pull_request:
-    paths: ["server/**", "content/economy/**", "content/species/**", "content/moderation/**", "content/art/provenance.yaml", "apps/gokdiyar/test/fixtures/**", ".github/workflows/server.yml"]
+    paths: ["server/**", "content/economy/**", "content/species/**", "content/moderation/**", "content/art/provenance.yaml", "apps/gokdiyar/test/fixtures/**", ".gitleaksignore", ".github/workflows/server.yml"]
 
 concurrency:
   group: server-${{ github.ref }}

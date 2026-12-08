@@ -1,12 +1,43 @@
-"""Copies content/letters (repo root) into the app's assets/letters before a
-build or test (Flutter only bundles files inside the package). Idempotent."""
+"""Copies repo-root content into the app's assets before a build or test
+(Flutter only bundles files inside the package). Idempotent.
+
+- content/letters -> assets/letters
+- content/species/catalog.v1.json -> assets/species/catalog.json, and each
+  approved species' content/species/plates/<id>/{plate,thumb,mask}.webp ->
+  assets/species/<id>/. A species whose art is "approved" must have all three
+  files; every other species ships without a plate (the app shows a paper
+  placeholder)."""
+import json
 import pathlib
 import shutil
+import sys
 
 app = pathlib.Path(__file__).resolve().parent.parent
-src = app.parent.parent / "content" / "letters"
+content = app.parent.parent / "content"
+
+src = content / "letters"
 dst = app / "assets" / "letters"
 if dst.exists():
     shutil.rmtree(dst)
 shutil.copytree(src, dst, ignore=shutil.ignore_patterns("*.md", "*.js", "build"))
 print("copied", sum(1 for _ in dst.rglob("*.json")), "letter files to", dst)
+
+species_dst = app / "assets" / "species"
+if species_dst.exists():
+    shutil.rmtree(species_dst)
+species_dst.mkdir(parents=True)
+catalog_src = content / "species" / "catalog.v1.json"
+shutil.copyfile(catalog_src, species_dst / "catalog.json")
+plates = 0
+for sp in json.loads(catalog_src.read_text(encoding="utf-8"))["species"]:
+    if sp.get("art") != "approved":
+        continue
+    plate_dir = content / "species" / "plates" / sp["id"]
+    out = species_dst / sp["id"]
+    out.mkdir()
+    for f in ("plate.webp", "thumb.webp", "mask.webp"):
+        if not (plate_dir / f).is_file():
+            sys.exit(f"approved species {sp['id']} has no {plate_dir / f}")
+        shutil.copyfile(plate_dir / f, out / f)
+    plates += 1
+print("copied the species catalog and", plates, "approved plates to", species_dst)

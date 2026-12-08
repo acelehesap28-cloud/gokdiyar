@@ -66,7 +66,7 @@
       }
     }
   },
-  "surveysEmpty": "Discoveries are coming soon.",
+  "surveysEmpty": "No surveys yet — each discovery brings one.",
   "catSpecies": "Species",
   "catMap": "Map",
   "catRoute": "Route",
@@ -146,5 +146,58 @@
         "type": "String"
       }
     }
-  }
+  },
+  "discoveryTitle": "Around camp",
+  "discoveryStir": "Something is stirring out there.",
+  "discoveryStirFog": "Something is stirring in the fog.",
+  "discoveryStirRain": "Something is stirring under the rain.",
+  "discoveryStirNight": "Something is glimmering in the clear night.",
+  "discoveryLook": "Take a look",
+  "discoveryFog": "One of the quiet dwellers of foggy days.",
+  "discoveryRain": "A small life that loves the rain.",
+  "discoveryNight": "It lives by the light of clear nights.",
+  "discoveryFirst": "You are the first to find this.",
+  "discoveryNew": "New to you — other explorers have met it too.",
+  "discoveryAgain": "An old acquaintance came by again.",
+  "discoveryUnnamed": "A species with no name yet",
+  "surveyPremium": "First finders' premium: +{percent}%",
+  "@surveyPremium": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "sellSterling": "Sell to the Sterling Society · {price}",
+  "@sellSterling": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sellAcademy": "Sell to the Euro Academy · {price}",
+  "@sellAcademy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "errDiscoveryDone": "You've made today's discovery. Something else will stir tomorrow.",
+  "errDiscoveryUnavailable": "Nothing is showing itself just now. Look again a little later.",
+  "errNamingPaused": "Naming is resting for now. Try again a little later.",
+  "errUnknownSpecies": "The camp doesn't know this species.",
+  "errNotFirstDiscoverer": "A species is named by the explorer who found it first.",
+  "errNameLocked": "You've used your name proposals for this species.",
+  "errTermsRequired": "Please accept the naming rules before naming.",
+  "errNameInvalid": "A name needs 3–28 characters: letters, single spaces and hyphens only.",
+  "errNameBlocked": "That name can't be used. Try another one.",
+  "errNameTaken": "Another species already has this name.",
+  "errUnknownName": "That name isn't shown any more.",
+  "errAlreadyReported": "You've already reported this. Thank you.",
+  "errCannotReportOwn": "You can't report a name you gave.",
+  "errNotFoundByYou": "Only explorers who have found this species can report it.",
+  "errNameDecided": "This name has already been decided.",
+  "errForbidden": "This part is for moderators only."
 }

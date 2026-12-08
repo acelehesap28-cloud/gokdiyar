@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/game_controller.dart';
+import '../app/providers.dart';
 import '../format/units.dart';
 import '../l10n/app_localizations.dart';
 import '../model/sync.dart';
+import '../species/plate_view.dart';
 import 'letters.dart';
 import 'refusals.dart';
 
@@ -21,6 +23,7 @@ class CampPanel extends ConsumerWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const LetterCards(),
       if (view.lastRefusal != null) _Note(refusalText(l, view.lastRefusal!)),
+      _DiscoveryCard(s),
       _JarCard(s),
       _DrawCard(s),
       _FogCard(s),
@@ -47,7 +50,7 @@ String grantsText(BuildContext context, List<Grant> grants) {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.title, required this.children});
+  const _Card({super.key, required this.title, required this.children});
   final String title;
   final List<Widget> children;
   @override
@@ -99,6 +102,60 @@ class _ActButtonState extends ConsumerState<_ActButton> {
         padding: const EdgeInsets.only(top: 8),
         child: FilledButton(onPressed: widget.enabled && !_busy ? _go : null, child: Text(widget.label)),
       );
+}
+
+/// Once a camp-local day something stirs near camp; after the find, its
+/// thumbnail (or a paper placeholder) opens the plate.
+class _DiscoveryCard extends ConsumerWidget {
+  const _DiscoveryCard(this.s);
+  final SyncState s;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final d = s.discovery;
+    final today = d?.today;
+    if (d == null || (!d.availableToday && today == null)) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    const white = TextStyle(color: Colors.white);
+    const soft = TextStyle(color: Colors.white70);
+    if (today == null) {
+      final stir = switch (s.weather.current) {
+        'fog' => l.discoveryStirFog,
+        'rain' => l.discoveryStirRain,
+        'clear_night' => l.discoveryStirNight,
+        _ => l.discoveryStir,
+      };
+      return _Card(key: const Key('discovery-card'), title: l.discoveryTitle, children: [
+        Text(stir, style: white),
+        _ActButton(key: const Key('discover'), label: l.discoveryLook, body: const {'type': 'discover'}),
+      ]);
+    }
+    final info = ref.watch(speciesCatalogProvider).value?.byId(today.speciesId);
+    final name = s.atlasEntry(today.speciesId)?.name ?? l.discoveryUnnamed;
+    final nature = switch (info?.weather) {
+      'fog' => l.discoveryFog,
+      'rain' => l.discoveryRain,
+      'clear_night' => l.discoveryNight,
+      _ => null,
+    };
+    final rank = today.isFirst ? l.discoveryFirst : (today.isNew ? l.discoveryNew : l.discoveryAgain);
+    return _Card(key: const Key('discovery-card'), title: l.discoveryTitle, children: [
+      InkWell(
+        key: const Key('discovery-open'),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PlatePage(speciesId: today.speciesId, name: name))),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(width: 90, height: 120, child: SpeciesPlate(info: info, thumb: true)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(name, style: const TextStyle(fontFamily: 'Fraunces', fontSize: 17, color: Colors.white)),
+              if (nature != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(nature, style: soft)),
+              Padding(padding: const EdgeInsets.only(top: 4), child: Text(rank, style: const TextStyle(color: Color(0xFFFFD58A)))),
+            ]),
+          ),
+        ]),
+      ),
+    ]);
+  }
 }
 
 class _JarCard extends StatelessWidget {
@@ -173,7 +230,24 @@ class _PatronCard extends StatelessWidget {
               style: const TextStyle(color: Colors.white)),
         ),
       if (s.patrons.isNotEmpty) Text(l.patronSalesLeft(s.patrons.first.salesLeftToday), style: const TextStyle(color: Colors.white70)),
-      Text(s.surveys.isEmpty ? l.surveysEmpty : '', style: const TextStyle(color: Colors.white70)),
+      if (s.surveys.isEmpty) Text(l.surveysEmpty, style: const TextStyle(color: Colors.white70)),
+      for (final v in s.surveys) ...[
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Text(v.speciesId == null ? cat(v.category) : (s.atlasEntry(v.speciesId!)?.name ?? cat(v.category)),
+              style: const TextStyle(fontFamily: 'Fraunces', fontSize: 16, color: Colors.white)),
+        ),
+        if (v.premiumBp > 0) Text(l.surveyPremium(v.premiumBp ~/ 100), style: const TextStyle(color: Color(0xFFFFD58A))),
+        for (final p in s.patrons)
+          if (p.quotes[v.category] case final quote?)
+            _ActButton(
+              key: Key('sell-${v.id}-${p.id}'),
+              // Same rounding as the server: floor(quote × (10000 + premium) / 10000).
+              label: (p.id == 'sterling' ? l.sellSterling : l.sellAcademy)(formatMinor(quote * (10000 + v.premiumBp) ~/ 10000, p.currency, loc)),
+              body: {'type': 'sell_survey', 'surveyId': v.id, 'patron': p.id},
+              enabled: p.salesLeftToday > 0,
+            ),
+      ],
       Text(l.currencyFootnote, style: const TextStyle(color: Colors.white54, fontSize: 12)),
     ]);
   }

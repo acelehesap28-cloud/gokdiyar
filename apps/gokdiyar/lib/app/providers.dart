@@ -1,7 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../notify/scheduler.dart';
+import '../species/catalog.dart';
 import 'account.dart';
 
 import '../net/api.dart';
@@ -23,3 +25,7 @@ final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 final schedulerProvider = Provider<NotificationScheduler>((ref) => NotificationScheduler());
 final accountServicesProvider = Provider<AccountServices>((ref) => RealAccountServices(ref.read(apiProvider), ref.read(schedulerProvider)));
+
+/// The bundled species catalog (assets/species/catalog.json). Screens treat a
+/// missing or broken catalog as "no texts yet" and still render.
+final speciesCatalogProvider = FutureProvider<SpeciesCatalog>((ref) => SpeciesCatalog.load(rootBundle), retry: (_, __) => null);

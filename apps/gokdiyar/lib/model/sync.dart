@@ -87,9 +87,78 @@ class Craft {
 }
 
 class Survey {
-  const Survey(this.id, this.category);
+  const Survey(this.id, this.category, {this.speciesId, this.premiumBp = 0});
   final String id, category;
-  factory Survey.fromJson(Json j) => Survey(j['id'] as String, j['category'] as String);
+
+  /// The discovered species this survey describes; null for other sources.
+  final String? speciesId;
+
+  /// First-finder premium in basis points (5000 = +50 %), fixed when granted.
+  final int premiumBp;
+  factory Survey.fromJson(Json j) =>
+      Survey(j['id'] as String, j['category'] as String, speciesId: j['speciesId'] as String?, premiumBp: _intOrNull(j['premiumBp']) ?? 0);
+}
+
+/// Today's discovery, once it was made.
+class TodayFind {
+  const TodayFind(this.speciesId, this.isNew, this.isFirst, this.surveyId);
+  final String speciesId, surveyId;
+  final bool isNew, isFirst;
+  factory TodayFind.fromJson(Json j) => TodayFind(j['speciesId'] as String, j['isNew'] as bool, j['isFirst'] as bool, j['surveyId'] as String);
+}
+
+class DiscoveryState {
+  const DiscoveryState(this.availableToday, this.today);
+
+  /// A `discover` can be made now (camp set, none yet today, something to find).
+  final bool availableToday;
+  final TodayFind? today;
+  factory DiscoveryState.fromJson(Json j) =>
+      DiscoveryState(j['availableToday'] as bool, j['today'] == null ? null : TodayFind.fromJson(j['today'] as Json));
+}
+
+/// One approved species in the Atlas. A species the player has not found
+/// carries only [finders]; the other fields stay null / false.
+class AtlasEntry {
+  const AtlasEntry({
+    required this.id,
+    required this.found,
+    required this.finders,
+    this.name,
+    this.nameState,
+    this.credit,
+    this.handle,
+    this.firstDay,
+    this.myDay,
+    this.canName = false,
+  });
+  final String id;
+  final bool found;
+  final int finders;
+
+  /// Display name: player text, shown as data only.
+  final String? name;
+
+  /// fallback | approved | pending_mine | rejected_mine
+  final String? nameState;
+
+  /// me | handle | former | none
+  final String? credit;
+  final String? handle;
+  final String? firstDay, myDay;
+  final bool canName;
+  factory AtlasEntry.fromJson(Json j) => AtlasEntry(
+        id: j['id'] as String,
+        found: j['found'] as bool,
+        finders: _int(j['finders']),
+        name: j['name'] as String?,
+        nameState: j['nameState'] as String?,
+        credit: j['credit'] as String?,
+        handle: j['handle'] as String?,
+        firstDay: j['firstDay'] as String?,
+        myDay: j['myDay'] as String?,
+        canName: j['canName'] as bool? ?? false,
+      );
 }
 
 class PatronQuote {
@@ -129,7 +198,24 @@ class SyncState {
     required this.patrons,
     this.forecast = const [],
     this.today = const Today([], false),
+    this.discovery,
+    this.atlas = const [],
+    this.moderator = false,
   });
+
+  /// Null from a server older than 1D.
+  final DiscoveryState? discovery;
+  final List<AtlasEntry> atlas;
+
+  /// The caller may use the moderation screen.
+  final bool moderator;
+
+  AtlasEntry? atlasEntry(String speciesId) {
+    for (final a in atlas) {
+      if (a.id == speciesId) return a;
+    }
+    return null;
+  }
 
   /// Next classified forecast hours (type per hour start).
   final List<SkyWindow> forecast;
@@ -163,5 +249,8 @@ class SyncState {
         patrons: _list(j['patrons'], PatronQuote.fromJson),
         forecast: [for (final h in (j['forecast'] as List? ?? const [])) SkyWindow((h as Json)['type'] as String, _int(h['start']), _int(h['start']) + 3600000)],
         today: Today.fromJson(j['today'] as Json?),
+        discovery: j['discovery'] == null ? null : DiscoveryState.fromJson(j['discovery'] as Json),
+        atlas: _list(j['atlas'], AtlasEntry.fromJson),
+        moderator: j['moderator'] as bool? ?? false,
       );
 }

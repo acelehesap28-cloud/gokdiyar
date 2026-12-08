@@ -117,6 +117,7 @@ void main() {
     await t.pumpWidget(w);
     await t.pumpAndSettle();
     expect(find.text('Sisin içinde bir şey kıpırdıyor.'), findsOneWidget); // fixture weather is fog
+    await t.ensureVisible(find.widgetWithText(FilledButton, 'Bak'));
     await t.tap(find.widgetWithText(FilledButton, 'Bak'));
     await t.pumpAndSettle();
     expect(sentBodies.single, {'type': 'discover'});
@@ -152,6 +153,7 @@ void main() {
     expect(find.text('Islak bazalt kayalar'), findsWidgets);
     expect(find.text('Lumenara solgun'), findsWidgets);
     expect(find.text('Bunu ilk bulan sensin.'), findsOneWidget);
+    await t.ensureVisible(find.byKey(const Key('discovery-open')));
     await t.tap(find.byKey(const Key('discovery-open')));
     await t.pumpAndSettle();
     expect(find.textContaining('yelpazeleri açılıyor'), findsOneWidget); // the note, on the plate page
@@ -186,6 +188,7 @@ void main() {
     final (w, _) = await camp(edit: offerDiscovery, refuse: 'DISCOVERY_DONE_TODAY');
     await t.pumpWidget(w);
     await t.pumpAndSettle();
+    await t.ensureVisible(find.widgetWithText(FilledButton, 'Bak'));
     await t.tap(find.widgetWithText(FilledButton, 'Bak'));
     await t.pumpAndSettle();
     expect(find.text('Bugünkü keşfini yaptın; yarın çevrede yine bir şey kıpırdar.'), findsOneWidget);
