@@ -80,3 +80,8 @@ export async function withPid(stub: DurableObjectStub<EconomyDO>, uid: string, p
     s.storage.sql.exec("INSERT INTO pseudonym (uid, pid) VALUES (?, ?)", uid, pid);
   });
 }
+
+/** Tests only: overrides naming config fields for the Game in `stub`. */
+export async function withNaming(stub: DurableObjectStub<EconomyDO>, patch: { enabled?: boolean }): Promise<void> {
+  await runInDurableObject(stub, (inst: EconomyDO) => inst.setNamingForTest(patch));
+}

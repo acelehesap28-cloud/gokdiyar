@@ -62,6 +62,11 @@ export class EconomyDO extends DurableObject<Env> {
     this.game.setApprovedForTest(approvedIds);
   }
 
+  /** Tests only: override naming config fields. */
+  setNamingForTest(patch: { enabled?: boolean }): void {
+    this.game.setNamingForTest(patch);
+  }
+
   /** Tests only: replace the weather source. */
   setFeedsSourceForTest(f: FeedsSource): void {
     this.game.setFeeds(f);

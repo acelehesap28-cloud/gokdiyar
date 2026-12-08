@@ -17,8 +17,9 @@ import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
 import { SURVEY_COLUMNS, SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
 import { discover, DISCOVERY_SCHEMA } from "./discovery";
+import { NAMING_SCHEMA, proposeName, reportTarget } from "./naming";
 import { APPROVED, CATALOG, type SpeciesDef } from "./species";
-import type { PatronId, SurveyCategory } from "./config";
+import { GAME, type GameConfig, type PatronId, type SurveyCategory } from "./config";
 import type { Grant } from "./book";
 import { claimJars, JAR_SCHEMA, pendingJars, readWitnesses, requirePlayer } from "./jars";
 import { MATERIAL_OF } from "./config";
@@ -61,13 +62,14 @@ export class Game {
   private readonly sql: SqlStorage;
   private readonly handlers: Partial<Record<Action["type"], Handler>> = {};
   private approved: readonly SpeciesDef[] = APPROVED;
+  private naming: GameConfig["naming"] = GAME.naming;
 
   constructor(private readonly storage: DurableObjectStorage, ledger: Ledger, private feeds: FeedsSource) {
     this.sql = storage.sql;
     this.book = new Book(ledger);
     this.book.bootstrap();
     storage.transactionSync(() => {
-      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA, ...DISCOVERY_SCHEMA]) this.sql.exec(s);
+      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA, ...DISCOVERY_SCHEMA, ...NAMING_SCHEMA]) this.sql.exec(s);
       for (const [column, ddl] of SURVEY_COLUMNS) addColumnIfMissing(this.sql, "survey", column, ddl);
     });
     this.handlers.set_city = (ctx, a) => {
@@ -86,6 +88,15 @@ export class Game {
       return sellSurvey(ctx, x.surveyId, x.patron);
     };
     this.handlers.discover = (ctx) => discover(ctx, this.approved);
+    // Naming and reports move no value: not in VALUE_MOVING.
+    this.handlers.name_species = (ctx, a) => {
+      const x = a as Extract<Action, { type: "name_species" }>;
+      return proposeName(ctx, x.speciesId, x.guided ? { guided: x.guided } : { free: x.free! }, this.approved, this.naming);
+    };
+    this.handlers.report = (ctx, a) => {
+      const x = a as Extract<Action, { type: "report" }>;
+      return reportTarget(ctx, x.target, x.id, this.approved, this.naming);
+    };
     this.handlers.claim_jars = (ctx) => {
       const r = claimJars(ctx, requirePlayer(ctx.player));
       return { grants: r.grants, from: r.from, to: r.to };
@@ -100,6 +111,11 @@ export class Game {
   setApprovedForTest(ids: readonly string[]): void {
     const want = new Set(ids);
     this.approved = CATALOG.filter((s) => want.has(s.id)).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }
+
+  /** Tests only: override naming config fields (e.g. the kill switch). */
+  setNamingForTest(patch: Partial<GameConfig["naming"]>): void {
+    this.naming = { ...this.naming, ...patch };
   }
 
   /** Registers the handler of an action type (later tasks add theirs). */
