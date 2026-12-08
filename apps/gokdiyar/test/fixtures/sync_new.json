@@ -60,7 +60,8 @@
     "packingUntil": null,
     "relocationAvailableAt": null,
     "accountCode": null,
-    "dayOnPlanet": null
+    "dayOnPlanet": null,
+    "campUtcOffsetMin": null
   },
   "forecast": [],
   "today": {

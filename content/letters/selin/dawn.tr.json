@@ -1059,7 +1059,7 @@
         ]
       },
       {
-        "text": "Not: Sisten {yield.fog_silver} ölçü Sis Gümüşü topladık. Şişelemeyi unutma.",
+        "text": "Not: Sisten {yield.fog_silver} ölçü Sis Gümüşü topladık. Şişeler hazır bekliyor.",
         "id": "selin.dawn.tr.ps.02",
         "when": [
           "ps_fog"

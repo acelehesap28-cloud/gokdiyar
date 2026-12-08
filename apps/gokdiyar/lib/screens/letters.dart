@@ -75,7 +75,7 @@ class LetterCards extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final archive = ref.watch(archiveProvider);
-    final now = ref.read(clockProvider)();
+    final now = campClock(ref.read(clockProvider)(), s.player.campUtcOffsetMin);
     final day = dawnDayToShow(now, campDay);
     // Yesterday's letter exists only if it was written then; otherwise wait for 08:00.
     final canWrite = day == campDay;
@@ -92,10 +92,10 @@ class LetterCards extends ConsumerWidget {
             if (context.mounted) {
               await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LetterScreen(text: letter.text)));
             }
-            ref.invalidate(archiveProvider);
+            if (context.mounted) ref.invalidate(archiveProvider);
           },
         ),
-      if (campfireOpen(now))
+      if (campfireOpen(now, campDay))
         _StoryCard(
           key: const Key('campfire-card'),
           title: l.campfireTitle,
@@ -106,7 +106,7 @@ class LetterCards extends ConsumerWidget {
             if (context.mounted) {
               await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CampfireScreen(recap: recap)));
             }
-            ref.invalidate(archiveProvider);
+            if (context.mounted) ref.invalidate(archiveProvider);
           },
         ),
     ]);

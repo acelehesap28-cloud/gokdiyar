@@ -125,6 +125,7 @@ components:
         relocationAvailableAt: { type: [integer, "null"] }
         accountCode: { type: [string, "null"], pattern: "^[0-9a-f]{16}$", description: "Typed on the web deletion page" }
         dayOnPlanet: { type: [integer, "null"], description: "Local days since the account started (1 = first day); sync only" }
+        campUtcOffsetMin: { type: [integer, "null"], description: "Camp city clock minus UTC in minutes at serverTime (DST included); sync only" }
     SyncResponse:
       type: object
       additionalProperties: false

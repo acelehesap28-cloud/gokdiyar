@@ -33,7 +33,10 @@ class Memory {
   factory Memory.fromJson(Map<String, dynamic> j) => Memory({for (final e in j.entries) e.key: e.value as String});
 }
 
-int daysBetween(String a, String b) => DateTime.parse(b).difference(DateTime.parse(a)).inDays;
+/// Whole calendar days from [a] to [b] (yyyy-mm-dd), computed in UTC so DST never shortens a day.
+int daysBetween(String a, String b) => _utcDate(b).difference(_utcDate(a)).inDays;
+
+DateTime _utcDate(String d) => DateTime.parse('${d}T00:00:00Z');
 
 class _Option {
   _Option(this.text, this.id, this.kind, this.need, this.forbid);

@@ -33,8 +33,14 @@ class LetterArchive {
 
   Memory memory() => Memory.fromJson((jsonDecode(prefs.getString(_memoryKey) ?? '{}') as Map).cast<String, dynamic>());
 
+  final _inFlight = <String, Future<ArchivedLetter>>{};
+
   /// The stored letter, or renders it once (with the persisted memory) and stores both.
-  Future<ArchivedLetter> getOrRender(String day, String kind, String Function(Memory memory) render) async {
+  /// Concurrent calls for the same (day, kind) share one write.
+  Future<ArchivedLetter> getOrRender(String day, String kind, String Function(Memory memory) render) =>
+      _inFlight.putIfAbsent('$day|$kind', () => _getOrRender(day, kind, render).whenComplete(() => _inFlight.remove('$day|$kind')));
+
+  Future<ArchivedLetter> _getOrRender(String day, String kind, String Function(Memory memory) render) async {
     final have = find(day, kind);
     if (have != null) return have;
     final mem = memory();
@@ -61,12 +67,20 @@ class LetterArchive {
   }
 }
 
-/// The Dawn letter arrives at 08:00 device time (with the notification); before that, yesterday's.
-String dawnDayToShow(DateTime deviceNow, String campDay) {
-  if (deviceNow.hour >= 8) return campDay;
-  final d = DateTime.parse(campDay).subtract(const Duration(days: 1));
-  return d.toIso8601String().substring(0, 10);
+/// The camp's wall clock as a UTC DateTime whose fields read as camp-local time.
+/// [offsetMin] comes from sync (camp city minus UTC); null (no city yet) → the device clock.
+DateTime campClock(DateTime deviceNow, int? offsetMin) =>
+    offsetMin == null ? deviceNow : deviceNow.toUtc().add(Duration(minutes: offsetMin));
+
+String _ymd(DateTime d) => '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// The Dawn letter arrives at 08:00 camp time; before that, yesterday's.
+String dawnDayToShow(DateTime campNow, String campDay) {
+  if (campNow.hour >= 8) return campDay;
+  return _ymd(DateTime.parse('${campDay}T00:00:00Z').subtract(const Duration(days: 1)));
 }
 
-/// Kamp Ateşi opens at 20:30 device time.
-bool campfireOpen(DateTime deviceNow) => deviceNow.hour > 20 || (deviceNow.hour == 20 && deviceNow.minute >= 30);
+/// Kamp Ateşi opens at 20:30 camp time, and only for the camp day the state was synced for
+/// (after camp midnight the harvest has reset, so a recap would be wrong).
+bool campfireOpen(DateTime campNow, String campDay) =>
+    _ymd(campNow) == campDay && (campNow.hour > 20 || (campNow.hour == 20 && campNow.minute >= 30));

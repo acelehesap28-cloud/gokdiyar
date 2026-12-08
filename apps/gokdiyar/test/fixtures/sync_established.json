@@ -60,7 +60,8 @@
     "packingUntil": null,
     "relocationAvailableAt": 1799146800000,
     "accountCode": "518432a1d98636de",
-    "dayOnPlanet": 2
+    "dayOnPlanet": 2,
+    "campUtcOffsetMin": 180
   },
   "forecast": [
     {

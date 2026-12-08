@@ -1066,7 +1066,7 @@
         ]
       },
       {
-        "text": "P.S. The fog left us {yield.fog_silver} measures of silver. Collect it; we'll talk later.",
+        "text": "P.S. The fog left us {yield.fog_silver} measures of silver. The flasks are ready when you are.",
         "id": "selin.dawn.en.ps.03",
         "when": [
           "ps_fog"

@@ -23,8 +23,11 @@ class City {
 }
 
 class PlayerView {
-  const PlayerView({this.city, this.packingUntil, this.relocationAvailableAt, this.accountCode, this.dayOnPlanet});
+  const PlayerView({this.city, this.packingUntil, this.relocationAvailableAt, this.accountCode, this.dayOnPlanet, this.campUtcOffsetMin});
   final int? dayOnPlanet;
+
+  /// Camp city clock minus UTC, minutes (DST included); null until a city is chosen.
+  final int? campUtcOffsetMin;
   final String? city;
   final int? packingUntil;
   final int? relocationAvailableAt;
@@ -35,6 +38,7 @@ class PlayerView {
         relocationAvailableAt: _intOrNull(j['relocationAvailableAt']),
         accountCode: j['accountCode'] as String?,
         dayOnPlanet: _intOrNull(j['dayOnPlanet']),
+        campUtcOffsetMin: _intOrNull(j['campUtcOffsetMin']),
       );
 }
 

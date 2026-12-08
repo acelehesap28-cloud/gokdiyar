@@ -8,7 +8,7 @@ describe("Game.sync", () => {
     const { rpc } = await freshEconomy();
     const s = await rpc.sync("n", T0);
     expect(s.cities).toHaveLength(13);
-    expect(s.player).toEqual({ city: null, packingUntil: null, relocationAvailableAt: null, accountCode: null, dayOnPlanet: null });
+    expect(s.player).toEqual({ city: null, packingUntil: null, relocationAvailableAt: null, accountCode: null, dayOnPlanet: null, campUtcOffsetMin: null });
     expect(s.forecast).toEqual([]);
     expect(s.today).toEqual({ harvested: [], drew: false });
     expect(s.jars).toBeNull();
@@ -55,6 +55,15 @@ describe("Game.sync", () => {
     await rpc.act("day", key(), { type: "set_city", city: "ist" }, Date.UTC(2026, 11, 5, 20)); // 23:00 İstanbul, 5 Dec
     const s = await rpc.sync("day", Date.UTC(2026, 11, 7, 6)); // 09:00 İstanbul, 7 Dec
     expect(s.player.dayOnPlanet).toBe(3);
+  });
+
+  it("campUtcOffsetMin gives the camp clock's offset from UTC, DST included", async () => {
+    const { rpc } = await freshEconomy();
+    await rpc.act("off-ist", key(), { type: "set_city", city: "ist" }, T0 - H);
+    expect((await rpc.sync("off-ist", T0)).player.campUtcOffsetMin).toBe(180);
+    await rpc.act("off-lon", key(), { type: "set_city", city: "lon" }, Date.UTC(2026, 0, 10));
+    expect((await rpc.sync("off-lon", Date.UTC(2026, 0, 10, 12))).player.campUtcOffsetMin).toBe(0);
+    expect((await rpc.sync("off-lon", Date.UTC(2026, 6, 10, 12))).player.campUtcOffsetMin).toBe(60);
   });
 
   it("forecast has the next hours of the camp city", async () => {

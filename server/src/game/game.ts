@@ -11,6 +11,7 @@ import type { FeedsSource } from "./feeds-source";
 import { DAY_MS, playerView, readPlayer, setCity, type PlayerRow } from "./player";
 import { activeCrafts, craftCollect, craftStart, CRAFT_SCHEMA, flaskStore } from "./craft";
 import { canDraw, claimDraw, drawGrants, localDay } from "./draw";
+import { utcOffsetMin } from "./localday";
 import { accountCode, pidFor, pidOf, PSEUDONYM_SCHEMA, uidByCode } from "./pseudonym";
 import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
@@ -33,7 +34,7 @@ export type SyncResponse = {
   serverTime: number;
   attribution: string;
   cities: { id: CityId; name: string }[];
-  player: { city: CityId | null; packingUntil: number | null; relocationAvailableAt: number | null; accountCode: string | null; dayOnPlanet: number | null };
+  player: { city: CityId | null; packingUntil: number | null; relocationAvailableAt: number | null; accountCode: string | null; dayOnPlanet: number | null; campUtcOffsetMin: number | null };
   forecast: WeatherHour[];
   today: { harvested: Grant[]; drew: boolean };
   balances: Record<string, number>;
@@ -205,9 +206,11 @@ export class Game {
     let draw: SyncResponse["draw"] = { available: false, day: null, grants: [] };
     let today: SyncResponse["today"] = { harvested: [], drew: false };
     let dayOnPlanet: number | null = null;
+    let campUtcOffsetMin: number | null = null;
     if (p) {
       const city = cityById(p.city);
       const day = localDay(city.tz, now);
+      campUtcOffsetMin = utcOffsetMin(city.tz, now);
       dayOnPlanet = Math.round((Date.parse(day) - Date.parse(localDay(city.tz, p.created_at))) / DAY_MS) + 1;
       today = {
         harvested: this.sql
@@ -227,7 +230,7 @@ export class Game {
       serverTime: now,
       attribution: MET_ATTRIBUTION,
       cities: CITIES.map((c) => ({ id: c.id, name: c.name })),
-      player: { ...playerView(p, p && pid ? accountCode(pid) : null), dayOnPlanet },
+      player: { ...playerView(p, p && pid ? accountCode(pid) : null), dayOnPlanet, campUtcOffsetMin },
       forecast,
       today,
       balances,
