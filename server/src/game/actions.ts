@@ -22,7 +22,8 @@ export const ActionSchema = z.discriminatedUnion("type", [
       free: z.strictObject({ text: z.string().max(64), acceptTerms: z.literal(true) }).optional(),
     })
     .refine((x) => (x.guided === undefined) !== (x.free === undefined)),
-  z.strictObject({ type: z.literal("report"), target: z.enum(["name", "plate"]), id: z.string().max(64) }),
+  // Names are reported by species: the server resolves the approved name everyone sees.
+  z.strictObject({ type: z.literal("report"), target: z.enum(["name", "plate"]), speciesId: z.string().max(64) }),
 ]);
 export type Action = z.infer<typeof ActionSchema>;
 

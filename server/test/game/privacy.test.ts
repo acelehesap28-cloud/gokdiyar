@@ -58,11 +58,12 @@ describe("deleting an account that discovered and named species", () => {
     expect((await rpc.act("B", key(), { type: "discover" }, T0)).status).toBe(200);
     const g = await rpc.act("A", key(), { type: "name_species", speciesId: S1, guided: { epithet: 1 } }, T0);
     expect(g.status).toBe(200);
-    // Day 2: B finds S2 first and names it; A reports B's name.
+    // Day 2: B finds S2 first and names it; A finds it too and reports B's name.
     await withCatalog(stub, [S2]);
     expect((await rpc.act("B", key(), { type: "discover" }, T0 + DAY)).status).toBe(200);
-    const bName = (await rpc.act("B", key(), { type: "name_species", speciesId: S2, guided: { epithet: 2 } }, T0 + DAY)).body as { nameId: string };
-    expect((await rpc.act("A", key(), { type: "report", target: "name", id: bName.nameId }, T0 + DAY)).status).toBe(200);
+    expect((await rpc.act("A", key(), { type: "discover" }, T0 + DAY)).status).toBe(200);
+    expect((await rpc.act("B", key(), { type: "name_species", speciesId: S2, guided: { epithet: 2 } }, T0 + DAY)).status).toBe(200);
+    expect((await rpc.act("A", key(), { type: "report", target: "name", speciesId: S2 }, T0 + DAY)).status).toBe(200);
     // Day 3: A finds S3 first and proposes a free name (pending).
     await withCatalog(stub, [S3]);
     expect((await rpc.act("A", key(), { type: "discover" }, T0 + 2 * DAY)).status).toBe(200);

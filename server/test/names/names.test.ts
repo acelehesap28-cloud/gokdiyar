@@ -62,6 +62,11 @@ describe("blocklist bypass corpus", () => {
     expect(isBlocked(foldForMatch("Sik Gölü"), "Sik Gölü")).toBe(true);
     expect(isBlocked(foldForMatch("Gece s i k"), "Gece s i k")).toBe(true);
     expect(isBlocked(foldForMatch("Kasık Otu"), "Kasık Otu")).toBe(false);
+  });
+
+  it("repeated letters and split short fragments do not bypass short entries", () => {
+    for (const v of ["Sikk Otu", "Si K Otu", "Si-K Otu", "S Ik Otu", "Siiik Otu", "Gece Orrospu"]) expect(isBlocked(foldForMatch(v), v), v).toBe(true);
+    for (const v of ["Kasık Otu", "Gece Feneri", "Sis Kandili", "Yağmur Feneri", "Ak Su Otu"]) expect(isBlocked(foldForMatch(v), v), v).toBe(false);
     expect(isBlocked(foldForMatch("Gece Feneri"), "Gece Feneri")).toBe(false);
   });
 });

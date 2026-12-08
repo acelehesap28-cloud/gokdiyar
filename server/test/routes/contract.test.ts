@@ -66,11 +66,11 @@ describe("responses match openapi.yaml", () => {
     check("SyncResponse", await e1.rpc.sync("A", T0));
     check("ActDiscover", await act(e1, "A", { type: "discover" }));
     check("ActDiscover", await act(e1, "B", { type: "discover" }));
+    check("ActDiscover", await act(e1, "C", { type: "discover" }));
     const guided = await act(e1, "A", { type: "name_species", speciesId: ONE, guided: { epithet: 2 } });
     check("ActNameSpecies", guided);
-    const nameId = (guided as { nameId: string }).nameId;
-    check("ActReport", await act(e1, "B", { type: "report", target: "name", id: nameId }));
-    check("ActReport", await act(e1, "C", { type: "report", target: "plate", id: ONE }));
+    check("ActReport", await act(e1, "B", { type: "report", target: "name", speciesId: ONE }));
+    check("ActReport", await act(e1, "C", { type: "report", target: "plate", speciesId: ONE }));
     check("SyncResponse", await e1.rpc.sync("A", T0 + H));
     check("SyncResponse", await e1.rpc.sync("B", T0 + H));
     check("SyncResponse", await e1.rpc.sync("uid-admin", T0 + H));
@@ -105,19 +105,22 @@ describe("responses match openapi.yaml", () => {
       await act(e2, "X", { type: "name_species", speciesId: d2.speciesId, free: { text: "ab", acceptTerms: true } }, T0 + DAY),
       await act(e2, "X", { type: "name_species", speciesId: d2.speciesId, free: { text: "Ş1K", acceptTerms: true } }, T0 + DAY),
       await act(e2, "X", { type: "name_species", speciesId: d1.speciesId, free: { text: "Sis Feneri", acceptTerms: true } }, T0 + DAY),
-      await act(e1, "B", { type: "report", target: "name", id: "nope" }),
-      await act(e1, "B", { type: "report", target: "name", id: nameId }),
-      await act(e1, "A", { type: "report", target: "name", id: nameId }),
+      await act(e2, "X", { type: "report", target: "name", speciesId: d2.speciesId }, T0 + DAY),
+      await act(e1, "D", { type: "report", target: "name", speciesId: ONE }),
+      await act(e1, "B", { type: "report", target: "name", speciesId: ONE }),
+      await act(e1, "A", { type: "report", target: "name", speciesId: ONE }),
       (await e2.rpc.modDecide("uid-admin", { nameId: freeId, decision: "approve", reason: "ok" }, T0 + DAY)).body,
       (await e2.rpc.modDecide("uid-x", { nameId: freeId, decision: "approve", reason: "ok" }, T0 + DAY)).body,
     ];
-    // The re-proposal after the rejection takes "Sis Feneri"; the second species cannot reuse it.
+    // The re-proposal after the rejection is "Sis Feneri"; once approved, the second species cannot reuse it.
+    const reproposed = (errors[8] as { nameId: string }).nameId;
+    check("Ok", (await e2.rpc.modDecide("uid-admin", { nameId: reproposed, decision: "approve", reason: "ok" }, T0 + DAY)).body);
     const taken = await act(e2, "X", { type: "name_species", speciesId: d2.speciesId, free: { text: "Sis Feneri", acceptTerms: true } }, T0 + DAY);
     errors.splice(9, 0, taken);
     const codes = errors.map((e) => (e as { error: string }).error);
     expect(codes).toEqual([
       "DISCOVERY_DONE_TODAY", "DISCOVERY_UNAVAILABLE", "NAMING_PAUSED", "UNKNOWN_SPECIES", "NOT_FIRST_DISCOVERER", "NAME_LOCKED",
-      "NAME_INVALID", "NAME_BLOCKED", undefined, "NAME_TAKEN", "UNKNOWN_NAME", "ALREADY_REPORTED", "CANNOT_REPORT_OWN", "NAME_DECIDED", "FORBIDDEN",
+      "NAME_INVALID", "NAME_BLOCKED", undefined, "NAME_TAKEN", "UNKNOWN_NAME", "NOT_FOUND_BY_YOU", "ALREADY_REPORTED", "CANNOT_REPORT_OWN", "NAME_DECIDED", "FORBIDDEN",
     ]);
     const documented = (doc.components.schemas.ErrorCode as { enum: string[] }).enum;
     for (const e of errors) if ((e as { error?: string }).error) check("Error", e);

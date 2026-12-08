@@ -39,6 +39,14 @@ describe("Fog Flask", () => {
     expect(await rpc.act("c", key(), { type: "craft_collect", craftId }, T0 + 29 * MIN)).toEqual({ status: 409, body: { error: "CRAFT_NOT_READY" } });
   });
 
+  it("CRAFT_NOT_READY is not stored under the key: the same key collects once ready", async () => {
+    const { rpc } = await rich();
+    const { craftId } = (await rpc.act("c", key(), { type: "craft_start", recipe: "fog_flask" }, T0)).body as { craftId: string };
+    const k = key();
+    expect((await rpc.act("c", k, { type: "craft_collect", craftId }, T0 + 29 * MIN)).body).toEqual({ error: "CRAFT_NOT_READY" });
+    expect((await rpc.act("c", k, { type: "craft_collect", craftId }, T0 + 30 * MIN)).status).toBe(200);
+  });
+
   it("fourth concurrent craft → CRAFT_QUEUE_FULL", async () => {
     const { rpc } = await rich();
     for (let i = 0; i < 3; i++) expect((await rpc.act("c", key(), { type: "craft_start", recipe: "fog_flask" }, T0)).status).toBe(200);

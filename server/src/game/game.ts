@@ -16,8 +16,8 @@ import { accountCode, pidFor, pidOf, PSEUDONYM_SCHEMA, uidByCode } from "./pseud
 import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
 import { SURVEY_COLUMNS, SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
-import { atlasView, discover, discoveryView, DISCOVERY_SCHEMA, fillHandles, type AtlasEntry, type DiscoveryView } from "./discovery";
-import { NAMING_SCHEMA, proposeName, reportTarget } from "./naming";
+import { atlasView, discover, discoveryView, DISCOVERY_SCHEMA, fillHandles, migrateDiscovery, type AtlasEntry, type DiscoveryView } from "./discovery";
+import { migrateNaming, NAMING_SCHEMA, proposeName, reportTarget } from "./naming";
 import { MOD_SCHEMA, ModDecisionSchema, modDecide, modQueue } from "./moderation";
 import { APPROVED, CATALOG, type SpeciesDef } from "./species";
 import { GAME, type GameConfig, type PatronId, type SurveyCategory } from "./config";
@@ -64,6 +64,12 @@ const VALUE_MOVING: ReadonlySet<Action["type"]> = new Set(["craft_start", "craft
 const countsAsActivity = (type: Action["type"], out: unknown) =>
   VALUE_MOVING.has(type) || (type === "claim_jars" && ((out as { grants?: unknown[] }).grants?.length ?? 0) > 0);
 const err = (status: number, error: string): ActResult => ({ status, body: { error } });
+/**
+ * Refusals that clear on their own (weather, newly approved plates, a craft timer, the naming
+ * switch): not stored under the idempotency key, so a retry with the same key can succeed later.
+ * Day-scoped refusals (DISCOVERY_DONE_TODAY, DRAW_ALREADY_CLAIMED, …) stay stored.
+ */
+const TRANSIENT: ReadonlySet<string> = new Set(["DISCOVERY_UNAVAILABLE", "CRAFT_NOT_READY", "NAMING_PAUSED"]);
 
 export class Game {
   readonly book: Book;
@@ -79,6 +85,8 @@ export class Game {
     storage.transactionSync(() => {
       for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA, ...DISCOVERY_SCHEMA, ...NAMING_SCHEMA, ...MOD_SCHEMA]) this.sql.exec(s);
       for (const [column, ddl] of SURVEY_COLUMNS) addColumnIfMissing(this.sql, "survey", column, ddl);
+      migrateDiscovery(this.sql);
+      migrateNaming(this.sql);
     });
     this.handlers.set_city = (ctx, a) => {
       const city = (a as Extract<Action, { type: "set_city" }>).city;
@@ -103,7 +111,7 @@ export class Game {
     };
     this.handlers.report = (ctx, a) => {
       const x = a as Extract<Action, { type: "report" }>;
-      return reportTarget(ctx, x.target, x.id, this.approved, this.naming);
+      return reportTarget(ctx, x.target, x.speciesId, this.approved, this.naming);
     };
     this.handlers.claim_jars = (ctx) => {
       const r = claimJars(ctx, requirePlayer(ctx.player));
@@ -188,6 +196,7 @@ export class Game {
     } catch (e) {
       const biz = business(e);
       if (!biz) throw e;
+      if (TRANSIENT.has((biz.body as { error: string }).error)) return biz;
       // The handler's writes rolled back; store the outcome so a replay returns it.
       return this.storage.transactionSync((): ActResult => {
         const again = this.readLog(uid, key, reqHash);

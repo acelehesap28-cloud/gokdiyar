@@ -11,6 +11,7 @@ import { APPROVED, LIVE_WEATHERS, surveyCategoryOf, type LiveWeather, type Rarit
 import { grantSurvey } from "./surveys";
 import { canName, displayName, type DisplayState } from "./naming";
 import type { PlayerRow } from "./player";
+import { addColumnIfMissing } from "./schema";
 
 export const DISCOVERY_SCHEMA: readonly string[] = [
   `CREATE TABLE IF NOT EXISTS species_claim (
@@ -21,6 +22,16 @@ export const DISCOVERY_SCHEMA: readonly string[] = [
   `CREATE INDEX IF NOT EXISTS field_find_species ON field_find (species_id, uid)`,
   `CREATE INDEX IF NOT EXISTS field_find_uid ON field_find (uid, species_id)`,
 ];
+
+/**
+ * Guarded 1D migration: species_claim.finders, the monotonic count of everyone who ever found
+ * the species. Backfilled once from field_find; a claim row exists only after a find, so at least 1.
+ */
+export function migrateDiscovery(sql: SqlStorage): void {
+  if (addColumnIfMissing(sql, "species_claim", "finders", "finders INTEGER NOT NULL DEFAULT 0")) {
+    sql.exec("UPDATE species_claim SET finders = MAX(1, (SELECT COUNT(DISTINCT uid) FROM field_find f WHERE f.species_id = species_claim.species_id))");
+  }
+}
 
 export type Discovery = { speciesId: string; isNew: boolean; isFirst: boolean; rank: number; surveyId: string; premiumBp: number };
 
@@ -80,8 +91,18 @@ export function discover(ctx: Ctx, approved: readonly SpeciesDef[] = APPROVED): 
   const s = pickSpecies(pool, owned, `${ctx.pid}|${day}|${city.id}`, GAME.discovery.rarityWeights);
 
   const isNew = !owned.has(s.id);
-  const isFirst = isNew && ctx.sql.exec("INSERT INTO species_claim (species_id, first_pid, at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING RETURNING species_id", s.id, ctx.pid, ctx.now).toArray().length === 1;
-  const rank = isNew ? Number(ctx.sql.exec<{ n: number }>("SELECT COUNT(DISTINCT uid) AS n FROM field_find WHERE species_id = ?", s.id).one().n) + 1 : 0;
+  // The finders counter only ever grows (account deletion never re-issues a rank or its premium).
+  const rank = isNew
+    ? Number(
+        ctx.sql
+          .exec<{ finders: number }>(
+            "INSERT INTO species_claim (species_id, first_pid, at, finders) VALUES (?, ?, ?, 1) ON CONFLICT (species_id) DO UPDATE SET finders = finders + 1 RETURNING finders",
+            s.id, ctx.pid, ctx.now,
+          )
+          .one().finders,
+      )
+    : 0;
+  const isFirst = rank === 1;
   const premiumBp = premiumFor(rank);
   const surveyId = grantSurvey(ctx.sql, ctx.uid, surveyCategoryOf(s), ctx.now, s.id, premiumBp);
   ctx.sql.exec(
@@ -123,7 +144,7 @@ export type AtlasEntry =
  */
 export function atlasView(sql: SqlStorage, uid: string, pid: string | null, approved: readonly SpeciesDef[], naming: GameConfig["naming"] = GAME.naming): { entries: AtlasEntry[]; firstPids: Map<string, string> } {
   const finders = new Map(
-    sql.exec<{ species_id: string; n: number }>("SELECT species_id, COUNT(DISTINCT uid) AS n FROM field_find GROUP BY species_id").toArray().map((r) => [r.species_id, Number(r.n)] as const),
+    sql.exec<{ species_id: string; n: number }>("SELECT species_id, finders AS n FROM species_claim").toArray().map((r) => [r.species_id, Number(r.n)] as const),
   );
   const mine = new Map(
     sql.exec<{ species_id: string; d: string }>("SELECT species_id, MIN(day) AS d FROM field_find WHERE uid = ? GROUP BY species_id", uid).toArray().map((r) => [r.species_id, r.d] as const),

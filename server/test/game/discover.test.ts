@@ -59,6 +59,15 @@ describe("discover", () => {
     expect(n).toBe(0);
   });
 
+  it("DISCOVERY_UNAVAILABLE is not stored under the key: the same key succeeds once the pool is not empty", async () => {
+    const { stub, rpc } = await camp([RARE]);
+    await rpc.act("wait", key(), { type: "set_city", city: "ist" }, T0 - H);
+    const k = key();
+    expect(await rpc.act("wait", k, { type: "discover" }, T0)).toEqual({ status: 409, body: { error: "DISCOVERY_UNAVAILABLE" } });
+    await withCatalog(stub, [RARE, ONE]);
+    expect(await rpc.act("wait", k, { type: "discover" }, T0 + H)).toMatchObject({ status: 200, body: { speciesId: ONE, rank: 1 } });
+  });
+
   it("extra fields are refused", async () => {
     const { rpc } = await camp();
     await rpc.act("dx", key(), { type: "set_city", city: "ist" }, T0 - H);
@@ -107,6 +116,17 @@ describe("discover", () => {
     expect(out.map((o) => o.rank)).toEqual([1, 2, 3]);
     expect(out.map((o) => o.premiumBp)).toEqual([5000, 2500, 1666]);
     expect(out.map((o) => o.isFirst)).toEqual([true, false, false]);
+  });
+
+  it("finder ranks are never re-issued after an account deletion; atlas finders counts every finder ever", async () => {
+    const { rpc } = await camp([ONE]);
+    for (const u of ["A", "B", "C"]) await rpc.act(u, key(), { type: "set_city", city: "ist" }, T0 - H);
+    expect((await rpc.act("A", key(), { type: "discover" }, T0)).body).toMatchObject({ rank: 1, isFirst: true, premiumBp: 5000 });
+    await rpc.deleteAccount("A", T0 + H);
+    expect((await rpc.act("B", key(), { type: "discover" }, T0 + 2 * H)).body).toMatchObject({ rank: 2, isFirst: false, premiumBp: 2500 });
+    expect((await rpc.act("C", key(), { type: "discover" }, T0 + 3 * H)).body).toMatchObject({ rank: 3, isFirst: false, premiumBp: 1666 });
+    const atlas = (await rpc.sync("C", T0 + 4 * H)).atlas as { id: string; finders: number }[];
+    expect(atlas.find((e) => e.id === ONE)!.finders).toBe(3);
   });
 
   it("a re-find is not new: rank 0, premium 0", async () => {

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Gökdiyar API
-  version: 0.3.0
+  version: 0.3.1
   description: >
     Public API of the Gökdiyar Worker. Every /v1 route requires a Firebase Auth
     ID token (Authorization: Bearer) and a Firebase App Check token
@@ -122,7 +122,7 @@ paths:
         "401": { description: Missing or invalid tokens, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "403": { description: Not a moderator (FORBIDDEN), content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "404": { description: UNKNOWN_NAME or UNKNOWN_SPECIES, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
-        "409": { description: NAME_DECIDED (a rejected name cannot be approved), content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: "NAME_DECIDED (a rejected name cannot be approved) or NAME_TAKEN (another approved name has the same text; the name stays pending)", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "413": { description: Body over 4 KB, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
 components:
   securitySchemes:
@@ -346,7 +346,14 @@ components:
               additionalProperties: false
               required: [text, acceptTerms]
               properties: { text: { type: string, maxLength: 64 }, acceptTerms: { const: true } }
-        - { type: object, additionalProperties: false, required: [type, target, id], properties: { type: { const: report }, target: { type: string, enum: [name, plate] }, id: { type: string, maxLength: 64 } } }
+        - type: object
+          additionalProperties: false
+          description: >
+            Reports by species. target name: the species' approved name (the one everyone sees);
+            none or hidden gives UNKNOWN_NAME. Only a player who found the species may report
+            (else NOT_FOUND_BY_YOU); the proposer cannot report their own name (CANNOT_REPORT_OWN).
+          required: [type, target, speciesId]
+          properties: { type: { const: report }, target: { type: string, enum: [name, plate] }, speciesId: { type: string, maxLength: 64 } }
     ActSetCity:
       type: object
       additionalProperties: false
@@ -467,7 +474,7 @@ components:
              CITY_NOT_SET, RELOCATION_COOLDOWN, DRAW_ALREADY_CLAIMED, INSUFFICIENT_FUNDS, CRAFT_QUEUE_FULL, CRAFT_NOT_READY, UNKNOWN_CRAFT,
              NO_FLASK, NOTHING_TO_PROTECT, SURVEY_NOT_FOUND, SURVEY_ALREADY_SOLD, DAILY_SALE_CAP, PATRON_BUDGET_EXHAUSTED,
              DISCOVERY_DONE_TODAY, DISCOVERY_UNAVAILABLE, NAMING_PAUSED, UNKNOWN_SPECIES, NOT_FIRST_DISCOVERER, NAME_LOCKED, TERMS_REQUIRED,
-             NAME_INVALID, NAME_BLOCKED, NAME_TAKEN, UNKNOWN_NAME, ALREADY_REPORTED, CANNOT_REPORT_OWN, NAME_DECIDED, FORBIDDEN]
+             NAME_INVALID, NAME_BLOCKED, NAME_TAKEN, UNKNOWN_NAME, ALREADY_REPORTED, CANNOT_REPORT_OWN, NOT_FOUND_BY_YOU, NAME_DECIDED, FORBIDDEN]
     Error:
       type: object
       additionalProperties: false

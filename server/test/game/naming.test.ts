@@ -85,11 +85,20 @@ describe("name_species", () => {
     expect(await nameRows(stub)).toEqual([]);
   });
 
-  it("the same normalized text on another species: NAME_TAKEN", async () => {
+  it("the same normalized text as an approved name on another species: NAME_TAKEN", async () => {
+    const { stub, rpc } = await camp();
+    const g = (await nameAct(rpc, "A", S1, { guided: { epithet: 0 } })).body as Named;
+    await findBoth(stub, rpc, S3, 2);
+    expect(await nameAct(rpc, "A", S3, { free: { text: g.display.toLocaleUpperCase("tr"), acceptTerms: true } })).toEqual({ status: 409, body: { error: "NAME_TAKEN" } });
+  });
+
+  it("a pending name of another player does not block (no leak); both stay pending", async () => {
     const { stub, rpc } = await camp();
     expect((await nameAct(rpc, "A", S1, { free: { text: "Gece Feneri", acceptTerms: true } })).status).toBe(200);
-    await findBoth(stub, rpc, S3, 2);
-    expect(await nameAct(rpc, "A", S3, { free: { text: "GECE FENERİ", acceptTerms: true } })).toEqual({ status: 409, body: { error: "NAME_TAKEN" } });
+    await withCatalog(stub, [S1, S3]);
+    for (const u of ["B", "A"]) expect((await rpc.act(u, key(), { type: "discover" }, T0 + 2 * DAY)).status).toBe(200);
+    expect((await nameAct(rpc, "B", S3, { free: { text: "GECE FENERİ", acceptTerms: true } })).body).toMatchObject({ status: "pending" });
+    expect((await nameRows(stub)).map((r) => r.status)).toEqual(["pending", "pending"]);
   });
 
   it("unknown species: UNKNOWN_SPECIES (404)", async () => {
@@ -100,7 +109,11 @@ describe("name_species", () => {
   it("naming.enabled = false: NAMING_PAUSED", async () => {
     const { stub, rpc } = await camp();
     await withNaming(stub, { enabled: false });
-    expect(await nameAct(rpc, "A", S1, { guided: { epithet: 0 } })).toEqual({ status: 409, body: { error: "NAMING_PAUSED" } });
+    const k = key();
+    expect(await nameAct(rpc, "A", S1, { guided: { epithet: 0 } }, T0 + 3 * DAY, k)).toEqual({ status: 409, body: { error: "NAMING_PAUSED" } });
+    // Not stored under the key: the same key succeeds once naming is back on.
+    await withNaming(stub, { enabled: true });
+    expect((await nameAct(rpc, "A", S1, { guided: { epithet: 0 } }, T0 + 3 * DAY, k)).status).toBe(200);
   });
 
   it("an idempotent replay returns an identical body", async () => {
@@ -126,32 +139,57 @@ describe("name_species", () => {
 });
 
 describe("report", () => {
-  it("three distinct reports hide a pending name; duplicates and own reports are refused", async () => {
+  const rep = (rpc: EconomyRpc, uid: string, target: "name" | "plate", speciesId: string, at = T0 + 3 * DAY + H) =>
+    rpc.act(uid, key(), { type: "report", target, speciesId }, at);
+  /** C and D find S1 too (A and B already did in camp()). */
+  async function moreFinders(rpc: EconomyRpc) {
+    for (const u of ["C", "D"]) expect((await rpc.act(u, key(), { type: "discover" }, T0)).status).toBe(200);
+  }
+
+  it("a player reports the approved name they see by species; three distinct reports in the window hide it", async () => {
     const { stub, rpc } = await camp();
-    const n = (await nameAct(rpc, "A", S1, { free: { text: "Gece Feneri", acceptTerms: true } })).body as Named;
-    const rep = (uid: string) => rpc.act(uid, key(), { type: "report", target: "name", id: n.nameId }, T0 + 3 * DAY + H);
-    expect(await rep("B")).toEqual({ status: 200, body: { ok: true } });
-    expect(await rep("B")).toEqual({ status: 409, body: { error: "ALREADY_REPORTED" } });
-    expect(await rep("A")).toEqual({ status: 409, body: { error: "CANNOT_REPORT_OWN" } });
-    expect((await rep("C")).status).toBe(200);
-    expect((await nameRows(stub))[0]!.status).toBe("pending");
-    expect((await rep("D")).status).toBe(200);
+    await moreFinders(rpc);
+    expect((await nameAct(rpc, "A", S1, { guided: { epithet: 0 } })).status).toBe(200);
+    expect(await rep(rpc, "B", "name", S1)).toEqual({ status: 200, body: { ok: true } });
+    expect(await rep(rpc, "B", "name", S1)).toEqual({ status: 409, body: { error: "ALREADY_REPORTED" } });
+    expect(await rep(rpc, "A", "name", S1)).toEqual({ status: 409, body: { error: "CANNOT_REPORT_OWN" } });
+    expect((await rep(rpc, "C", "name", S1)).status).toBe(200);
+    expect((await nameRows(stub))[0]!.status).toBe("approved");
+    expect((await rep(rpc, "D", "name", S1)).status).toBe(200);
     expect((await nameRows(stub))[0]!.status).toBe("hidden");
+    // Hidden: everyone sees the fallback again, so there is no name left to report.
+    expect(await rep(rpc, "D", "name", S1)).toEqual({ status: 404, body: { error: "UNKNOWN_NAME" } });
   });
 
   it("an approved name is hidden only inside the report window", async () => {
     const { stub, rpc } = await camp();
-    const n = (await nameAct(rpc, "A", S1, { guided: { epithet: 0 } })).body as Named;
+    await moreFinders(rpc);
+    expect((await nameAct(rpc, "A", S1, { guided: { epithet: 0 } })).status).toBe(200);
     const late = T0 + 3 * DAY + 49 * H;
-    for (const u of ["B", "C", "D"]) expect((await rpc.act(u, key(), { type: "report", target: "name", id: n.nameId }, late)).status).toBe(200);
+    for (const u of ["B", "C", "D"]) expect((await rep(rpc, u, "name", S1, late)).status).toBe(200);
     expect((await nameRows(stub))[0]!.status).toBe("approved");
   });
 
-  it("unknown name: UNKNOWN_NAME (404); a plate report needs an approved species", async () => {
+  it("no approved name (none yet, or only the proposer's pending one): UNKNOWN_NAME (404)", async () => {
     const { rpc } = await camp();
-    expect(await rpc.act("B", key(), { type: "report", target: "name", id: "nope" }, T0)).toEqual({ status: 404, body: { error: "UNKNOWN_NAME" } });
-    expect(await rpc.act("B", key(), { type: "report", target: "plate", id: S2 }, T0)).toEqual({ status: 404, body: { error: "UNKNOWN_SPECIES" } });
-    expect(await rpc.act("B", key(), { type: "report", target: "plate", id: S1 }, T0)).toEqual({ status: 200, body: { ok: true } });
-    expect((await rpc.act("B", key(), { type: "report", target: "plate", id: "x".repeat(65) }, T0)).status).toBe(400);
+    expect(await rep(rpc, "B", "name", S1)).toEqual({ status: 404, body: { error: "UNKNOWN_NAME" } });
+    expect((await nameAct(rpc, "A", S1, { free: { text: "Gece Feneri", acceptTerms: true } })).status).toBe(200);
+    expect(await rep(rpc, "B", "name", S1)).toEqual({ status: 404, body: { error: "UNKNOWN_NAME" } });
+  });
+
+  it("only a finder of the species may report its name or plate: NOT_FOUND_BY_YOU (409)", async () => {
+    const { rpc } = await camp();
+    expect((await nameAct(rpc, "A", S1, { guided: { epithet: 0 } })).status).toBe(200);
+    expect(await rep(rpc, "C", "name", S1)).toEqual({ status: 409, body: { error: "NOT_FOUND_BY_YOU" } });
+    expect(await rep(rpc, "C", "plate", S1)).toEqual({ status: 409, body: { error: "NOT_FOUND_BY_YOU" } });
+  });
+
+  it("unknown species: UNKNOWN_SPECIES (404); a finder may report a plate; the old {id} shape is refused", async () => {
+    const { rpc } = await camp();
+    expect(await rep(rpc, "B", "name", S2, T0)).toEqual({ status: 404, body: { error: "UNKNOWN_SPECIES" } });
+    expect(await rep(rpc, "B", "plate", S2, T0)).toEqual({ status: 404, body: { error: "UNKNOWN_SPECIES" } });
+    expect(await rep(rpc, "B", "plate", S1, T0)).toEqual({ status: 200, body: { ok: true } });
+    expect((await rep(rpc, "B", "plate", "x".repeat(65), T0)).status).toBe(400);
+    expect((await rpc.act("B", key(), { type: "report", target: "plate", id: S1 }, T0)).status).toBe(400);
   });
 });

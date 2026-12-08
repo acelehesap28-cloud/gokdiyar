@@ -3,6 +3,7 @@
 import { z } from "zod";
 import type { Env } from "../env";
 import { GameError } from "./actions";
+import { approvedNameTaken } from "./naming";
 import { CATALOG } from "./species";
 
 export const MOD_SCHEMA: readonly string[] = [
@@ -80,13 +81,20 @@ export function modDecide(sql: SqlStorage, now: number, d: ModDecision): { ok: t
     log(sql, now, null, d.speciesId, d.decision, d.reason);
     return { ok: true };
   }
-  const n = sql.exec<{ species_id: string; status: string }>("SELECT species_id, status FROM species_name WHERE id = ?", d.nameId).toArray()[0];
+  const n = sql.exec<{ species_id: string; status: string; normalized: string }>("SELECT species_id, status, normalized FROM species_name WHERE id = ?", d.nameId).toArray()[0];
   if (!n) throw new GameError("UNKNOWN_NAME", 404);
   const open = unreviewed(sql, "name", d.nameId);
   if (d.decision === "approve") {
     if (n.status === "rejected") throw new GameError("NAME_DECIDED", 409);
     if (n.status === "approved" && open === 0) return { ok: true };
-    sql.exec("UPDATE species_name SET status = 'approved', reason = ?, decided_at = ?, approved_at = ? WHERE id = ?", d.reason, now, now, d.nameId);
+    // Pending names are not unique among themselves: the first one approved wins the text.
+    if (n.status !== "approved" && approvedNameTaken(sql, n.normalized, d.nameId)) throw new GameError("NAME_TAKEN", 409);
+    // The report window runs from the first approval; approving over reports confirms the name.
+    const confirm = n.status === "hidden" || open > 0 ? 1 : 0;
+    sql.exec(
+      "UPDATE species_name SET status = 'approved', reason = ?, decided_at = ?, approved_at = COALESCE(approved_at, ?), confirmed = MAX(confirmed, ?) WHERE id = ?",
+      d.reason, now, now, confirm, d.nameId,
+    );
   } else {
     if (n.status === "rejected") return { ok: true };
     sql.exec("UPDATE species_name SET status = 'rejected', reason = ?, decided_at = ? WHERE id = ?", d.reason, now, d.nameId);
