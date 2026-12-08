@@ -36,6 +36,7 @@ Future<(Widget, List<String>)> camp({
   Locale locale = const Locale('tr'),
   void Function(Map<String, dynamic> sync)? edit,
   String? refuse,
+  bool actDown = false,
 }) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
@@ -48,6 +49,7 @@ Future<(Widget, List<String>)> camp({
       final body = jsonDecode(r.body) as Map<String, dynamic>;
       acts.add(body['type'] as String);
       sentBodies.add(body);
+      if (actDown) throw http.ClientException('offline');
       await Future<void>.delayed(const Duration(milliseconds: 50)); // a slow network
       if (refuse != null) return http.Response(jsonEncode({'error': refuse}), 409);
       return http.Response(jsonEncode({'grants': [], 'from': 0, 'to': 0}), 200);
@@ -182,6 +184,32 @@ void main() {
     await t.pumpWidget(w);
     await t.pumpAndSettle();
     expect(find.text('No surveys yet — each discovery brings one.'), findsOneWidget);
+  });
+
+  testWidgets('offline: a queued discover disables "Bak" with a calm note and is never queued twice', (t) async {
+    final (w, _) = await camp(edit: offerDiscovery, actDown: true);
+    await t.pumpWidget(w);
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.widgetWithText(FilledButton, 'Bak'));
+    await t.tap(find.widgetWithText(FilledButton, 'Bak'));
+    await t.pumpAndSettle();
+    expect(t.widget<FilledButton>(find.widgetWithText(FilledButton, 'Bak')).onPressed, isNull);
+    expect(find.text('Bağlantı gelince bakacağız.'), findsOneWidget);
+    await t.tap(find.widgetWithText(FilledButton, 'Bak'), warnIfMissed: false);
+    await t.pumpAndSettle();
+    final prefs = await SharedPreferences.getInstance();
+    final queued = (jsonDecode(prefs.getString('intent_queue_v1') ?? '[]') as List).where((i) => (i as Map)['body']['type'] == 'discover');
+    expect(queued, hasLength(1));
+  });
+
+  testWidgets('offline: the queued-discover note reads natively in English', (t) async {
+    final (w, _) = await camp(edit: offerDiscovery, actDown: true, locale: const Locale('en'));
+    await t.pumpWidget(w);
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.widgetWithText(FilledButton, 'Take a look'));
+    await t.tap(find.widgetWithText(FilledButton, 'Take a look'));
+    await t.pumpAndSettle();
+    expect(find.text("We'll look once we're back online."), findsOneWidget);
   });
 
   testWidgets('refusal DISCOVERY_DONE_TODAY shows its Turkish text', (t) async {

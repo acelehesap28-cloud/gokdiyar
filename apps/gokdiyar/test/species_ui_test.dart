@@ -64,6 +64,8 @@ Future<Widget> host(
   void Function(Map<String, dynamic> sync)? edit,
   void Function(Map<String, dynamic> body, Map<String, dynamic> sync)? afterAct,
   bool disableAnimations = false,
+  bool Function(String path)? down,
+  Future<SpeciesCatalog> Function()? catalog,
 }) async {
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
@@ -72,6 +74,10 @@ Future<Widget> host(
   final sync = jsonDecode(File('test/fixtures/sync_established.json').readAsStringSync()) as Map<String, dynamic>;
   edit?.call(sync);
   final client = MockClient((r) async {
+    if (down?.call(r.url.path) ?? false) {
+      if (r.url.path == '/v1/act') acts.add(jsonDecode(r.body) as Map<String, dynamic>);
+      throw http.ClientException('offline');
+    }
     switch (r.url.path) {
       case '/v1/act':
         final body = jsonDecode(r.body) as Map<String, dynamic>;
@@ -92,7 +98,7 @@ Future<Widget> host(
       apiProvider.overrideWithValue(api),
       queueProvider.overrideWithValue(IntentQueue(prefs, api)),
       prefsProvider.overrideWithValue(prefs),
-      speciesCatalogProvider.overrideWith((ref) async => SpeciesCatalog.fromJson(testCatalog)),
+      speciesCatalogProvider.overrideWith((ref) async => catalog != null ? catalog() : SpeciesCatalog.fromJson(testCatalog)),
       plateProgramProvider.overrideWithValue(_noShader),
     ],
     child: MaterialApp(
@@ -323,6 +329,96 @@ void main() {
     await t.tap(find.byKey(const Key('mod-dismiss-constellation-moth')));
     await t.pumpAndSettle();
     expect(decisions.last, {'speciesId': 'constellation-moth', 'decision': 'dismiss', 'reason': 'ok'});
+  });
+
+  testWidgets('moderator: approve always sends reason ok, whatever the dropdown says', (t) async {
+    await t.pumpWidget(await host(() => const ModScreen(), edit: (j) => j['moderator'] = true));
+    await t.pumpAndSettle();
+    t.widget<DropdownButton<String>>(find.byKey(const Key('mod-reason-n1'))).onChanged!('profanity');
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('mod-approve-n1')));
+    await t.pumpAndSettle();
+    expect(decisions.single, {'nameId': 'n1', 'decision': 'approve', 'reason': 'ok'});
+  });
+
+  testWidgets('species page: no "report name" on a name you gave yourself', (t) async {
+    await t.pumpWidget(await host(
+      () => const SpeciesPage(speciesId: 'breathing-fan-lichen'),
+      edit: (j) => entry(j, 'breathing-fan-lichen')
+        ..['nameState'] = 'approved'
+        ..['canName'] = false,
+    ));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('report-name')), findsNothing);
+  });
+
+  testWidgets('species page: a report sent offline says it will go once connected', (t) async {
+    await t.pumpWidget(await host(() => const SpeciesPage(speciesId: 'constellation-moth'), down: (p) => p == '/v1/act'));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('report-name')));
+    await t.tap(find.byKey(const Key('report-name')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('report-confirm')));
+    await t.pumpAndSettle();
+    expect(find.text('Bağlantı gelince gönderilecek.'), findsOneWidget);
+    expect(find.text('Teşekkürler, bildirimin alındı.'), findsNothing);
+  });
+
+  testWidgets('species page: offline report reads natively in English too', (t) async {
+    await t.pumpWidget(await host(() => const SpeciesPage(speciesId: 'constellation-moth'), locale: const Locale('en'), down: (p) => p == '/v1/act'));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('report-name')));
+    await t.tap(find.byKey(const Key('report-name')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('report-confirm')));
+    await t.pumpAndSettle();
+    expect(find.text("It will be sent once we're connected."), findsOneWidget);
+  });
+
+  testWidgets('naming: when only the sync after the name fails, the wording stays neutral', (t) async {
+    await t.pumpWidget(await host(() => const Scaffold(body: NameSheet(speciesId: 'breathing-fan-lichen')), down: (p) => p != '/v1/act' && acts.isNotEmpty));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('name-submit')));
+    await t.tap(find.byKey(const Key('name-submit')));
+    await t.pumpAndSettle();
+    expect(acts, hasLength(1));
+    expect(find.text('Adın kaydedildi; bağlantı gelince iletilecek.'), findsOneWidget);
+  });
+
+  testWidgets('naming: a missing catalog says so calmly and asks for it again', (t) async {
+    var loads = 0;
+    await t.pumpWidget(await host(
+      () => const Scaffold(body: NameSheet(speciesId: 'breathing-fan-lichen')),
+      catalog: () async {
+        loads++;
+        throw Exception('no catalog');
+      },
+    ));
+    await t.pumpAndSettle();
+    expect(find.text('Ad seçenekleri şu an yüklenemedi; biraz sonra yeniden dene.'), findsOneWidget);
+    expect(loads, greaterThanOrEqualTo(2));
+  });
+
+  testWidgets('naming: a missing catalog reads natively in English', (t) async {
+    await t.pumpWidget(await host(
+      () => const Scaffold(body: NameSheet(speciesId: 'breathing-fan-lichen')),
+      locale: const Locale('en'),
+      catalog: () async => throw Exception('no catalog'),
+    ));
+    await t.pumpAndSettle();
+    expect(find.text("Name choices can't be loaded right now; try again in a little while."), findsOneWidget);
+  });
+
+  testWidgets('Atlas: an empty atlas says it fills in once connected', (t) async {
+    await t.pumpWidget(await host(() => const AtlasScreen(), edit: (j) => j['atlas'] = <dynamic>[]));
+    await t.pumpAndSettle();
+    expect(find.text('Atlas bağlantı gelince dolacak.'), findsOneWidget);
+  });
+
+  testWidgets('Atlas: the empty atlas line reads natively in English', (t) async {
+    await t.pumpWidget(await host(() => const AtlasScreen(), locale: const Locale('en'), edit: (j) => j['atlas'] = <dynamic>[]));
+    await t.pumpAndSettle();
+    expect(find.text("The Atlas will fill in once we're connected."), findsOneWidget);
   });
 
   test('no Turkish string puts "!" next to "nadir"; every key exists in both languages', () {
