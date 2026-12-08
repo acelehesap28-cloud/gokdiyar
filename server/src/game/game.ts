@@ -16,7 +16,7 @@ import { accountCode, pidFor, pidOf, PSEUDONYM_SCHEMA, uidByCode } from "./pseud
 import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
 import { SURVEY_COLUMNS, SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
-import { discover, DISCOVERY_SCHEMA } from "./discovery";
+import { atlasView, discover, discoveryView, DISCOVERY_SCHEMA, fillHandles, type AtlasEntry, type DiscoveryView } from "./discovery";
 import { NAMING_SCHEMA, proposeName, reportTarget } from "./naming";
 import { MOD_SCHEMA, ModDecisionSchema, modDecide, modQueue } from "./moderation";
 import { APPROVED, CATALOG, type SpeciesDef } from "./species";
@@ -47,9 +47,16 @@ export type SyncResponse = {
   weather: { current: WeatherType | null; windows: SkyWindow[] };
   fog: { protectedMilli: number; tarnishingMilli: number; nextTarnishAt: number | null };
   crafts: { id: string; recipe: "fog_flask"; readyAt: number }[];
-  surveys: { id: string; category: SurveyCategory }[];
+  surveys: { id: string; category: SurveyCategory; speciesId: string | null; premiumBp: number }[];
   patrons: { id: PatronId; currency: string; quotes: Record<SurveyCategory, number>; salesLeftToday: number }[];
+  discovery: DiscoveryView;
+  /** One entry per approved species, by id. No uid or pid: other finders appear only as an HMAC handle. */
+  atlas: AtlasEntry[];
+  moderator: boolean;
 };
+
+/** What sync needs from the Worker env (the Game has no env of its own). */
+export type SyncOpts = { moderator?: boolean; atlasSalt?: string | undefined };
 
 export const utcDay = (now: number) => new Date(now).toISOString().slice(0, 10);
 /** Actions that count as economic activity for patron demand: only ones that move value by effort. */
@@ -214,7 +221,7 @@ export class Game {
    * during a live window and the day the player was seen. Weather failures
    * degrade (jars: null) instead of failing.
    */
-  async sync(uid: string, now: number): Promise<SyncResponse> {
+  async sync(uid: string, now: number, opts: SyncOpts = {}): Promise<SyncResponse> {
     const before = readPlayer(this.sql, uid);
     const nowHour = Math.floor(now / HOUR_MS) * HOUR_MS;
     let hours: WeatherHour[] | null = null;
@@ -272,7 +279,9 @@ export class Game {
         jars = { from: pend.from, to: pend.to, grants: pend.grants, witnessedNow: witnesses.some((w) => w.hour === nowHour) };
       }
     }
-    return {
+    // Every read is synchronous and happens before the one await (hashing the finder handles).
+    const atlasRows = atlasView(this.sql, uid, pid, this.approved, this.naming);
+    const out: SyncResponse = {
       serverTime: now,
       attribution: MET_ATTRIBUTION,
       cities: CITIES.map((c) => ({ id: c.id, name: c.name })),
@@ -287,7 +296,12 @@ export class Game {
       crafts: activeCrafts(this.sql, uid),
       surveys: unsoldSurveys(this.sql, uid),
       patrons: patronsView(this.sql, uid, now),
+      discovery: discoveryView(this.sql, uid, pid, p, now, this.approved),
+      atlas: [],
+      moderator: opts.moderator === true,
     };
+    out.atlas = await fillHandles(atlasRows, opts.atlasSalt);
+    return out;
   }
 
   /**

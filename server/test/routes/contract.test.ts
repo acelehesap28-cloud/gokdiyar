@@ -7,7 +7,13 @@ import appEstablished from "../../../apps/gokdiyar/test/fixtures/sync_establishe
 import appNew from "../../../apps/gokdiyar/test/fixtures/sync_new.json?raw";
 import type { EconomyDO } from "../../src/economy/economy-do";
 import { grantSurvey } from "../../src/game/surveys";
-import { DAY, H, T0, freshEconomy, key } from "../game/helpers";
+import { CATALOG } from "../../src/game/species";
+import { DAY, H, T0, freshEconomy, key, withCatalog, withNaming } from "../game/helpers";
+
+// Common species: found on a calm day, without any witness.
+const COMMONS = CATALOG.filter((s) => s.rarity === "common").map((s) => s.id);
+const ONE = COMMONS[0]!;
+const TWO = COMMONS[1]!;
 
 const doc = parse(spec) as { components: { schemas: Record<string, Schema> } };
 /** Validates `value` against components.schemas[name] (refs resolved inside the document). */
@@ -49,6 +55,74 @@ describe("responses match openapi.yaml", () => {
     for (const e of errors) check("Error", e.body);
     const documented = (doc.components.schemas.ErrorCode as { enum: string[] }).enum;
     for (const c of codes) expect(documented).toContain(c);
+  });
+
+  it("1D: discovery, naming, reports, moderation and the atlas in sync", async () => {
+    const act = async (e: Awaited<ReturnType<typeof freshEconomy>>, uid: string, body: unknown, at = T0) => (await e.rpc.act(uid, key(), body, at)).body;
+    // Economy 1: one species; A is first, B second.
+    const e1 = await freshEconomy();
+    await withCatalog(e1.stub, [ONE]);
+    for (const u of ["A", "B", "C"]) await act(e1, u, { type: "set_city", city: "ist" }, T0 - H);
+    check("SyncResponse", await e1.rpc.sync("A", T0));
+    check("ActDiscover", await act(e1, "A", { type: "discover" }));
+    check("ActDiscover", await act(e1, "B", { type: "discover" }));
+    const guided = await act(e1, "A", { type: "name_species", speciesId: ONE, guided: { epithet: 2 } });
+    check("ActNameSpecies", guided);
+    const nameId = (guided as { nameId: string }).nameId;
+    check("ActReport", await act(e1, "B", { type: "report", target: "name", id: nameId }));
+    check("ActReport", await act(e1, "C", { type: "report", target: "plate", id: ONE }));
+    check("SyncResponse", await e1.rpc.sync("A", T0 + H));
+    check("SyncResponse", await e1.rpc.sync("B", T0 + H));
+    check("SyncResponse", await e1.rpc.sync("uid-admin", T0 + H));
+
+    // Economy 2: two species found on two days by X; free names.
+    const e2 = await freshEconomy();
+    await withCatalog(e2.stub, [ONE, TWO]);
+    await act(e2, "X", { type: "set_city", city: "ist" }, T0 - H);
+    const d1 = (await act(e2, "X", { type: "discover" })) as { speciesId: string };
+    const d2 = (await act(e2, "X", { type: "discover" }, T0 + DAY)) as { speciesId: string };
+    const free = await act(e2, "X", { type: "name_species", speciesId: d1.speciesId, free: { text: "Gece Feneri", acceptTerms: true } }, T0 + DAY);
+    check("ActNameSpecies", free);
+    const freeId = (free as { nameId: string }).nameId;
+
+    // Moderation routes' bodies.
+    check("ModQueue", (await e2.rpc.modQueue("uid-admin", T0 + DAY)).body);
+    check("Error", (await e2.rpc.modQueue("uid-x", T0 + DAY)).body);
+    check("Ok", (await e2.rpc.modDecide("uid-admin", { nameId: freeId, decision: "reject", reason: "profanity" }, T0 + DAY)).body);
+
+    const e3 = await freshEconomy();
+    await withCatalog(e3.stub, []);
+    await act(e3, "Z", { type: "set_city", city: "ist" }, T0 - H);
+    await withNaming(e3.stub, { enabled: false });
+
+    const errors = [
+      await act(e1, "A", { type: "discover" }, T0 + H),
+      await act(e3, "Z", { type: "discover" }),
+      await act(e3, "Z", { type: "name_species", speciesId: ONE, guided: { epithet: 0 } }),
+      await act(e1, "A", { type: "name_species", speciesId: "nope", guided: { epithet: 0 } }),
+      await act(e1, "B", { type: "name_species", speciesId: ONE, guided: { epithet: 0 } }),
+      await act(e1, "A", { type: "name_species", speciesId: ONE, guided: { epithet: 1 } }),
+      await act(e2, "X", { type: "name_species", speciesId: d2.speciesId, free: { text: "ab", acceptTerms: true } }, T0 + DAY),
+      await act(e2, "X", { type: "name_species", speciesId: d2.speciesId, free: { text: "Ş1K", acceptTerms: true } }, T0 + DAY),
+      await act(e2, "X", { type: "name_species", speciesId: d1.speciesId, free: { text: "Sis Feneri", acceptTerms: true } }, T0 + DAY),
+      await act(e1, "B", { type: "report", target: "name", id: "nope" }),
+      await act(e1, "B", { type: "report", target: "name", id: nameId }),
+      await act(e1, "A", { type: "report", target: "name", id: nameId }),
+      (await e2.rpc.modDecide("uid-admin", { nameId: freeId, decision: "approve", reason: "ok" }, T0 + DAY)).body,
+      (await e2.rpc.modDecide("uid-x", { nameId: freeId, decision: "approve", reason: "ok" }, T0 + DAY)).body,
+    ];
+    // The re-proposal after the rejection takes "Sis Feneri"; the second species cannot reuse it.
+    const taken = await act(e2, "X", { type: "name_species", speciesId: d2.speciesId, free: { text: "Sis Feneri", acceptTerms: true } }, T0 + DAY);
+    errors.splice(9, 0, taken);
+    const codes = errors.map((e) => (e as { error: string }).error);
+    expect(codes).toEqual([
+      "DISCOVERY_DONE_TODAY", "DISCOVERY_UNAVAILABLE", "NAMING_PAUSED", "UNKNOWN_SPECIES", "NOT_FIRST_DISCOVERER", "NAME_LOCKED",
+      "NAME_INVALID", "NAME_BLOCKED", undefined, "NAME_TAKEN", "UNKNOWN_NAME", "ALREADY_REPORTED", "CANNOT_REPORT_OWN", "NAME_DECIDED", "FORBIDDEN",
+    ]);
+    const documented = (doc.components.schemas.ErrorCode as { enum: string[] }).enum;
+    for (const e of errors) if ((e as { error?: string }).error) check("Error", e);
+    // TERMS_REQUIRED is a defence behind zod (acceptTerms must be the literal true), documented but unreachable here.
+    for (const c of [...codes.filter(Boolean), "TERMS_REQUIRED"]) expect(documented).toContain(c);
   });
 
   it("the app's test fixtures match SyncResponse", () => {

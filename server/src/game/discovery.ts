@@ -3,12 +3,14 @@
 import { cityById } from "../feeds/cities";
 import { fnv1a32 } from "../names/normalize";
 import { GameError } from "./actions";
-import { GAME } from "./config";
+import { GAME, type GameConfig } from "./config";
 import type { Ctx } from "./game";
 import { requirePlayer } from "./jars";
 import { localDay } from "./localday";
 import { APPROVED, LIVE_WEATHERS, surveyCategoryOf, type LiveWeather, type Rarity, type SpeciesDef } from "./species";
 import { grantSurvey } from "./surveys";
+import { canName, displayName, type DisplayState } from "./naming";
+import type { PlayerRow } from "./player";
 
 export const DISCOVERY_SCHEMA: readonly string[] = [
   `CREATE TABLE IF NOT EXISTS species_claim (
@@ -87,4 +89,72 @@ export function discover(ctx: Ctx, approved: readonly SpeciesDef[] = APPROVED): 
     ctx.uid, day, s.id, surveyId, rank, isNew ? 1 : 0, ctx.now,
   );
   return { speciesId: s.id, isNew, isFirst, rank, surveyId, premiumBp };
+}
+
+export type DiscoveryView = { availableToday: boolean; today: { speciesId: string; isNew: boolean; isFirst: boolean; surveyId: string } | null };
+
+/** Sync: today's discovery (if made) and whether one can be made now. No city: nothing offered. */
+export function discoveryView(sql: SqlStorage, uid: string, pid: string | null, p: PlayerRow | null, now: number, approved: readonly SpeciesDef[]): DiscoveryView {
+  if (!p) return { availableToday: false, today: null };
+  const city = cityById(p.city);
+  const day = localDay(city.tz, now);
+  const f = sql
+    .exec<{ species_id: string; survey_id: string; is_new: number }>("SELECT species_id, survey_id, is_new FROM field_find WHERE uid = ? AND day = ?", uid, day)
+    .toArray()[0];
+  if (f) {
+    const first = pid !== null && Number(f.is_new) === 1 && sql.exec("SELECT 1 FROM species_claim WHERE species_id = ? AND first_pid = ?", f.species_id, pid).toArray().length === 1;
+    return { availableToday: false, today: { speciesId: f.species_id, isNew: Number(f.is_new) === 1, isFirst: first, surveyId: f.survey_id } };
+  }
+  const pool = poolFor(approved, witnessedLive(sql, uid, city.tz, day, Math.floor(p.city_set_at / HOUR) * HOUR));
+  return { availableToday: pool.length > 0, today: null };
+}
+
+export type AtlasEntry =
+  | { id: string; found: false; finders: number }
+  | {
+      id: string; found: true; finders: number; name: string; nameState: DisplayState; credit: "me" | "handle" | "former" | "none";
+      handle: string | null; firstDay: string | null; myDay: string; canName: boolean;
+    };
+
+/**
+ * Sync: one entry per approved species, by id. Read synchronously; the finder
+ * handles are hashed afterwards (fillHandles), so no pid ever leaves here except
+ * in the returned `firstPids` map, which callers must not serialize.
+ */
+export function atlasView(sql: SqlStorage, uid: string, pid: string | null, approved: readonly SpeciesDef[], naming: GameConfig["naming"] = GAME.naming): { entries: AtlasEntry[]; firstPids: Map<string, string> } {
+  const finders = new Map(
+    sql.exec<{ species_id: string; n: number }>("SELECT species_id, COUNT(DISTINCT uid) AS n FROM field_find GROUP BY species_id").toArray().map((r) => [r.species_id, Number(r.n)] as const),
+  );
+  const mine = new Map(
+    sql.exec<{ species_id: string; d: string }>("SELECT species_id, MIN(day) AS d FROM field_find WHERE uid = ? GROUP BY species_id", uid).toArray().map((r) => [r.species_id, r.d] as const),
+  );
+  const firstPids = new Map<string, string>();
+  const entries = [...approved]
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    .map((s): AtlasEntry => {
+      const n = finders.get(s.id) ?? 0;
+      const myDay = mine.get(s.id);
+      if (myDay === undefined) return { id: s.id, found: false, finders: n };
+      const claim = sql.exec<{ first_pid: string | null }>("SELECT first_pid FROM species_claim WHERE species_id = ?", s.id).toArray()[0];
+      const credit = !claim ? "none" : claim.first_pid === null ? "former" : claim.first_pid === pid ? "me" : "handle";
+      if (credit === "handle") firstPids.set(s.id, claim!.first_pid!);
+      const firstDay = sql.exec<{ day: string }>("SELECT day FROM field_find WHERE species_id = ? AND rank = 1 LIMIT 1", s.id).toArray()[0]?.day ?? null;
+      const dn = displayName(sql, s, pid);
+      return { id: s.id, found: true, finders: n, name: dn.name, nameState: dn.state, credit, handle: null, firstDay, myDay, canName: canName(sql, s.id, pid, naming) };
+    });
+  return { entries, firstPids };
+}
+
+/** "Kâşif " + the first 4 hex digits (upper case) of HMAC-SHA256(salt, pid). Never the pid itself. */
+export async function publicHandle(salt: string, pid: string): Promise<string> {
+  const enc = new TextEncoder();
+  const k = await crypto.subtle.importKey("raw", enc.encode(salt), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(pid)));
+  return "Kâşif " + [...mac.slice(0, 2)].map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+/** Fills `handle` on "handle" credits. Without a salt the handle stays null (never the raw pid). */
+export async function fillHandles(a: { entries: AtlasEntry[]; firstPids: Map<string, string> }, salt: string | undefined): Promise<AtlasEntry[]> {
+  if (!salt) return a.entries;
+  return Promise.all(a.entries.map(async (e) => (e.found && a.firstPids.has(e.id) ? { ...e, handle: await publicHandle(salt, a.firstPids.get(e.id)!) } : e)));
 }

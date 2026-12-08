@@ -26,13 +26,26 @@ const HOUR = 3_600_000;
 export type NameProposal = { guided: { epithet: number } } | { free: { text: string; acceptTerms: true } };
 export type NameStatus = "pending" | "approved" | "rejected" | "hidden";
 type NameRow = { id: string; species_id: string; proposer_pid: string | null; text: string; status: NameStatus; approved_at: number | null };
-type ClaimRow = { first_pid: string | null; name_id: string | null; proposals: number };
+export type ClaimRow ={ first_pid: string | null; name_id: string | null; proposals: number };
 
 const nameById = (sql: SqlStorage, id: string): NameRow | undefined =>
   sql.exec<NameRow>("SELECT id, species_id, proposer_pid, text, status, approved_at FROM species_name WHERE id = ?", id).toArray()[0];
 
 const claimOf = (sql: SqlStorage, speciesId: string): ClaimRow | undefined =>
   sql.exec<ClaimRow>("SELECT first_pid, name_id, proposals FROM species_claim WHERE species_id = ?", speciesId).toArray()[0];
+
+/** The lock rule: no live name, and at most one more proposal after a rejection. */
+export function proposalOpen(sql: SqlStorage, claim: ClaimRow): boolean {
+  const proposals = Number(claim.proposals);
+  const last = claim.name_id ? nameById(sql, claim.name_id) : undefined;
+  return !((last && last.status !== "rejected") || proposals >= 2 || (proposals === 1 && last?.status !== "rejected"));
+}
+
+/** Atlas: may `pid` propose a name for species `speciesId` now? */
+export function canName(sql: SqlStorage, speciesId: string, pid: string | null, naming: GameConfig["naming"] = GAME.naming): boolean {
+  const claim = claimOf(sql, speciesId);
+  return naming.enabled && pid !== null && claim !== undefined && claim.first_pid === pid && proposalOpen(sql, claim);
+}
 
 export function proposeName(
   ctx: Ctx,
@@ -46,11 +59,7 @@ export function proposeName(
   if (!s) throw new GameError("UNKNOWN_SPECIES", 404);
   const claim = claimOf(ctx.sql, s.id);
   if (!claim || claim.first_pid !== ctx.pid) throw new GameError("NOT_FIRST_DISCOVERER", 409);
-  const proposals = Number(claim.proposals);
-  const last = claim.name_id ? nameById(ctx.sql, claim.name_id) : undefined;
-  if ((last && last.status !== "rejected") || proposals >= 2 || (proposals === 1 && last?.status !== "rejected")) {
-    throw new GameError("NAME_LOCKED", 409);
-  }
+  if (!proposalOpen(ctx.sql, claim)) throw new GameError("NAME_LOCKED", 409);
 
   let display: string;
   let normalized: string;

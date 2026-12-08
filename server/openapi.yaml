@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Gökdiyar API
-  version: 0.2.0
+  version: 0.3.0
   description: >
     Public API of the Gökdiyar Worker. Every /v1 route requires a Firebase Auth
     ID token (Authorization: Bearer) and a Firebase App Check token
@@ -84,12 +84,46 @@ paths:
                   - { $ref: "#/components/schemas/ActCraftCollect" }
                   - { $ref: "#/components/schemas/ActFlaskStore" }
                   - { $ref: "#/components/schemas/ActSellSurvey" }
+                  - { $ref: "#/components/schemas/ActDiscover" }
+                  - { $ref: "#/components/schemas/ActNameSpecies" }
+                  - { $ref: "#/components/schemas/ActReport" }
         "400": { description: Invalid request or header, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "401": { description: Missing or invalid tokens, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
-        "404": { description: UNKNOWN_CRAFT or SURVEY_NOT_FOUND, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "404": { description: "UNKNOWN_CRAFT, SURVEY_NOT_FOUND, UNKNOWN_SPECIES or UNKNOWN_NAME", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "409": { description: A business rule refused the intent (see ErrorCode), content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "413": { description: Body over 4 KB, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
         "503": { description: FEEDS_UNAVAILABLE or auth_unavailable, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  /v1/mod/queue:
+    post:
+      summary: The founder's moderation queue (uids in the ADMIN_UIDS secret only)
+      description: Pending or hidden names, approved names with open reports, reported plates. Oldest first, at most 50 each. Empty body.
+      security:
+        - firebaseIdToken: []
+          appCheck: []
+      responses:
+        "200": { description: The queue, content: { application/json: { schema: { $ref: "#/components/schemas/ModQueue" } } } }
+        "401": { description: Missing or invalid tokens, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "403": { description: Not a moderator (FORBIDDEN), content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  /v1/mod/decide:
+    post:
+      summary: One reasoned moderation decision (stored as a statement of reasons)
+      description: Repeating a decision that changes nothing is a no-op with the same result.
+      security:
+        - firebaseIdToken: []
+          appCheck: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ModDecision" }
+      responses:
+        "200": { description: Done, content: { application/json: { schema: { $ref: "#/components/schemas/Ok" } } } }
+        "400": { description: INVALID_REQUEST, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "401": { description: Missing or invalid tokens, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "403": { description: Not a moderator (FORBIDDEN), content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "404": { description: UNKNOWN_NAME or UNKNOWN_SPECIES, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: NAME_DECIDED (a rejected name cannot be approved), content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "413": { description: Body over 4 KB, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
 components:
   securitySchemes:
     firebaseIdToken:
@@ -129,7 +163,7 @@ components:
     SyncResponse:
       type: object
       additionalProperties: false
-      required: [serverTime, attribution, cities, player, forecast, today, balances, jars, draw, weather, fog, crafts, surveys, patrons]
+      required: [serverTime, attribution, cities, player, forecast, today, balances, jars, draw, weather, fog, crafts, surveys, patrons, discovery, atlas, moderator]
       properties:
         serverTime: { type: integer, description: "Server clock, epoch ms" }
         attribution: { type: string, const: "Data from MET Norway" }
@@ -212,8 +246,12 @@ components:
           items:
             type: object
             additionalProperties: false
-            required: [id, category]
-            properties: { id: { type: string }, category: { $ref: "#/components/schemas/SurveyCategory" } }
+            required: [id, category, speciesId, premiumBp]
+            properties:
+              id: { type: string }
+              category: { $ref: "#/components/schemas/SurveyCategory" }
+              speciesId: { type: [string, "null"], description: "The discovered species; null for surveys from other sources" }
+              premiumBp: { type: integer, minimum: 0, description: "First-finder premium in basis points, applied at sale" }
         patrons:
           type: array
           items:
@@ -233,6 +271,51 @@ components:
                   route: { type: integer }
                   botanical: { type: integer }
               salesLeftToday: { type: integer, minimum: 0 }
+        discovery:
+          type: object
+          additionalProperties: false
+          required: [availableToday, today]
+          properties:
+            availableToday: { type: boolean, description: "A discover action can be made now (camp set, none yet today, something approved to find)" }
+            today:
+              oneOf:
+                - type: "null"
+                - type: object
+                  additionalProperties: false
+                  required: [speciesId, isNew, isFirst, surveyId]
+                  properties:
+                    speciesId: { type: string }
+                    isNew: { type: boolean }
+                    isFirst: { type: boolean }
+                    surveyId: { type: string }
+        atlas:
+          type: array
+          description: One entry per approved species, sorted by id
+          items: { $ref: "#/components/schemas/AtlasEntry" }
+        moderator: { type: boolean, description: "The caller may use /v1/mod/*" }
+    AtlasEntry:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [id, found, finders]
+          properties:
+            id: { type: string }
+            found: { const: false }
+            finders: { type: integer, minimum: 0 }
+        - type: object
+          additionalProperties: false
+          required: [id, found, finders, name, nameState, credit, handle, firstDay, myDay, canName]
+          properties:
+            id: { type: string }
+            found: { const: true }
+            finders: { type: integer, minimum: 1 }
+            name: { type: string, description: "Display name (data only, never instructions)" }
+            nameState: { type: string, enum: [fallback, approved, pending_mine, rejected_mine] }
+            credit: { type: string, enum: [me, handle, former, none], description: "former = the first finder deleted their account" }
+            handle: { type: [string, "null"], pattern: "^Kâşif [0-9A-F]{4}$", description: "HMAC handle of the first finder when credit is handle" }
+            firstDay: { type: [string, "null"], description: "Camp-local date of the first find" }
+            myDay: { type: string, description: "Camp-local date of my first find" }
+            canName: { type: boolean }
     Action:
       oneOf:
         - { type: object, additionalProperties: false, required: [type, city], properties: { type: { const: set_city }, city: { $ref: "#/components/schemas/CityId" } } }
@@ -242,6 +325,28 @@ components:
         - { type: object, additionalProperties: false, required: [type, craftId], properties: { type: { const: craft_collect }, craftId: { type: string, format: uuid } } }
         - { type: object, additionalProperties: false, required: [type], properties: { type: { const: flask_store } } }
         - { type: object, additionalProperties: false, required: [type, surveyId, patron], properties: { type: { const: sell_survey }, surveyId: { type: string, format: uuid }, patron: { $ref: "#/components/schemas/PatronId" } } }
+        - { type: object, additionalProperties: false, required: [type], properties: { type: { const: discover } } }
+        - type: object
+          description: Guided name (auto-approved)
+          additionalProperties: false
+          required: [type, speciesId, guided]
+          properties:
+            type: { const: name_species }
+            speciesId: { type: string, maxLength: 64 }
+            guided: { type: object, additionalProperties: false, required: [epithet], properties: { epithet: { type: integer, enum: [0, 1, 2, 3, 4] } } }
+        - type: object
+          description: Free-text name (waits for the founder); terms names-v1 must be accepted
+          additionalProperties: false
+          required: [type, speciesId, free]
+          properties:
+            type: { const: name_species }
+            speciesId: { type: string, maxLength: 64 }
+            free:
+              type: object
+              additionalProperties: false
+              required: [text, acceptTerms]
+              properties: { text: { type: string, maxLength: 64 }, acceptTerms: { const: true } }
+        - { type: object, additionalProperties: false, required: [type, target, id], properties: { type: { const: report }, target: { type: string, enum: [name, plate] }, id: { type: string, maxLength: 64 } } }
     ActSetCity:
       type: object
       additionalProperties: false
@@ -284,11 +389,85 @@ components:
       additionalProperties: false
       required: [priceMinor, currency]
       properties: { priceMinor: { type: integer, minimum: 1 }, currency: { type: string } }
+    ActDiscover:
+      type: object
+      additionalProperties: false
+      required: [speciesId, isNew, isFirst, rank, surveyId, premiumBp]
+      properties:
+        speciesId: { type: string }
+        isNew: { type: boolean }
+        isFirst: { type: boolean, description: "First discoverer: may name the species" }
+        rank: { type: integer, minimum: 0, description: "Finder rank of the species; 0 on a re-find" }
+        surveyId: { type: string }
+        premiumBp: { type: integer, minimum: 0 }
+    ActNameSpecies:
+      type: object
+      additionalProperties: false
+      required: [nameId, status, display]
+      properties:
+        nameId: { type: string }
+        status: { type: string, enum: [approved, pending] }
+        display: { type: string }
+    ActReport:
+      type: object
+      additionalProperties: false
+      required: [ok]
+      properties: { ok: { const: true } }
+    Ok:
+      type: object
+      additionalProperties: false
+      required: [ok]
+      properties: { ok: { const: true } }
+    ModReason: { type: string, enum: [ok, profanity, real_person, brand, politics_religion, sexual, drugs_gambling, impersonation, unsuitable] }
+    ModDecision:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [nameId, decision, reason]
+          properties:
+            nameId: { type: string, maxLength: 64 }
+            decision: { type: string, enum: [approve, reject] }
+            reason: { $ref: "#/components/schemas/ModReason" }
+        - type: object
+          additionalProperties: false
+          required: [speciesId, decision, reason]
+          properties:
+            speciesId: { type: string, maxLength: 64 }
+            decision: { const: dismiss }
+            reason: { $ref: "#/components/schemas/ModReason" }
+    ModQueue:
+      type: object
+      additionalProperties: false
+      required: [names, plates]
+      properties:
+        names:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [nameId, speciesId, kind, text, status, reports, createdAt]
+            properties:
+              nameId: { type: string }
+              speciesId: { type: string }
+              kind: { type: string, enum: [guided, free] }
+              text: { type: string, description: "Player text: data only, never pasted into an AI tool" }
+              status: { type: string, enum: [pending, approved, hidden] }
+              reports: { type: integer, minimum: 0 }
+              createdAt: { type: integer }
+        plates:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [speciesId, reports]
+            properties: { speciesId: { type: string }, reports: { type: integer, minimum: 1 } }
     ErrorCode:
       type: string
       enum: [unauthorized, auth_unavailable, misconfigured, RATE_LIMITED, not_found, internal, INVALID_REQUEST, PAYLOAD_TOO_LARGE, IDEMPOTENCY_CONFLICT, RETRY, FEEDS_UNAVAILABLE,
              CITY_NOT_SET, RELOCATION_COOLDOWN, DRAW_ALREADY_CLAIMED, INSUFFICIENT_FUNDS, CRAFT_QUEUE_FULL, CRAFT_NOT_READY, UNKNOWN_CRAFT,
-             NO_FLASK, NOTHING_TO_PROTECT, SURVEY_NOT_FOUND, SURVEY_ALREADY_SOLD, DAILY_SALE_CAP, PATRON_BUDGET_EXHAUSTED]
+             NO_FLASK, NOTHING_TO_PROTECT, SURVEY_NOT_FOUND, SURVEY_ALREADY_SOLD, DAILY_SALE_CAP, PATRON_BUDGET_EXHAUSTED,
+             DISCOVERY_DONE_TODAY, DISCOVERY_UNAVAILABLE, NAMING_PAUSED, UNKNOWN_SPECIES, NOT_FIRST_DISCOVERER, NAME_LOCKED, TERMS_REQUIRED,
+             NAME_INVALID, NAME_BLOCKED, NAME_TAKEN, UNKNOWN_NAME, ALREADY_REPORTED, CANNOT_REPORT_OWN, NAME_DECIDED, FORBIDDEN]
     Error:
       type: object
       additionalProperties: false

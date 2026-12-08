@@ -168,7 +168,9 @@
   "surveys": [
     {
       "id": "55d73f53-293c-4061-87e2-00fca2af0816",
-      "category": "botanical"
+      "category": "botanical",
+      "speciesId": "breathing-fan-lichen",
+      "premiumBp": 5000
     }
   ],
   "patrons": [
@@ -194,5 +196,211 @@
       },
       "salesLeftToday": 15
     }
-  ]
+  ],
+  "discovery": {
+    "availableToday": false,
+    "today": {
+      "speciesId": "breathing-fan-lichen",
+      "isNew": true,
+      "isFirst": true,
+      "surveyId": "55d73f53-293c-4061-87e2-00fca2af0816"
+    }
+  },
+  "atlas": [
+    {
+      "id": "aurora-veil-medusa",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "bellhusk-seed",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "breathing-fan-lichen",
+      "found": true,
+      "finders": 1,
+      "name": "Lumenara solgun",
+      "nameState": "fallback",
+      "credit": "me",
+      "handle": null,
+      "firstDay": "2026-12-07",
+      "myDay": "2026-12-07",
+      "canName": true
+    },
+    {
+      "id": "cascade-glass-reed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "comet-tail-seed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "condenser-reed",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "constellation-moth",
+      "found": true,
+      "finders": 3,
+      "name": "Nebulia sisgezer",
+      "nameState": "approved",
+      "credit": "handle",
+      "handle": "Kâşif 3F9A",
+      "firstDay": "2026-12-05",
+      "myDay": "2026-12-06",
+      "canName": false
+    },
+    {
+      "id": "contour-dew-moth",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "cupbell-reed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "drip-fringe-lichen",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "fog-choir-bell",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "fog-thistle-seed",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "fog-veil-drifter",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "frost-flute-reed",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "frostlace-moth",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "hearth-lantern",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "lattice-lantern",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "leaf-shelter-lantern",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "mirror-dust-moth",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "night-plume-seed",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "path-spore-lantern",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "patter-moth",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "pearl-ring-lichen",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "puddle-mirror-lichen",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "rain-kite-seed",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "raindrum-medusa",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "rainwell-lantern",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "splashcup-seed",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "star-salt-lichen",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "star-salt-medusa",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "star-tip-reed",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "stormvein-moth",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "stream-ribbon-medusa",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "tideflat-chain-lantern",
+      "found": false,
+      "finders": 1
+    },
+    {
+      "id": "turning-lichen",
+      "found": false,
+      "finders": 2
+    },
+    {
+      "id": "whisper-reed",
+      "found": false,
+      "finders": 0
+    }
+  ],
+  "moderator": false
 }

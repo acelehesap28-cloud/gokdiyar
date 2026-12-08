@@ -45,7 +45,7 @@ export class EconomyDO extends DurableObject<Env> {
 
   /** RPC: the player's state for the app. */
   async sync(uid: string, now: number = Date.now()) {
-    return this.game.sync(uid, now);
+    return this.game.sync(uid, now, { moderator: isModerator(this.env, uid), atlasSalt: this.env.ATLAS_SALT });
   }
 
   /** RPC: delete the player's account (in-app). */
