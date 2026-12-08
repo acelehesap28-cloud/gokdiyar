@@ -25,6 +25,14 @@ export class FakeFeeds implements FeedsSource {
     if (this.down) throw new Error("feeds down");
     return (this.hoursByCity.get(city) ?? []).filter((h) => h.start >= from && h.start < to).sort((a, b) => a.start - b.start);
   }
+  forecastByCity = new Map<CityId, WeatherHour[]>();
+  setForecast(city: CityId, from: number, types: WeatherType[]) {
+    this.forecastByCity.set(city, types.map((type, i) => ({ start: hourOf(from) + i * H, type })));
+  }
+  async forecast(city: CityId, now: number) {
+    if (this.down) throw new Error("feeds down");
+    return (this.forecastByCity.get(city) ?? []).filter((h) => h.start >= hourOf(now));
+  }
   async currentType(city: CityId, now: number) {
     if (this.down) throw new Error("feeds down");
     return (this.hoursByCity.get(city) ?? []).find((h) => h.start === hourOf(now))?.type ?? null;

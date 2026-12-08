@@ -23,7 +23,8 @@ class City {
 }
 
 class PlayerView {
-  const PlayerView({this.city, this.packingUntil, this.relocationAvailableAt, this.accountCode});
+  const PlayerView({this.city, this.packingUntil, this.relocationAvailableAt, this.accountCode, this.dayOnPlanet});
+  final int? dayOnPlanet;
   final String? city;
   final int? packingUntil;
   final int? relocationAvailableAt;
@@ -33,6 +34,7 @@ class PlayerView {
         packingUntil: _intOrNull(j['packingUntil']),
         relocationAvailableAt: _intOrNull(j['relocationAvailableAt']),
         accountCode: j['accountCode'] as String?,
+        dayOnPlanet: _intOrNull(j['dayOnPlanet']),
       );
 }
 
@@ -99,6 +101,14 @@ class PatronQuote {
       );
 }
 
+/// This local day's harvest and whether the Steady Draw was taken (for letters).
+class Today {
+  const Today(this.harvested, this.drew);
+  final List<Grant> harvested;
+  final bool drew;
+  factory Today.fromJson(Json? j) => j == null ? const Today([], false) : Today(_list(j['harvested'], Grant.fromJson), j['drew'] as bool? ?? false);
+}
+
 class SyncState {
   const SyncState({
     required this.serverTime,
@@ -113,7 +123,13 @@ class SyncState {
     required this.crafts,
     required this.surveys,
     required this.patrons,
+    this.forecast = const [],
+    this.today = const Today([], false),
   });
+
+  /// Next classified forecast hours (type per hour start).
+  final List<SkyWindow> forecast;
+  final Today today;
 
   final int serverTime;
   final String attribution;
@@ -141,5 +157,7 @@ class SyncState {
         crafts: _list(j['crafts'], Craft.fromJson),
         surveys: _list(j['surveys'], Survey.fromJson),
         patrons: _list(j['patrons'], PatronQuote.fromJson),
+        forecast: [for (final h in (j['forecast'] as List? ?? const [])) SkyWindow((h as Json)['type'] as String, _int(h['start']), _int(h['start']) + 3600000)],
+        today: Today.fromJson(j['today'] as Json?),
       );
 }

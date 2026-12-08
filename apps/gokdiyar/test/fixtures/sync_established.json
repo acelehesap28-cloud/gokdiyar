@@ -59,7 +59,46 @@
     "city": "ist",
     "packingUntil": null,
     "relocationAvailableAt": 1799146800000,
-    "accountCode": "302bb19e79863f7e"
+    "accountCode": "518432a1d98636de",
+    "dayOnPlanet": 2
+  },
+  "forecast": [
+    {
+      "start": 1796637600000,
+      "type": "fog"
+    },
+    {
+      "start": 1796641200000,
+      "type": "fog"
+    },
+    {
+      "start": 1796644800000,
+      "type": "rain"
+    },
+    {
+      "start": 1796648400000,
+      "type": "rain"
+    },
+    {
+      "start": 1796652000000,
+      "type": "none"
+    },
+    {
+      "start": 1796655600000,
+      "type": "none"
+    },
+    {
+      "start": 1796659200000,
+      "type": "clear_night"
+    },
+    {
+      "start": 1796662800000,
+      "type": "clear_night"
+    }
+  ],
+  "today": {
+    "harvested": [],
+    "drew": false
   },
   "balances": {
     "fog_silver": 2000,
@@ -127,7 +166,7 @@
   "crafts": [],
   "surveys": [
     {
-      "id": "70b16af7-ee8f-4232-b20c-dc1341b7306b",
+      "id": "55d73f53-293c-4061-87e2-00fca2af0816",
       "category": "botanical"
     }
   ],

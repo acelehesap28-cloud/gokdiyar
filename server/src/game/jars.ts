@@ -7,6 +7,7 @@ import { GAME, MATERIAL_OF } from "./config";
 import type { Ctx } from "./game";
 import type { PlayerRow } from "./player";
 import { detectWindows, HOUR_MS, type WeatherHour } from "./windows";
+import { localDay } from "./localday";
 import { hourYieldMilli } from "./yield";
 
 export const JAR_SCHEMA: readonly string[] = [
@@ -15,6 +16,7 @@ export const JAR_SCHEMA: readonly string[] = [
      id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, acquired_at INTEGER NOT NULL, amount INTEGER NOT NULL CHECK (amount >= 0),
      protected_until INTEGER NOT NULL DEFAULT 0, decayed_through INTEGER NOT NULL DEFAULT 0)`,
   `CREATE INDEX IF NOT EXISTS fog_lot_uid ON fog_lot (uid, acquired_at)`,
+  `CREATE TABLE IF NOT EXISTS harvest_log (uid TEXT NOT NULL, day TEXT NOT NULL, asset TEXT NOT NULL, amount INTEGER NOT NULL, PRIMARY KEY (uid, day, asset))`,
 ];
 
 export type Witness = { hour: number; type: WeatherType };
@@ -76,6 +78,14 @@ export function claimJars(ctx: Ctx, p: PlayerRow): Pending {
   const res = ctx.book.mint(ctx.pid, pend.grants, "harvest", `jar:${ctx.pid}:${pend.to}`, "jar_claim", { from: pend.from, to: pend.to });
   if (!res?.applied) return { ...pend, grants: [] };
   ctx.sql.exec("UPDATE player SET last_claim_hour = ? WHERE uid = ?", pend.to, ctx.uid);
+  // Letters and the Campfire recap read "today's harvest" (local day of the camp city).
+  const day = localDay(cityById(p.city).tz, ctx.now);
+  for (const g of pend.grants) {
+    ctx.sql.exec(
+      "INSERT INTO harvest_log (uid, day, asset, amount) VALUES (?, ?, ?, ?) ON CONFLICT(uid, day, asset) DO UPDATE SET amount = amount + excluded.amount",
+      ctx.uid, day, g.asset, g.amount,
+    );
+  }
   addFogLot(ctx.sql, ctx.uid, pend.grants.find((g) => g.asset === "fog_silver")?.amount ?? 0, ctx.now);
   return pend;
 }

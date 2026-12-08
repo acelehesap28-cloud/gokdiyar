@@ -124,10 +124,11 @@ components:
         packingUntil: { type: [integer, "null"] }
         relocationAvailableAt: { type: [integer, "null"] }
         accountCode: { type: [string, "null"], pattern: "^[0-9a-f]{16}$", description: "Typed on the web deletion page" }
+        dayOnPlanet: { type: [integer, "null"], description: "Local days since the account started (1 = first day); sync only" }
     SyncResponse:
       type: object
       additionalProperties: false
-      required: [serverTime, attribution, cities, player, balances, jars, draw, weather, fog, crafts, surveys, patrons]
+      required: [serverTime, attribution, cities, player, forecast, today, balances, jars, draw, weather, fog, crafts, surveys, patrons]
       properties:
         serverTime: { type: integer, description: "Server clock, epoch ms" }
         attribution: { type: string, const: "Data from MET Norway" }
@@ -139,6 +140,21 @@ components:
             required: [id, name]
             properties: { id: { $ref: "#/components/schemas/CityId" }, name: { type: string } }
         player: { $ref: "#/components/schemas/PlayerView" }
+        forecast:
+          type: array
+          description: Next classified forecast hours of the camp city (for letters)
+          items:
+            type: object
+            additionalProperties: false
+            required: [start, type]
+            properties: { start: { type: integer }, type: { $ref: "#/components/schemas/WeatherType" } }
+        today:
+          type: object
+          additionalProperties: false
+          required: [harvested, drew]
+          properties:
+            harvested: { type: array, items: { $ref: "#/components/schemas/Grant" } }
+            drew: { type: boolean }
         balances:
           type: object
           description: "Player balances by asset id (integers; in-game units, no cash value)"

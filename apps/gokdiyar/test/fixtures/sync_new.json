@@ -59,7 +59,13 @@
     "city": null,
     "packingUntil": null,
     "relocationAvailableAt": null,
-    "accountCode": null
+    "accountCode": null,
+    "dayOnPlanet": null
+  },
+  "forecast": [],
+  "today": {
+    "harvested": [],
+    "drew": false
   },
   "balances": {},
   "jars": null,
