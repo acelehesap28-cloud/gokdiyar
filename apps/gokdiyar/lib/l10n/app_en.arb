@@ -118,5 +118,33 @@
   "deleteFailed": "The camp server couldn't be reached, so nothing was deleted. Try again when you're online.",
   "privacyCrashOptIn": "Also send anonymous crash reports (helps us fix bugs; off unless you tick this)",
   "settingsCrashReports": "Send anonymous crash reports",
-  "retry": "Try again"
+  "retry": "Try again",
+  "letterFromSelin": "A letter from Selin",
+  "letterArchive": "Letters",
+  "campfireTitle": "Campfire",
+  "campfireSkyTitle": "Today's sky",
+  "campfireGatheredTitle": "Gathered today",
+  "campfireNothing": "Nothing in the jars today; the sky rested.",
+  "campfireFromSelin": "Selin",
+  "campfireTomorrowTitle": "Tomorrow",
+  "campfireFromLin": "Lin's note",
+  "weatherFog": "fog",
+  "weatherRain": "rain",
+  "weatherClearNight": "a clear night",
+  "weatherHeat": "heat",
+  "weatherFrost": "frost",
+  "weatherWind": "wind",
+  "weatherNone": "a quiet sky",
+  "weatherUnknown": "no forecast",
+  "skyHours": "{hours} h of {weather}",
+  "@skyHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "weather": {
+        "type": "String"
+      }
+    }
+  }
 }
