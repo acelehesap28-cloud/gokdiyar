@@ -69,7 +69,7 @@ const err = (status: number, error: string): ActResult => ({ status, body: { err
  * switch): not stored under the idempotency key, so a retry with the same key can succeed later.
  * Day-scoped refusals (DISCOVERY_DONE_TODAY, DRAW_ALREADY_CLAIMED, …) stay stored.
  */
-const TRANSIENT: ReadonlySet<string> = new Set(["DISCOVERY_UNAVAILABLE", "CRAFT_NOT_READY", "NAMING_PAUSED"]);
+const TRANSIENT: ReadonlySet<string> = new Set(["DISCOVERY_UNAVAILABLE", "CRAFT_NOT_READY", "NAMING_PAUSED", "RELOCATION_COOLDOWN"]);
 
 export class Game {
   readonly book: Book;
