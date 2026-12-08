@@ -122,7 +122,7 @@ class _ModScreenState extends ConsumerState<ModScreen> {
             Row(children: [
               FilledButton(
                 key: Key('mod-approve-${n.nameId}'),
-                onPressed: _busy ? null : () => _decide({'nameId': n.nameId, 'decision': 'approve', 'reason': reason}),
+                onPressed: _busy ? null : () => _decide({'nameId': n.nameId, 'decision': 'approve', 'reason': 'ok'}),
                 child: Text(l.modApprove),
               ),
               const SizedBox(width: 10),

@@ -44,8 +44,12 @@ class SpeciesPage extends ConsumerWidget {
     if (yes != true || !context.mounted) return;
     await ref.read(gameProvider.notifier).act({'type': 'report', 'target': target, 'speciesId': speciesId});
     if (!context.mounted) return;
-    final refusal = ref.read(gameProvider).lastRefusal;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(refusal == null ? l.reportThanks : refusalText(l, refusal))));
+    final view = ref.read(gameProvider);
+    final refusal = view.lastRefusal;
+    final waiting = view.offline ||
+        ref.read(gameProvider.notifier).queued((b) => b['type'] == 'report' && b['target'] == target && b['speciesId'] == speciesId);
+    final msg = refusal != null ? refusalText(l, refusal) : (waiting ? l.reportQueued : l.reportThanks);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 
   @override
@@ -130,8 +134,8 @@ class SpeciesPage extends ConsumerWidget {
               ),
             const SizedBox(height: 24),
             Wrap(spacing: 4, children: [
-              // Only an approved name can be reported, and only a painted plate.
-              if (e.nameState == 'approved')
+              // Only someone else's approved name can be reported, and only a painted plate.
+              if (e.nameState == 'approved' && e.credit != 'me')
                 TextButton.icon(
                   key: const Key('report-name'),
                   style: TextButton.styleFrom(foregroundColor: muted),

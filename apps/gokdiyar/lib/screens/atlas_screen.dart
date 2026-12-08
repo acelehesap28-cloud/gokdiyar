@@ -41,6 +41,11 @@ class AtlasScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(l.atlasIntro, style: TextStyle(fontFamily: 'Fraunces', fontStyle: FontStyle.italic, fontSize: 15, height: 1.35, color: ink.withValues(alpha: 0.75))),
+          if (atlas.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 28),
+              child: Text(l.atlasEmpty, key: const Key('atlas-empty'), textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'Caveat', fontSize: 24, color: ink)),
+            ),
           for (final w in order)
             if (groups[w]!.isNotEmpty) ...[
               const SizedBox(height: 22),

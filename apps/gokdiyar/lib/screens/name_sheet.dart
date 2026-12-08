@@ -45,6 +45,10 @@ class _NameSheetState extends ConsumerState<NameSheet> {
   void initState() {
     super.initState();
     _text.addListener(() => setState(() {}));
+    // A catalog that failed to load gets one more try when the sheet opens.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && ref.read(speciesCatalogProvider).hasError) ref.invalidate(speciesCatalogProvider);
+    });
   }
 
   @override
@@ -81,7 +85,8 @@ class _NameSheetState extends ConsumerState<NameSheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
-    final catalog = ref.watch(speciesCatalogProvider).value;
+    final catalogState = ref.watch(speciesCatalogProvider);
+    final catalog = catalogState.value;
     final info = catalog?.byId(widget.speciesId);
     final entry = ref.watch(gameProvider).state?.atlasEntry(widget.speciesId);
 
@@ -106,8 +111,9 @@ class _NameSheetState extends ConsumerState<NameSheet> {
     final Widget body;
     if (_phase == _Phase.done) {
       final pending = entry?.nameState == 'pending_mine';
-      final offline = ref.watch(gameProvider).offline;
-      final msg = offline ? l.nameQueued : (pending ? l.namePending : l.nameApproved(entry?.name ?? ''));
+      final waiting = ref.watch(gameProvider).offline ||
+          ref.read(gameProvider.notifier).queued((b) => b['type'] == 'name_species' && b['speciesId'] == widget.speciesId);
+      final msg = waiting ? l.nameQueued : (pending ? l.namePending : l.nameApproved(entry?.name ?? ''));
       body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const SizedBox(height: 12),
         Text(msg, key: const Key('name-result'), textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'Fraunces', fontSize: 19, height: 1.35, color: ink)),
@@ -138,6 +144,11 @@ class _NameSheetState extends ConsumerState<NameSheet> {
         const SizedBox(height: 14),
         if (!_free) ...[
           Text(l.nameGuidedHelp, style: TextStyle(color: ink.withValues(alpha: 0.75))),
+          if (guided.isEmpty && !catalogState.isLoading)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Text(l.nameCatalogMissing, key: const Key('name-catalog-missing'), style: const TextStyle(color: ink)),
+            ),
           const SizedBox(height: 10),
           Wrap(spacing: 8, runSpacing: 8, children: [
             for (var i = 0; i < guided.length; i++)

@@ -129,12 +129,16 @@ class _DiscoveryCard extends ConsumerWidget {
         'clear_night' => l.discoveryStirNight,
         _ => l.discoveryStir,
       };
+      // A discover already waiting for the connection is never queued twice.
+      final waiting = ref.read(gameProvider.notifier).queued((b) => b['type'] == 'discover');
       return _Card(key: const Key('discovery-card'), title: l.discoveryTitle, children: [
         Text(stir, style: white),
+        if (waiting) Padding(padding: const EdgeInsets.only(top: 6), child: Text(l.discoveryQueued, key: const Key('discover-queued'), style: soft)),
         _ActButton(
           key: const Key('discover'),
           label: l.discoveryLook,
           body: const {'type': 'discover'},
+          enabled: !waiting,
           // The find opens as its own calm moment: the plate develops out of the fog.
           onDone: (context, ref) {
             final found = ref.read(gameProvider).state?.discovery?.today;

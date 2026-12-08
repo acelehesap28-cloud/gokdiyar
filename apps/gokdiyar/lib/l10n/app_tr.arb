@@ -217,7 +217,7 @@
       }
     }
   },
-  "nameQueued": "Adın kaydedildi; bağlantı gelince gönderilecek.",
+  "nameQueued": "Adın kaydedildi; bağlantı gelince iletilecek.",
   "nameDone": "Tamam",
   "nameBlockedHint": "Bu ad kullanılamıyor. Başka bir ad dene.",
   "modTitle": "Moderasyon",
@@ -251,5 +251,9 @@
   "modReasonSexual": "Cinsellik",
   "modReasonDrugsGambling": "Uyuşturucu ya da kumar",
   "modReasonImpersonation": "Başkasının yerine geçme",
-  "modReasonUnsuitable": "Oyuna uymuyor"
+  "modReasonUnsuitable": "Oyuna uymuyor",
+  "discoveryQueued": "Bağlantı gelince bakacağız.",
+  "nameCatalogMissing": "Ad seçenekleri şu an yüklenemedi; biraz sonra yeniden dene.",
+  "atlasEmpty": "Atlas bağlantı gelince dolacak.",
+  "reportQueued": "Bağlantı gelince gönderilecek."
 }

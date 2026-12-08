@@ -80,17 +80,24 @@ class _LivingPlateState extends ConsumerState<LivingPlate> with TickerProviderSt
   Future<void> _load() async {
     try {
       final program = await ref.read(plateProgramProvider)();
-      final images = await Future.wait([_decode(widget.plateAsset), _decode(widget.maskAsset)]);
+      // One at a time, so a decoded plate is freed when the mask then fails.
+      final plate = await _decode(widget.plateAsset);
+      final ui.Image mask;
+      try {
+        mask = await _decode(widget.maskAsset);
+      } catch (_) {
+        plate.dispose();
+        rethrow;
+      }
       if (!mounted) {
-        for (final i in images) {
-          i.dispose();
-        }
+        plate.dispose();
+        mask.dispose();
         return;
       }
       setState(() {
         _shader = program.fragmentShader();
-        _plate = images[0];
-        _mask = images[1];
+        _plate = plate;
+        _mask = mask;
       });
     } catch (e) {
       debugPrint('LivingPlate: still image instead of the shader: $e');

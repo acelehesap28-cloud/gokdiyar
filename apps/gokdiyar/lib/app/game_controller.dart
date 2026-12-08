@@ -49,6 +49,9 @@ class GameController extends Notifier<GameView> {
     }
   }
 
+  /// Whether an intent matching [test] is still waiting in the queue.
+  bool queued(bool Function(Map<String, dynamic> body) test) => ref.read(queueProvider).pending.any((i) => test(i.body));
+
   /// Queues one intent (with its idempotency key) and tries to deliver it now.
   Future<void> act(Map<String, dynamic> body) async {
     await ref.read(queueProvider).enqueue(body);
