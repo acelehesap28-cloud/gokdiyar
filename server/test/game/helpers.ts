@@ -45,6 +45,8 @@ export type EconomyRpc = {
   sync(uid: string, now?: number): Promise<Record<string, any>>; // eslint-disable-line @typescript-eslint/no-explicit-any
   deleteAccount(uid: string, now?: number): Promise<void>;
   deleteByCode(code: string, now?: number): Promise<void>;
+  modQueue(uid: string, now?: number): Promise<ActResult>;
+  modDecide(uid: string, body: unknown, now?: number): Promise<ActResult>;
 };
 
 /** A fresh EconomyDO whose weather comes from `feeds`. */

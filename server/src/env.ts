@@ -11,6 +11,10 @@ export interface Env {
   /** Workers rate-limit bindings (free). Optional so local tools run without them. */
   RL_API?: RateLimit;
   RL_WEB?: RateLimit;
+  /** Secret: comma-separated Firebase uids allowed to moderate. Empty or missing = nobody (fails closed). */
+  ADMIN_UIDS?: string;
+  /** Secret: HMAC key for the public finder handle in the Atlas. */
+  ATLAS_SALT?: string;
   /** "dev" enables debug routes. */
   ENV?: string;
 }

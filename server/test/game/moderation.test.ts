@@ -1,0 +1,133 @@
+import { runInDurableObject } from "cloudflare:test";
+import { describe, expect, it } from "vitest";
+import type { EconomyDO } from "../../src/economy/economy-do";
+import type { ActResult } from "../../src/game/actions";
+import { isModerator } from "../../src/game/moderation";
+import { displayName } from "../../src/game/naming";
+import { CATALOG, speciesById } from "../../src/game/species";
+import { fallbackName } from "../../src/names/guided";
+import { DAY, H, T0, freshEconomy, key, withCatalog, type EconomyRpc } from "./helpers";
+
+const S1 = CATALOG.filter((s) => s.rarity === "common")[0]!.id;
+const ADMIN = "uid-admin";
+const AT = T0 + 3 * DAY;
+type Queue = { names: { nameId: string; speciesId: string; kind: string; text: string; status: string; reports: number; createdAt: number }[]; plates: { speciesId: string; reports: number }[] };
+
+async function camp() {
+  const e = await freshEconomy();
+  await withCatalog(e.stub, [S1]);
+  for (const u of ["A", "B", "C", "D", "E"]) await e.rpc.act(u, key(), { type: "set_city", city: "ist" }, T0 - H);
+  for (const u of ["A", "B"]) expect((await e.rpc.act(u, key(), { type: "discover" }, T0)).status).toBe(200);
+  return e;
+}
+
+const propose = async (rpc: EconomyRpc, text: string, at = AT): Promise<ActResult> =>
+  rpc.act("A", key(), { type: "name_species", speciesId: S1, free: { text, acceptTerms: true } }, at);
+
+async function pidOf(stub: Parameters<typeof withCatalog>[0], uid: string): Promise<string> {
+  return runInDurableObject(stub, (_i: EconomyDO, s) => s.storage.sql.exec<{ pid: string }>("SELECT pid FROM pseudonym WHERE uid = ?", uid).one().pid);
+}
+const seenBy = (stub: Parameters<typeof withCatalog>[0], pid: string | null) =>
+  runInDurableObject(stub, (_i: EconomyDO, st) => displayName(st.storage.sql, speciesById(S1)!, pid));
+const logRows = (stub: Parameters<typeof withCatalog>[0]) =>
+  runInDurableObject(stub, (_i: EconomyDO, s) => s.storage.sql.exec<{ name_id: string | null; species_id: string | null; decision: string; reason: string }>("SELECT name_id, species_id, decision, reason FROM moderation_log ORDER BY at, rowid").toArray());
+
+describe("isModerator", () => {
+  it("splits on commas, trims, fails closed", () => {
+    expect(isModerator({ ADMIN_UIDS: " a , uid-admin " }, "uid-admin")).toBe(true);
+    expect(isModerator({ ADMIN_UIDS: "a,b" }, "uid-admin")).toBe(false);
+    expect(isModerator({ ADMIN_UIDS: "" }, "")).toBe(false);
+    expect(isModerator({ ADMIN_UIDS: " , " }, "")).toBe(false);
+    expect(isModerator({}, "uid-admin")).toBe(false);
+  });
+});
+
+describe("moderation", () => {
+  it("a non-moderator is refused by the RPC too", async () => {
+    const { rpc } = await camp();
+    expect(await rpc.modQueue("A", AT)).toEqual({ status: 403, body: { error: "FORBIDDEN" } });
+    expect(await rpc.modDecide("A", { decision: "dismiss", speciesId: S1, reason: "ok" }, AT)).toEqual({ status: 403, body: { error: "FORBIDDEN" } });
+  });
+
+  it("pending free name → queue → approve: everyone sees it", async () => {
+    const { stub, rpc } = await camp();
+    const n = (await propose(rpc, "Gece Feneri")).body as { nameId: string };
+    const q = (await rpc.modQueue(ADMIN, AT + H)).body as Queue;
+    expect(q.names).toEqual([{ nameId: n.nameId, speciesId: S1, kind: "free", text: "Gece Feneri", status: "pending", reports: 0, createdAt: AT }]);
+    expect(await rpc.modDecide(ADMIN, { nameId: n.nameId, decision: "approve", reason: "ok" }, AT + H)).toEqual({ status: 200, body: { ok: true } });
+    expect(await seenBy(stub, await pidOf(stub, "B"))).toEqual({ name: "Gece Feneri", state: "approved" });
+    expect(await seenBy(stub, null)).toEqual({ name: "Gece Feneri", state: "approved" });
+    expect(((await rpc.modQueue(ADMIN, AT + H)).body as Queue).names).toEqual([]);
+  });
+
+  it("reject → fallback for everyone, a reasoned log row, one more proposal, then NAME_LOCKED", async () => {
+    const { stub, rpc } = await camp();
+    const n = (await propose(rpc, "Gece Feneri")).body as { nameId: string };
+    expect((await rpc.modDecide(ADMIN, { nameId: n.nameId, decision: "reject", reason: "profanity" }, AT + H)).status).toBe(200);
+    const fb = fallbackName(speciesById(S1)!);
+    expect(await seenBy(stub, await pidOf(stub, "B"))).toEqual({ name: fb, state: "fallback" });
+    expect((await seenBy(stub, await pidOf(stub, "A"))).name).toBe(fb);
+    expect(await logRows(stub)).toEqual([{ name_id: n.nameId, species_id: S1, decision: "reject", reason: "profanity" }]);
+    const second = await propose(rpc, "Sis Kandili", AT + 2 * H);
+    expect(second.status).toBe(200);
+    const id2 = (second.body as { nameId: string }).nameId;
+    expect((await rpc.modDecide(ADMIN, { nameId: id2, decision: "reject", reason: "brand" }, AT + 3 * H)).status).toBe(200);
+    expect(await propose(rpc, "Yağmur Feneri", AT + 4 * H)).toEqual({ status: 409, body: { error: "NAME_LOCKED" } });
+  });
+
+  it("a hidden name is queued; approve makes it visible again and old reports no longer count", async () => {
+    const { stub, rpc } = await camp();
+    const n = (await propose(rpc, "Gece Feneri")).body as { nameId: string };
+    for (const u of ["B", "C", "D"]) expect((await rpc.act(u, key(), { type: "report", target: "name", id: n.nameId }, AT + H)).status).toBe(200);
+    const q = (await rpc.modQueue(ADMIN, AT + H)).body as Queue;
+    expect(q.names.map((x) => [x.status, x.reports])).toEqual([["hidden", 3]]);
+    expect((await rpc.modDecide(ADMIN, { nameId: n.nameId, decision: "approve", reason: "ok" }, AT + 2 * H)).status).toBe(200);
+    expect(await seenBy(stub, null)).toEqual({ name: "Gece Feneri", state: "approved" });
+    expect(((await rpc.modQueue(ADMIN, AT + 2 * H)).body as Queue).names).toEqual([]);
+    expect((await rpc.act("E", key(), { type: "report", target: "name", id: n.nameId }, AT + 3 * H)).status).toBe(200);
+    expect(await seenBy(stub, null)).toEqual({ name: "Gece Feneri", state: "approved" });
+  });
+
+  it("an approved name with new reports is queued; plate reports are queued and dismissed", async () => {
+    const { stub, rpc } = await camp();
+    const g = (await rpc.act("A", key(), { type: "name_species", speciesId: S1, guided: { epithet: 1 } }, AT)).body as { nameId: string };
+    expect((await rpc.act("B", key(), { type: "report", target: "name", id: g.nameId }, AT + H)).status).toBe(200);
+    expect((await rpc.act("C", key(), { type: "report", target: "plate", id: S1 }, AT + H)).status).toBe(200);
+    const q = (await rpc.modQueue(ADMIN, AT + H)).body as Queue;
+    expect(q.names.map((x) => [x.nameId, x.status, x.kind, x.reports])).toEqual([[g.nameId, "approved", "guided", 1]]);
+    expect(q.plates).toEqual([{ speciesId: S1, reports: 1 }]);
+    expect((await rpc.modDecide(ADMIN, { speciesId: S1, decision: "dismiss", reason: "ok" }, AT + 2 * H)).status).toBe(200);
+    expect(((await rpc.modQueue(ADMIN, AT + 2 * H)).body as Queue).plates).toEqual([]);
+    expect((await logRows(stub)).map((r) => r.decision)).toEqual(["dismiss"]);
+  });
+
+  it("repeating a decision is a no-op: same result, log count unchanged", async () => {
+    const { stub, rpc } = await camp();
+    const n = (await propose(rpc, "Gece Feneri")).body as { nameId: string };
+    const d = { nameId: n.nameId, decision: "approve", reason: "ok" };
+    const first = await rpc.modDecide(ADMIN, d, AT + H);
+    expect(await rpc.modDecide(ADMIN, d, AT + 2 * H)).toEqual(first);
+    expect(await logRows(stub)).toHaveLength(1);
+    const rej = { nameId: n.nameId, decision: "reject", reason: "sexual" };
+    expect((await rpc.modDecide(ADMIN, rej, AT + 3 * H)).status).toBe(200);
+    expect((await rpc.modDecide(ADMIN, rej, AT + 4 * H)).status).toBe(200);
+    expect(await logRows(stub)).toHaveLength(2);
+    expect(await rpc.modDecide(ADMIN, { ...d }, AT + 5 * H)).toEqual({ status: 409, body: { error: "NAME_DECIDED" } });
+    expect((await rpc.modDecide(ADMIN, { speciesId: S1, decision: "dismiss", reason: "ok" }, AT + 5 * H)).status).toBe(200);
+    expect(await logRows(stub)).toHaveLength(2);
+  });
+
+  it("bad bodies and unknown targets", async () => {
+    const { rpc } = await camp();
+    for (const b of [
+      {},
+      { nameId: "x", decision: "approve", reason: "nope" },
+      { nameId: "x", decision: "dismiss", reason: "ok" },
+      { speciesId: S1, decision: "approve", reason: "ok" },
+      { nameId: "x", speciesId: S1, decision: "reject", reason: "ok" },
+      { nameId: "x", decision: "approve", reason: "ok", extra: 1 },
+    ]) expect(await rpc.modDecide(ADMIN, b, AT), JSON.stringify(b)).toEqual({ status: 400, body: { error: "INVALID_REQUEST" } });
+    expect(await rpc.modDecide(ADMIN, { nameId: "nope", decision: "approve", reason: "ok" }, AT)).toEqual({ status: 404, body: { error: "UNKNOWN_NAME" } });
+    expect(await rpc.modDecide(ADMIN, { speciesId: "nope", decision: "dismiss", reason: "ok" }, AT)).toEqual({ status: 404, body: { error: "UNKNOWN_SPECIES" } });
+  });
+});

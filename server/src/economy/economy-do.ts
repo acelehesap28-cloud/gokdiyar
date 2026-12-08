@@ -3,6 +3,7 @@ import type { Env } from "../env";
 import type { ActResult } from "../game/actions";
 import { feedsFromEnv, type FeedsSource } from "../game/feeds-source";
 import { Game } from "../game/game";
+import { isModerator } from "../game/moderation";
 import { Ledger, LedgerError, type LedgerErrorCode, type TransferRequest } from "./ledger";
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -55,6 +56,18 @@ export class EconomyDO extends DurableObject<Env> {
   /** RPC: delete by the account code shown in Settings (web page). */
   async deleteByCode(code: string, now: number = Date.now()): Promise<void> {
     this.game.deleteByCode(code, now);
+  }
+
+  /** RPC: the founder's moderation queue. Refused unless `uid` is in ADMIN_UIDS. */
+  async modQueue(uid: string, now: number = Date.now()): Promise<ActResult> {
+    if (!isModerator(this.env, uid)) return { status: 403, body: { error: "FORBIDDEN" } };
+    return this.game.modQueue(now);
+  }
+
+  /** RPC: one founder decision. Refused unless `uid` is in ADMIN_UIDS. */
+  async modDecide(uid: string, body: unknown, now: number = Date.now()): Promise<ActResult> {
+    if (!isModerator(this.env, uid)) return { status: 403, body: { error: "FORBIDDEN" } };
+    return this.game.modDecide(body, now);
   }
 
   /** Tests only: the species treated as approved. */

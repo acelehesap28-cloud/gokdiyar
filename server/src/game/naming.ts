@@ -103,7 +103,7 @@ export function reportTarget(
 
   if (name) {
     const inWindow = name.status === "pending" || (name.approved_at !== null && ctx.now - Number(name.approved_at) <= naming.reportWindowH * HOUR);
-    const n = Number(ctx.sql.exec<{ n: number }>("SELECT COUNT(DISTINCT reporter_pid) AS n FROM report WHERE target_type = 'name' AND target_id = ?", id).one().n);
+    const n = Number(ctx.sql.exec<{ n: number }>("SELECT COUNT(DISTINCT reporter_pid) AS n FROM report WHERE target_type = 'name' AND target_id = ? AND reviewed = 0", id).one().n);
     if (inWindow && n >= naming.hideAtReports) ctx.sql.exec("UPDATE species_name SET status = 'hidden' WHERE id = ?", id);
   }
   return { ok: true };

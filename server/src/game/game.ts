@@ -18,6 +18,7 @@ import { patronsView, sellSurvey } from "./patrons";
 import { SURVEY_COLUMNS, SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
 import { discover, DISCOVERY_SCHEMA } from "./discovery";
 import { NAMING_SCHEMA, proposeName, reportTarget } from "./naming";
+import { MOD_SCHEMA, ModDecisionSchema, modDecide, modQueue } from "./moderation";
 import { APPROVED, CATALOG, type SpeciesDef } from "./species";
 import { GAME, type GameConfig, type PatronId, type SurveyCategory } from "./config";
 import type { Grant } from "./book";
@@ -69,7 +70,7 @@ export class Game {
     this.book = new Book(ledger);
     this.book.bootstrap();
     storage.transactionSync(() => {
-      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA, ...DISCOVERY_SCHEMA, ...NAMING_SCHEMA]) this.sql.exec(s);
+      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA, ...DISCOVERY_SCHEMA, ...NAMING_SCHEMA, ...MOD_SCHEMA]) this.sql.exec(s);
       for (const [column, ddl] of SURVEY_COLUMNS) addColumnIfMissing(this.sql, "survey", column, ddl);
     });
     this.handlers.set_city = (ctx, a) => {
@@ -116,6 +117,24 @@ export class Game {
   /** Tests only: override naming config fields (e.g. the kill switch). */
   setNamingForTest(patch: Partial<GameConfig["naming"]>): void {
     this.naming = { ...this.naming, ...patch };
+  }
+
+  /** Founder moderation queue (the caller has checked the moderator). */
+  modQueue(now: number): ActResult {
+    return { status: 200, body: modQueue(this.sql, now) };
+  }
+
+  /** One founder decision, atomic. Bad bodies: 400; unknown targets: 404. */
+  modDecide(body: unknown, now: number): ActResult {
+    const d = ModDecisionSchema.safeParse(body);
+    if (!d.success) return err(400, "INVALID_REQUEST");
+    try {
+      return { status: 200, body: this.storage.transactionSync(() => modDecide(this.sql, now, d.data)) };
+    } catch (e) {
+      const biz = business(e);
+      if (!biz) throw e;
+      return biz;
+    }
   }
 
   /** Registers the handler of an action type (later tasks add theirs). */
