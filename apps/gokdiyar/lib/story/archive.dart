@@ -38,7 +38,9 @@ class LetterArchive {
   /// The stored letter, or renders it once (with the persisted memory) and stores both.
   /// Concurrent calls for the same (day, kind) share one write.
   Future<ArchivedLetter> getOrRender(String day, String kind, String Function(Memory memory) render) =>
-      _inFlight.putIfAbsent('$day|$kind', () => _getOrRender(day, kind, render).whenComplete(() => _inFlight.remove('$day|$kind')));
+      _inFlight.putIfAbsent('$day|$kind', () => _getOrRender(day, kind, render).whenComplete(() {
+        _inFlight.remove('$day|$kind'); // block body: returning the removed Future would make it await itself
+      }));$day|$kind')));
 
   Future<ArchivedLetter> _getOrRender(String day, String kind, String Function(Memory memory) render) async {
     final have = find(day, kind);
