@@ -46,13 +46,14 @@ Future<List<Override>> bootstrap() async {
     apiProvider.overrideWithValue(api),
     queueProvider.overrideWithValue(IntentQueue(prefs, api)),
     prefsProvider.overrideWithValue(prefs),
-    crashReportsProvider.overrideWithValue(enableCrashReports),
+    crashReportsProvider.overrideWithValue(setCrashReports),
   ];
 }
 
-/// Turns crash reporting on (after the privacy notice is accepted).
-Future<void> enableCrashReports() async {
+/// Crash reporting follows the player's choice; turning it off also drops unsent reports.
+Future<void> setCrashReports(bool on) async {
   try {
-    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(on);
+    if (!on) await FirebaseCrashlytics.instance.deleteUnsentReports();
   } catch (_) {}
 }

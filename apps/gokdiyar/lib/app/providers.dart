@@ -13,8 +13,10 @@ final queueProvider = Provider<IntentQueue>((ref) => throw UnimplementedError('q
 
 final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('prefsProvider is set at start-up'));
 
-/// Turns crash reporting on; called once the privacy notice is accepted.
-final crashReportsProvider = Provider<Future<void> Function()>((ref) => () async {});
+/// Turns crash reporting on or off (the player's own choice; off by default).
+final crashReportsProvider = Provider<Future<void> Function(bool on)>((ref) => (bool on) async {});
+
+const crashPrefKey = 'crash_reports';
 
 /// Injectable clock (tests move time).
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);

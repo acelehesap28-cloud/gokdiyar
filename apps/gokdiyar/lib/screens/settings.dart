@@ -50,6 +50,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (mounted) setState(() => _note = l.deleteFailed);
       return;
     }
+    await ref.read(crashReportsProvider)(false);
+    ref.read(noticeProvider.notifier).reset();
     ref.invalidate(gameProvider);
     if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
   }
@@ -66,11 +68,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         SwitchListTile(title: Text(l.settingsNotifDawn), value: prefs.getBool(prefDawn) ?? false, onChanged: (v) => _toggle(prefDawn, v)),
         SwitchListTile(title: Text(l.settingsNotifCampfire), value: prefs.getBool(prefCampfire) ?? false, onChanged: (v) => _toggle(prefCampfire, v)),
         if (_note != null) Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(_note!)),
+        SwitchListTile(
+          key: const Key('crash-switch'),
+          title: Text(l.settingsCrashReports),
+          value: prefs.getBool(crashPrefKey) ?? false,
+          onChanged: (v) async {
+            await prefs.setBool(crashPrefKey, v);
+            await ref.read(crashReportsProvider)(v);
+            setState(() {});
+          },
+        ),
         const Divider(height: 32),
         ListTile(
           title: Text(l.settingsPrivacy),
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => PrivacyScreen(onAccept: () async => Navigator.of(context).pop()),
+            builder: (_) => PrivacyScreen(showOptIn: false, onAccept: (_) async => Navigator.of(context).pop()),
           )),
         ),
         Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.settingsAttribution, style: Theme.of(context).textTheme.bodySmall)),

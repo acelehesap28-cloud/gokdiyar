@@ -44,6 +44,9 @@ def patch_app_gradle(p: pathlib.Path, firebase: bool) -> None:
     # lintVital crashes inside lint itself ("Unexpected failure during lint analysis") on the
     # CI toolchain; release lint is not a gate for us (flutter analyze + tests are).
     s = once(s, "checkReleaseBuilds", lambda x: insert_after(x, r"\nandroid\s*\{\n", "    lint {\n        checkReleaseBuilds = false\n    }\n"))
+    # flutter_local_notifications stores scheduled notifications with Gson; R8 must keep them.
+    s = once(s, '"proguard-rules.pro"', lambda x: insert_after(x, r"buildTypes\s*\{\s*\n\s*release\s*\{\n",
+        '            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")\n'))
     s = once(s, "isCoreLibraryDesugaringEnabled", lambda x: insert_after(x, r"compileOptions\s*\{\n", "        isCoreLibraryDesugaringEnabled = true\n"))
     s = once(s, "desugar_jdk_libs", lambda x: x.rstrip() + '\n\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n')
     if "GOKDIYAR_SIGNING" not in s:
@@ -103,6 +106,21 @@ def patch_manifest(p: pathlib.Path) -> None:
     p.write_text(s, encoding="utf-8")
 
 
+KEEP_RULES = """# GOKDIYAR_KEEP: flutter_local_notifications (Gson) — see the plugin's README
+-keep class com.dexterous.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+"""
+
+
+def patch_proguard(p: pathlib.Path) -> None:
+    s = p.read_text(encoding="utf-8") if p.exists() else ""
+    if "GOKDIYAR_KEEP" not in s:
+        p.write_text(s + ("\n" if s and not s.endswith("\n") else "") + KEEP_RULES, encoding="utf-8")
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     root = pathlib.Path(args[0] if args else "android")
@@ -110,6 +128,7 @@ def main() -> None:
     patch_settings(root / "settings.gradle.kts")
     patch_app_gradle(root / "app" / "build.gradle.kts", firebase)
     patch_manifest(root / "app" / "src" / "main" / "AndroidManifest.xml")
+    patch_proguard(root / "app" / "proguard-rules.pro")
     print("patched", root, "(firebase)" if firebase else "")
 
 

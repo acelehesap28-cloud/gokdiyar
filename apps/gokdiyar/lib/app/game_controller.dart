@@ -43,6 +43,9 @@ class GameController extends Notifier<GameView> {
       state = state.copy(state: s, offline: false, loading: false, lastRefusal: refusal);
     } on ApiUnavailable {
       state = state.copy(offline: true, loading: false);
+    } catch (e) {
+      // Anything unexpected still ends in the calm offline state, never a stuck spinner.
+      state = state.copy(offline: true, loading: false);
     }
   }
 

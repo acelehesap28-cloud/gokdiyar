@@ -7,7 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../model/sync.dart';
 import 'privacy.dart';
 
-export 'privacy.dart' show privacyNoticeVersion, privacyPrefKey;
+export 'privacy.dart' show privacyNoticeVersion, privacyPrefKey, noticeProvider;
 
 /// Shows the privacy notice (once per version), then the camp-city choice
 /// until the server knows the player's city; after that, [child].
@@ -19,30 +19,68 @@ class OnboardingGate extends ConsumerStatefulWidget {
 }
 
 class _OnboardingGateState extends ConsumerState<OnboardingGate> {
-  late bool _accepted = (ref.read(prefsProvider).getInt(privacyPrefKey) ?? 0) >= privacyNoticeVersion;
+  late final AppLifecycleListener _life;
+  bool _kicked = false;
 
   @override
   void initState() {
     super.initState();
-    if (_accepted) ref.read(crashReportsProvider)();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (ref.read(gameProvider).state == null) ref.read(gameProvider.notifier).refresh(force: true);
-    });
+    // Crash reports follow the stored choice (off unless the player opted in).
+    if (ref.read(noticeProvider)) ref.read(crashReportsProvider)(ref.read(prefsProvider).getBool(crashPrefKey) ?? false);
+    _life = AppLifecycleListener(onResume: () => ref.read(gameProvider.notifier).refresh());
   }
 
-  Future<void> _accept() async {
-    await ref.read(prefsProvider).setInt(privacyPrefKey, privacyNoticeVersion);
-    await ref.read(crashReportsProvider)();
-    setState(() => _accepted = true);
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
+  }
+
+  /// Loads the first state once whenever there is none (start, after deletion).
+  void _kick() {
+    if (_kicked) return;
+    _kicked = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await ref.read(gameProvider.notifier).refresh(force: true);
+      _kicked = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (!_accepted) return PrivacyScreen(onAccept: _accept);
-    final s = ref.watch(gameProvider).state;
-    if (s == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (!ref.watch(noticeProvider)) {
+      return PrivacyScreen(onAccept: (crash) => ref.read(noticeProvider.notifier).accept(crashReports: crash));
+    }
+    final view = ref.watch(gameProvider);
+    final s = view.state;
+    if (s == null) {
+      if (view.offline) return _OfflineStart(onRetry: () => ref.read(gameProvider.notifier).refresh(force: true));
+      _kick();
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     if (s.player.city == null) return CityPicker(cities: s.cities);
     return widget.child;
+  }
+}
+
+class _OfflineStart extends StatelessWidget {
+  const _OfflineStart({required this.onRetry});
+  final VoidCallback onRetry;
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(l.offlineBanner, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            FilledButton(key: const Key('gate-retry'), onPressed: onRetry, child: Text(l.retry)),
+          ]),
+        ),
+      ),
+    );
   }
 }
 

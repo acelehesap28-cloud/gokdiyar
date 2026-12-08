@@ -55,13 +55,24 @@ class Api {
   Future<SyncState> sync() async {
     final r = await _send('POST', '/v1/sync');
     if (r.statusCode != 200) throw ApiUnavailable('sync ${r.statusCode}');
-    return SyncState.fromJson(jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>);
+    try {
+      return SyncState.fromJson(jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>);
+    } catch (e) {
+      // e.g. a Wi-Fi login page (HTML) or a response this app version doesn't understand.
+      throw ApiUnavailable('bad sync response: $e');
+    }
   }
 
   Future<ActOutcome> act(Intent i) async {
     final r = await _send('POST', '/v1/act', body: jsonEncode(i.body), key: i.key);
-    final text = utf8.decode(r.bodyBytes);
-    final body = text.isEmpty ? const <String, dynamic>{} : jsonDecode(text) as Map<String, dynamic>;
+    final Map<String, dynamic> body;
+    try {
+      final text = utf8.decode(r.bodyBytes);
+      body = text.isEmpty ? const <String, dynamic>{} : jsonDecode(text) as Map<String, dynamic>;
+    } catch (e) {
+      // Not our server talking (captive portal, proxy): keep the intent and retry later with the same key.
+      throw ApiUnavailable('bad act response: $e');
+    }
     if (r.statusCode == 200) return ActOk(body);
     final code = body['error'] as String? ?? 'UNKNOWN';
     if (r.statusCode == 409 && code == 'RETRY') return const ActRetry();

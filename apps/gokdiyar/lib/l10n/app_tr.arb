@@ -4,7 +4,7 @@
   "offlineBanner": "Şu an kampa ulaşamıyoruz. Yaptıkların kaydedildi, bağlantı gelince gönderilecek.",
   "currencyFootnote": "Oyun birimi, nakit değeri yok.",
   "privacyTitle": "Kamp kurmadan önce",
-  "privacyBody": "Hesabın anonim: kim olduğunu bilmiyoruz.\n\nYalnız anonim hesap kimliğini, seçtiğin kamp şehrini ve oyunda yaptıklarını saklarız. Konumunu, rehberini ya da reklam kimliğini asla almayız; reklam ve analiz aracı yok.\n\nKim işler: Google Firebase (giriş; aşağıda kabul edersen çökme raporları) ve Cloudflare (oyun sunucusu). Sunucuları Türkiye dışında olabilir.\n\nHava durumu: Data from MET Norway.\n\nHesabını istediğin an Ayarlar'dan ya da Ayarlar'daki hesap kodunla gokdiyar-api…workers.dev/hesap-sil sayfasından silebilirsin.",
+  "privacyBody": "Hesabın anonim: kim olduğunu bilmiyoruz.\n\nYalnız anonim hesap kimliğini, seçtiğin kamp şehrini ve oyunda yaptıklarını saklarız. Konumunu, rehberini ya da reklam kimliğini asla almayız; reklam ve analiz aracı yok.\n\nKim işler: Google Firebase (giriş; aşağıdaki kutuyu işaretlersen çökme raporları) ve Cloudflare (oyun sunucusu). Sunucuları Türkiye dışında olabilir.\n\nHava durumu: Data from MET Norway.\n\nHesabını istediğin an Ayarlar'dan ya da Ayarlar'daki hesap kodunla gokdiyar-api…workers.dev/hesap-sil sayfasından silebilirsin.",
   "privacyAccept": "Kabul et ve devam et",
   "cityTitle": "Kamp şehrini seç",
   "citySubtitle": "Şehrinin gerçek göğü, ekibinin göğü olur.",
@@ -80,5 +80,8 @@
   "deleteConfirmBody": "Bakiyelerin, malzemelerin ve oyun kayıtların kalıcı olarak silinir. Geri alınamaz.",
   "deleteConfirmYes": "Sil",
   "deleteConfirmNo": "Hesabım kalsın",
-  "deleteFailed": "Kamp sunucusuna ulaşılamadı, hiçbir şey silinmedi. Bağlantı gelince yeniden dene."
+  "deleteFailed": "Kamp sunucusuna ulaşılamadı, hiçbir şey silinmedi. Bağlantı gelince yeniden dene.",
+  "privacyCrashOptIn": "Anonim çökme raporları da gönderilsin (hataları düzeltmemize yardım eder; işaretlemezsen kapalı)",
+  "settingsCrashReports": "Anonim çökme raporları gönder",
+  "retry": "Yeniden dene"
 }
