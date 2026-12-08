@@ -90,5 +90,30 @@
   "errNothingToProtect": "All your Fog Silver is already safe.",
   "errSurveyGone": "That survey has already gone.",
   "errDailySaleCap": "That's enough selling for today.",
-  "errPatronBudget": "This patron has spent today's budget. Try tomorrow or another patron."
+  "errPatronBudget": "This patron has spent today's budget. Try tomorrow or another patron.",
+  "notifDawnTitle": "Dawn at camp",
+  "notifDawnBody": "The sky has changed overnight. Come and see what it left in your jars.",
+  "notifCampfireTitle": "Campfire",
+  "notifCampfireBody": "The fire is lit. The crew is telling the story of the day.",
+  "settingsTitle": "Settings",
+  "settingsNotifications": "Notifications (at most two a day, never at night)",
+  "settingsNotifDawn": "Dawn (08:00)",
+  "settingsNotifCampfire": "Campfire (20:30)",
+  "settingsNotifDenied": "Notifications are off in the phone's settings.",
+  "settingsPrivacy": "Privacy notice",
+  "settingsAttribution": "Weather: Data from MET Norway. Fonts: Fraunces, Manrope, Caveat (SIL Open Font License).",
+  "settingsAccountCode": "Account code (for deleting on the web): {code}",
+  "@settingsAccountCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDelete": "Delete my account",
+  "deleteConfirmTitle": "Delete your account?",
+  "deleteConfirmBody": "Your balances, materials and game records will be removed for good. This can't be undone.",
+  "deleteConfirmYes": "Delete",
+  "deleteConfirmNo": "Keep my account",
+  "deleteFailed": "The camp server couldn't be reached, so nothing was deleted. Try again when you're online."
 }

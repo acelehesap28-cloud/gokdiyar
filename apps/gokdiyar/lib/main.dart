@@ -12,7 +12,9 @@ import 'app/bootstrap.dart';
 import 'app/game_controller.dart';
 import 'diagnostics/overlay.dart';
 import 'l10n/app_localizations.dart';
+import 'app/providers.dart';
 import 'screens/camp.dart';
+import 'screens/settings.dart';
 import 'screens/onboarding.dart';
 import 'hud/clock_text.dart';
 import 'quality/tier.dart';
@@ -65,8 +67,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void initState() {
     super.initState();
     // First sync on open; again (throttled to 30 s) whenever the app comes back.
-    WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(gameProvider.notifier).refresh(force: true));
-    _life = AppLifecycleListener(onResume: () => ref.read(gameProvider.notifier).refresh());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(gameProvider.notifier).refresh(force: true);
+      _reschedule();
+    });
+    _life = AppLifecycleListener(onResume: () {
+      ref.read(gameProvider.notifier).refresh();
+      _reschedule();
+    });
+  }
+
+  /// Notifications are rebuilt in the device's current zone on every start and resume.
+  void _reschedule() {
+    if (!mounted) return;
+    ref.read(schedulerProvider).reschedule(ref.read(prefsProvider), AppLocalizations.of(context)).catchError((Object e) {
+      debugPrint('notifications: $e');
+    });
   }
 
   QualityTier _tier = QualityTier.medium;
@@ -139,7 +155,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('SİS KIYISI · 41. GÜN', style: TextStyle(color: Colors.white, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700, shadows: _shadow)),
+                  Row(children: [
+                    const Expanded(
+                      child: Text('SİS KIYISI · 41. GÜN', style: TextStyle(color: Colors.white, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700, shadows: _shadow)),
+                    ),
+                    IconButton(
+                      key: const Key('open-settings'),
+                      icon: const Icon(Icons.settings_outlined, color: Colors.white),
+                      onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+                    ),
+                  ]),
                   const ClockText(style: TextStyle(color: Colors.white, fontSize: 52, height: 1, shadows: _shadow)),
                   if (ref.watch(gameProvider).offline)
                     Padding(

@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../notify/scheduler.dart';
+import 'account.dart';
+
 import '../net/api.dart';
 import '../net/queue.dart';
 
@@ -15,3 +18,6 @@ final crashReportsProvider = Provider<Future<void> Function()>((ref) => () async
 
 /// Injectable clock (tests move time).
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+final schedulerProvider = Provider<NotificationScheduler>((ref) => NotificationScheduler());
+final accountServicesProvider = Provider<AccountServices>((ref) => RealAccountServices(ref.read(apiProvider), ref.read(schedulerProvider)));
