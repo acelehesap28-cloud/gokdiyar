@@ -11,6 +11,7 @@ import 'app/bootstrap.dart';
 import 'app/game_controller.dart';
 import 'diagnostics/overlay.dart';
 import 'l10n/app_localizations.dart';
+import 'screens/onboarding.dart';
 import 'hud/clock_text.dart';
 import 'quality/tier.dart';
 import 'scene/scene_view.dart';
@@ -42,7 +43,7 @@ class GokdiyarApp extends StatelessWidget {
           useMaterial3: true,
           fontFamily: 'Manrope',
         ),
-        home: const HomeScreen(),
+        home: const OnboardingGate(child: HomeScreen()),
       );
 }
 

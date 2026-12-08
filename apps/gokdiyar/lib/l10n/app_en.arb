@@ -2,5 +2,23 @@
   "@@locale": "en",
   "appTitle": "Gökdiyar",
   "offlineBanner": "Can't reach the camp right now. Your actions are saved and will be sent when you're back online.",
-  "currencyFootnote": "In-game unit, no cash value."
+  "currencyFootnote": "In-game unit, no cash value.",
+  "privacyTitle": "Before we set up camp",
+  "privacyBody": "Your account is anonymous: we don't know who you are.\n\nWe store only an anonymous account id, the camp city you choose and what you do in the game. We never take your location, contacts or advertising id, and there are no ads or analytics.\n\nWho processes it: Google Firebase (sign-in, and crash reports only if you accept below) and Cloudflare (the game server). Their servers may be outside Türkiye.\n\nWeather: Data from MET Norway.\n\nYou can delete your account any time in Settings, or on the web page gokdiyar-api…workers.dev/hesap-sil with the account code shown in Settings.",
+  "privacyAccept": "Accept and continue",
+  "cityTitle": "Choose your camp city",
+  "citySubtitle": "Your city's real sky becomes your crew's sky.",
+  "cityGroupTurkey": "Türkiye",
+  "cityGroupWorld": "World",
+  "cityConfirmTitle": "Camp in {city}?",
+  "@cityConfirmTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cityConfirmBody": "You can change it once for free in the first 24 hours; after that, once every 30 days.",
+  "cityConfirmYes": "Camp here",
+  "cityConfirmNo": "Back"
 }

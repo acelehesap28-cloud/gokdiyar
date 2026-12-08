@@ -45,6 +45,8 @@ Future<List<Override>> bootstrap() async {
   return [
     apiProvider.overrideWithValue(api),
     queueProvider.overrideWithValue(IntentQueue(prefs, api)),
+    prefsProvider.overrideWithValue(prefs),
+    crashReportsProvider.overrideWithValue(enableCrashReports),
   ];
 }
 
