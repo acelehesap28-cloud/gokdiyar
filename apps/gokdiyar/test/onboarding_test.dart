@@ -101,6 +101,7 @@ void main() {
     final prefs = await freshPrefs({'privacy_notice_accepted': privacyNoticeVersion});
     await t.pumpWidget(await h.app(prefs));
     await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.text('Bergen'), 200); // the world group is below the fold
     await t.tap(find.text('Bergen'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('city-confirm-no')));
