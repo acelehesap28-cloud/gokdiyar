@@ -41,6 +41,9 @@ def patch_app_gradle(p: pathlib.Path, firebase: bool) -> None:
     s = p.read_text(encoding="utf-8")
     if firebase:
         s = once(s, GMS, lambda x: insert_after(x, r'id\("dev\.flutter\.flutter-gradle-plugin"\)[^\n]*\n', f"    {GMS}\n    {CRASH}\n"))
+    # lintVital crashes inside lint itself ("Unexpected failure during lint analysis") on the
+    # CI toolchain; release lint is not a gate for us (flutter analyze + tests are).
+    s = once(s, "checkReleaseBuilds", lambda x: insert_after(x, r"\nandroid\s*\{\n", "    lint {\n        checkReleaseBuilds = false\n    }\n"))
     s = once(s, "isCoreLibraryDesugaringEnabled", lambda x: insert_after(x, r"compileOptions\s*\{\n", "        isCoreLibraryDesugaringEnabled = true\n"))
     s = once(s, "desugar_jdk_libs", lambda x: x.rstrip() + '\n\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n')
     if "GOKDIYAR_SIGNING" not in s:

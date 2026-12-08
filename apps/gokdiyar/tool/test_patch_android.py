@@ -25,6 +25,7 @@ with tempfile.TemporaryDirectory() as d:
         "app gms": app.count('id("com.google.gms.google-services")\n'),
         "app crashlytics": app.count('id("com.google.firebase.crashlytics")\n'),
         "desugaring flag": app.count("isCoreLibraryDesugaringEnabled = true"),
+        "release lint off": app.count("checkReleaseBuilds = false"),
         "desugar lib": app.count("desugar_jdk_libs"),
         "signing": app.count("GOKDIYAR_SIGNING"),
         "release signing switch": app.count('signingConfigs.getByName("release") else'),
