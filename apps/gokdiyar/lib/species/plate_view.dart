@@ -67,15 +67,18 @@ class PlatePage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: _paper,
       appBar: AppBar(backgroundColor: _paper, foregroundColor: _ink, title: Text(name, style: const TextStyle(fontFamily: 'Fraunces'))),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        AspectRatio(aspectRatio: 3 / 4, child: SpeciesPlate(info: info)),
-        if (text != null) ...[
-          const SizedBox(height: 16),
-          Text(text.habitat, style: const TextStyle(fontFamily: 'Fraunces', fontStyle: FontStyle.italic, fontSize: 16, color: _ink)),
-          const SizedBox(height: 8),
-          Text(text.note, style: const TextStyle(fontFamily: 'Caveat', fontSize: 22, color: _ink, height: 1.25)),
-        ],
-      ]),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          AspectRatio(aspectRatio: 3 / 4, child: SpeciesPlate(info: info)),
+          if (text != null) ...[
+            const SizedBox(height: 16),
+            Text(text.habitat, style: const TextStyle(fontFamily: 'Fraunces', fontStyle: FontStyle.italic, fontSize: 16, color: _ink)),
+            const SizedBox(height: 8),
+            Text(text.note, style: const TextStyle(fontFamily: 'Caveat', fontSize: 22, color: _ink, height: 1.25)),
+          ],
+        ]),
+      ),
     );
   }
 }
