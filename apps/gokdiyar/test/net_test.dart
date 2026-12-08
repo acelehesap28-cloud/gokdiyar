@@ -85,6 +85,17 @@ void main() {
     });
   }
 
+  test('an HTML page (captive portal) instead of JSON → ApiUnavailable, intent kept', () async {
+    final html = MockClient((r) async => http.Response('<html>Wi-Fi login</html>', 200, headers: {'content-type': 'text/html'}));
+    final api = Api(base, FakeTokens(), html);
+    await expectLater(api.sync(), throwsA(isA<ApiUnavailable>()));
+    await expectLater(api.act(Intent('k', {'type': 'claim_draw'})), throwsA(isA<ApiUnavailable>()));
+    final q = IntentQueue(await SharedPreferences.getInstance(), api);
+    await q.enqueue({'type': 'claim_draw'});
+    await q.flush();
+    expect(q.pending, hasLength(1));
+  });
+
   test('5xx and 429 → ApiUnavailable', () async {
     for (final code in [500, 503, 429]) {
       final api = Api(base, FakeTokens(), MockClient((r) async => json({'error': 'x'}, code)));

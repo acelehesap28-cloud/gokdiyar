@@ -10,7 +10,9 @@ import 'package:gokdiyar/l10n/app_localizations.dart';
 import 'package:gokdiyar/net/api.dart';
 import 'package:gokdiyar/net/auth.dart';
 import 'package:gokdiyar/net/queue.dart';
+import 'package:gokdiyar/app/account.dart';
 import 'package:gokdiyar/screens/onboarding.dart';
+import 'package:gokdiyar/screens/settings.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,11 +24,26 @@ class FakeTokens implements TokenSource {
   Future<String> appCheckToken({bool refresh = false}) async => 'ac';
 }
 
+class FakeServices implements AccountServices {
+  @override
+  Future<void> deleteServerAccount() async {}
+  @override
+  Future<void> deleteFirebaseUser() async {}
+  @override
+  Future<void> signOut() async {}
+  @override
+  Future<void> cancelNotifications() async {}
+  @override
+  Future<void> signInAnonymously() async {}
+}
+
 class Harness {
   final acts = <Map<String, dynamic>>[];
   String? city;
-  int crashEnables = 0;
+  final crash = <bool>[];
+  bool down = false;
   late final http.Client client = MockClient((r) async {
+    if (down) throw const SocketException('offline');
     if (r.url.path == '/v1/act') {
       final b = jsonDecode(r.body) as Map<String, dynamic>;
       acts.add(b);
@@ -38,20 +55,21 @@ class Harness {
     return http.Response.bytes(utf8.encode(jsonEncode(j)), 200);
   });
 
-  Future<Widget> app(SharedPreferences prefs, {Locale locale = const Locale('tr')}) async {
+  Future<Widget> app(SharedPreferences prefs, {Locale locale = const Locale('tr'), Widget child = const Text('CAMP')}) async {
     final api = Api(Uri.parse('https://api.test'), FakeTokens(), client);
     return ProviderScope(
       overrides: [
         apiProvider.overrideWithValue(api),
         queueProvider.overrideWithValue(IntentQueue(prefs, api)),
         prefsProvider.overrideWithValue(prefs),
-        crashReportsProvider.overrideWithValue(() async => crashEnables++),
+        crashReportsProvider.overrideWithValue((bool on) async => crash.add(on)),
+        accountServicesProvider.overrideWithValue(FakeServices()),
       ],
       child: MaterialApp(
         locale: locale,
         localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const OnboardingGate(child: Text('CAMP')),
+        home: OnboardingGate(child: child),
       ),
     );
   }
@@ -63,21 +81,58 @@ Future<SharedPreferences> freshPrefs([Map<String, Object> v = const {}]) async {
 }
 
 void main() {
-  testWidgets('notice shown once per version; crash reports only after accepting', (t) async {
+  testWidgets('notice shown once per version; crash reports stay off unless the box is ticked', (t) async {
     final h = Harness();
     final prefs = await freshPrefs();
     await t.pumpWidget(await h.app(prefs));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('privacy-accept')), findsOneWidget);
-    expect(h.crashEnables, 0);
+    expect(h.crash.where((c) => c), isEmpty);
     await t.tap(find.byKey(const Key('privacy-accept')));
     await t.pumpAndSettle();
-    expect(h.crashEnables, 1);
+    expect(h.crash.where((c) => c), isEmpty, reason: 'accepting the notice alone must not enable crash reports');
     expect(prefs.getInt('privacy_notice_accepted'), privacyNoticeVersion);
     // A new start with the same storage does not show the notice again.
     await t.pumpWidget(await Harness().app(prefs));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('privacy-accept')), findsNothing);
+  });
+
+  testWidgets('ticking the crash-report box enables them', (t) async {
+    final h = Harness();
+    final prefs = await freshPrefs();
+    await t.pumpWidget(await h.app(prefs));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('crash-optin')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('privacy-accept')));
+    await t.pumpAndSettle();
+    expect(h.crash.last, isTrue);
+  });
+
+  testWidgets('first sync offline shows a calm message and a retry, not an endless spinner', (t) async {
+    final h = Harness()..down = true;
+    final prefs = await freshPrefs({'privacy_notice_accepted': privacyNoticeVersion});
+    await t.pumpWidget(await h.app(prefs));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('gate-retry')), findsOneWidget);
+    h.down = false;
+    await t.tap(find.byKey(const Key('gate-retry')));
+    await t.pumpAndSettle();
+    expect(find.text('İstanbul'), findsOneWidget);
+  });
+
+  testWidgets('after deleting the account the notice comes back and crash reports turn off', (t) async {
+    final h = Harness()..city = 'ist';
+    final prefs = await freshPrefs({'privacy_notice_accepted': privacyNoticeVersion, 'crash_reports': true});
+    await t.pumpWidget(await h.app(prefs, child: const SettingsScreen()));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('delete-account')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('delete-yes')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('privacy-accept')), findsOneWidget);
+    expect(h.crash.last, isFalse);
   });
 
   testWidgets('city confirm sends set_city with the id only', (t) async {

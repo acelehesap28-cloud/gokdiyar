@@ -26,6 +26,8 @@ with tempfile.TemporaryDirectory() as d:
         "app crashlytics": app.count('id("com.google.firebase.crashlytics")\n'),
         "desugaring flag": app.count("isCoreLibraryDesugaringEnabled = true"),
         "release lint off": app.count("checkReleaseBuilds = false"),
+        "proguard file used": app.count('"proguard-rules.pro"'),
+        "notification keep rules": (copy / "app" / "proguard-rules.pro").read_text(encoding="utf-8").count("-keep class com.dexterous.** { *; }") if (copy / "app" / "proguard-rules.pro").exists() else 0,
         "desugar lib": app.count("desugar_jdk_libs"),
         "signing": app.count("GOKDIYAR_SIGNING"),
         "release signing switch": app.count('signingConfigs.getByName("release") else'),
