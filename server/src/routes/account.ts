@@ -41,8 +41,10 @@ const PRIVACY = `<h1>Gökdiyar — Gizlilik</h1>
 <p>İşleyenler: hesap girişi için Google Firebase Authentication; yalnız sen kabul ettikten sonra çökme raporları için Google Firebase Crashlytics; oyun sunucusu için Cloudflare Workers. Bu hizmetlerin sunucuları Türkiye dışında olabilir.</p>
 <p>Hava verisi: Data from MET Norway (CC BY 4.0).</p>
 <p>Hesabını uygulamada Ayarlar → Hesabımı sil ile ya da <a href="/hesap-sil">bu sayfadan</a> hesap kodunla silebilirsin. Silince bakiyelerin ve oyun kayıtların kaldırılır; defterde kalan kayıtlar artık sana bağlanamaz.</p>
+<p>Keşfettiğin türler ve önerdiğin adlar; hesabını silince keşiflerin silinir, onaylanmış bir ad Atlas'ta kalır ama artık sana bağlanmaz ('eski bir kâşif').</p>
 <h2>Privacy (English)</h2>
-<p>Your account is anonymous. We store only an anonymous account id, your chosen camp city and your game actions. No location, contacts, advertising id, ads or analytics. Processors: Google Firebase Authentication; Google Firebase Crashlytics (only after you accept); Cloudflare Workers. Servers may be outside Türkiye. Weather: Data from MET Norway (CC BY 4.0). Delete your account in Settings → Delete my account, or on <a href="/hesap-sil">this page</a> with your account code.</p>`;
+<p>Your account is anonymous. We store only an anonymous account id, your chosen camp city and your game actions. No location, contacts, advertising id, ads or analytics. Processors: Google Firebase Authentication; Google Firebase Crashlytics (only after you accept); Cloudflare Workers. Servers may be outside Türkiye. Weather: Data from MET Norway (CC BY 4.0). Delete your account in Settings → Delete my account, or on <a href="/hesap-sil">this page</a> with your account code.</p>
+<p>We also keep the species you discover and the names you propose. Deleting your account removes your discoveries; a name that was already approved stays in the Atlas but is no longer linked to you, and its credit reads "a former explorer".</p>`;
 
 const DELETE_FORM = `<h1>Hesabımı sil · Delete my account</h1>
 <p>Hesap kodun uygulamada Ayarlar ekranında yazar (16 karakter). Kodu gir ve sil: bakiyelerin ve oyun kayıtların kalıcı olarak kaldırılır.</p>

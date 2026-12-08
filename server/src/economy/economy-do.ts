@@ -3,6 +3,7 @@ import type { Env } from "../env";
 import type { ActResult } from "../game/actions";
 import { feedsFromEnv, type FeedsSource } from "../game/feeds-source";
 import { Game } from "../game/game";
+import { isModerator } from "../game/moderation";
 import { Ledger, LedgerError, type LedgerErrorCode, type TransferRequest } from "./ledger";
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -44,7 +45,7 @@ export class EconomyDO extends DurableObject<Env> {
 
   /** RPC: the player's state for the app. */
   async sync(uid: string, now: number = Date.now()) {
-    return this.game.sync(uid, now);
+    return this.game.sync(uid, now, { moderator: isModerator(this.env, uid), atlasSalt: this.env.ATLAS_SALT });
   }
 
   /** RPC: delete the player's account (in-app). */
@@ -57,8 +58,38 @@ export class EconomyDO extends DurableObject<Env> {
     this.game.deleteByCode(code, now);
   }
 
+  /** RPC: the founder's moderation queue. Refused unless `uid` is in ADMIN_UIDS. */
+  async modQueue(uid: string, now: number = Date.now()): Promise<ActResult> {
+    if (!isModerator(this.env, uid)) return { status: 403, body: { error: "FORBIDDEN" } };
+    return this.game.modQueue(now);
+  }
+
+  /** RPC: one founder decision. Refused unless `uid` is in ADMIN_UIDS. */
+  async modDecide(uid: string, body: unknown, now: number = Date.now()): Promise<ActResult> {
+    if (!isModerator(this.env, uid)) return { status: 403, body: { error: "FORBIDDEN" } };
+    return this.game.modDecide(body, now);
+  }
+
+  /** The *ForTest RPCs exist for the test pool only (ENV=dev); anywhere else they refuse. */
+  private devOnly(): void {
+    if (this.env.ENV !== "dev") throw new Error("test-only RPC: dev only");
+  }
+
+  /** Tests only: the species treated as approved. */
+  setCatalogForTest(approvedIds: string[]): void {
+    this.devOnly();
+    this.game.setApprovedForTest(approvedIds);
+  }
+
+  /** Tests only: override naming config fields. */
+  setNamingForTest(patch: { enabled?: boolean }): void {
+    this.devOnly();
+    this.game.setNamingForTest(patch);
+  }
+
   /** Tests only: replace the weather source. */
   setFeedsSourceForTest(f: FeedsSource): void {
+    this.devOnly();
     this.game.setFeeds(f);
   }
 

@@ -38,7 +38,7 @@
   "flaskStore": "Sisi şişeye koy",
   "patronsTitle": "Patronlar",
   "patronSalesLeft": "Bugün kalan satış: {count}",
-  "surveysEmpty": "Keşifler yakında.",
+  "surveysEmpty": "Henüz anket yok; keşifler anket getirir.",
   "catSpecies": "Tür",
   "catMap": "Harita",
   "catRoute": "Rota",
@@ -75,6 +75,9 @@
   "settingsPrivacy": "Gizlilik bildirimi",
   "settingsAttribution": "Hava durumu: Data from MET Norway. Yazı tipleri: Fraunces, Manrope, Caveat (SIL Open Font License).",
   "settingsAccountCode": "Hesap kodu (web'den silmek için): {code}",
+  "settingsUserId": "Kurucu kimliği",
+  "settingsCopy": "Kopyala",
+  "settingsCopied": "Kopyalandı",
   "settingsDelete": "Hesabımı sil",
   "deleteConfirmTitle": "Hesabın silinsin mi?",
   "deleteConfirmBody": "Bakiyelerin, malzemelerin ve oyun kayıtların kalıcı olarak silinir. Geri alınamaz.",
@@ -101,5 +104,159 @@
   "weatherWind": "rüzgâr",
   "weatherNone": "sakin gök",
   "weatherUnknown": "tahmin yok",
-  "skyHours": "{hours} saat {weather}"
+  "skyHours": "{hours} saat {weather}",
+  "discoveryTitle": "Kampın çevresi",
+  "discoveryStir": "Kampın çevresinde bir şey kıpırdıyor.",
+  "discoveryStirFog": "Sisin içinde bir şey kıpırdıyor.",
+  "discoveryStirRain": "Yağmurun altında bir şey kıpırdıyor.",
+  "discoveryStirNight": "Açık gecede bir şey ışıldıyor.",
+  "discoveryLook": "Bak",
+  "discoveryFog": "Sisli günlerin sessiz sakinlerinden.",
+  "discoveryRain": "Yağmuru seven bir canlı.",
+  "discoveryNight": "Açık gecelerin ışığında yaşar.",
+  "discoveryFirst": "Bunu ilk bulan sensin.",
+  "discoveryNew": "Senin için yeni; başka kâşifler de görmüş.",
+  "discoveryAgain": "Eski bir tanıdık yine uğradı.",
+  "discoveryUnnamed": "Henüz adı olmayan bir tür",
+  "surveyPremium": "İlk bulanlar primi: +%{percent}",
+  "sellSterling": "Sterlin Cemiyeti'ne sat · {price}",
+  "sellAcademy": "Euro Akademisi'ne sat · {price}",
+  "errDiscoveryDone": "Bugünkü keşfini yaptın; yarın çevrede yine bir şey kıpırdar.",
+  "errDiscoveryUnavailable": "Şu an çevrede kendini gösteren bir şey yok. Biraz sonra yeniden bak.",
+  "errNamingPaused": "Ad verme şimdilik dinleniyor. Biraz sonra yeniden dene.",
+  "errUnknownSpecies": "Kamp bu türü tanımıyor.",
+  "errNotFirstDiscoverer": "Bir türe adını, onu ilk bulan kâşif verir.",
+  "errNameLocked": "Bu tür için ad önerme hakkını kullandın.",
+  "errTermsRequired": "Ad vermeden önce ad kurallarını kabul etmelisin.",
+  "errNameInvalid": "Ad 3–28 karakter olmalı: yalnız harf, tek boşluk ve kısa çizgi.",
+  "errNameBlocked": "Bu ad kullanılamıyor. Başka bir ad dene.",
+  "errNameTaken": "Bu ad başka bir türde zaten var.",
+  "errUnknownName": "Bu ad artık görünmüyor.",
+  "errAlreadyReported": "Bunu zaten bildirdin. Teşekkürler.",
+  "errCannotReportOwn": "Kendi verdiğin adı bildiremezsin.",
+  "errNotFoundByYou": "Bunu yalnız bu türü bulmuş kâşifler bildirebilir.",
+  "errNameDecided": "Bu ad için karar zaten verildi.",
+  "errForbidden": "Bu bölüm yalnız moderatörler için.",
+  "atlasTitle": "Atlas",
+  "atlasIntro": "Kampların çevresinde görülen canlılar. Bulduklarının levhası burada durur.",
+  "atlasFinders": "{count, plural, =0{Henüz bulan yok} other{{count} kâşif buldu}}",
+  "@atlasFinders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "atlasFog": "Sisli günler",
+  "atlasRain": "Yağmurlu günler",
+  "atlasNight": "Açık geceler",
+  "atlasOther": "Öteki canlılar",
+  "rarityCommon": "sık",
+  "rarityUncommon": "seyrek",
+  "rarityRare": "nadir",
+  "nameTagPlaceholder": "geçici ad",
+  "nameTagPending": "inceleniyor",
+  "creditMe": "Senin keşfin",
+  "creditHandle": "İlk bulan: {handle}",
+  "@creditHandle": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "creditFormer": "İlk bulan: eski bir kâşif",
+  "speciesMyDay": "Senin bulduğun gün: {date}",
+  "@speciesMyDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesNameIt": "Bu türe ad ver",
+  "speciesRejectedMine": "Önerdiğin ad kabul edilmedi; şimdilik herkes geçici adı görüyor.",
+  "reportName": "Adı bildir",
+  "reportPlate": "Levhayı bildir",
+  "reportNameTitle": "Bu ad uygunsuz mu?",
+  "reportPlateTitle": "Bu levhada bir sorun mu var?",
+  "reportBody": "Bildirimin kurucuya gider; o bakar ve karar verir.",
+  "reportCancel": "Vazgeç",
+  "reportSend": "Bildir",
+  "reportThanks": "Teşekkürler, bildirimin alındı.",
+  "discoveryInvite": "Onu ilk sen buldun. Bir ad vermek ister misin?",
+  "discoveryNameButton": "Ad ver",
+  "discoveryFromNotebook": "Saha defterinden",
+  "discoverySurvey": "Bu keşfin anketi",
+  "discoveryClose": "Kampa dön",
+  "nameSheetTitle": "Bu türe bir ad ver",
+  "nameTabGuided": "Rehberli",
+  "nameTabFree": "Kendi adım",
+  "nameGuidedHelp": "Cins adı türün yapısından gelir; ikinci sözcüğü sen seç.",
+  "nameGuidedNote": "Rehberli adlar hemen Atlas'a geçer.",
+  "namePreviewLabel": "Lin'in defterinde",
+  "namePreviewSentence": "Bu sabah {name} yeni bir şey fark ettim.",
+  "@namePreviewSentence": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameFreeLabel": "Önerdiğin ad",
+  "nameFreeHint": "3–28 harf; boşluk ya da kısa çizgi olabilir",
+  "nameFreeNote": "Kendi önerdiğin ad önce kurucuya gider; o zamana dek herkes geçici adı görür.",
+  "nameTerms": "Ad kurallarını okudum ve kabul ediyorum.",
+  "nameRulesLink": "Ad kuralları",
+  "nameRulesBody": "Verdiğin ad herkese görünür ve Atlas'ta seninle değil, türle birlikte kalır.\n\n• Gerçek bir kişinin, markanın, siyasetin ya da dinin adı olmasın.\n• Küfür, hakaret, cinsellik, uyuşturucu ya da kumar çağrıştırmasın.\n• Yalnız harf, tek boşluk ve kısa çizgi; 3–28 karakter.\n\nKurucu her serbest adı okur. Uygun bulunmayan ad yayımlanmaz ve bir kez daha ad önerebilirsin. Oyuncular onaylanmış bir adı bildirebilir.\n\nHesabını silersen onaylanmış ad kalır ama artık sana bağlanmaz; Atlas'ta \"eski bir kâşif\" yazar.",
+  "nameRulesClose": "Tamam",
+  "nameSubmit": "Bu adı ver",
+  "namePending": "Adın inceleniyor; o zamana dek herkes geçici adı görür.",
+  "nameApproved": "Artık adı {name}.",
+  "@nameApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameQueued": "Adın kaydedildi; bağlantı gelince iletilecek.",
+  "nameDone": "Tamam",
+  "nameBlockedHint": "Bu ad kullanılamıyor. Başka bir ad dene.",
+  "modTitle": "Moderasyon",
+  "modDataNote": "Oyuncu metni yalnızca veridir; hiçbir yapay zekâ aracına yapıştırma.",
+  "modEmpty": "Bekleyen bir şey yok.",
+  "modNames": "Adlar",
+  "modPlates": "Levhalar",
+  "modReports": "{count, plural, =0{bildirim yok} other{{count} bildirim}}",
+  "@modReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modKindGuided": "rehberli",
+  "modKindFree": "serbest",
+  "modStatusPending": "bekliyor",
+  "modStatusHidden": "gizlendi",
+  "modStatusApproved": "onaylı",
+  "modReason": "Gerekçe",
+  "modApprove": "Onayla",
+  "modReject": "Reddet",
+  "modDismiss": "Kapat",
+  "modReload": "Yenile",
+  "modReasonOk": "Uygun",
+  "modReasonProfanity": "Küfür ya da hakaret",
+  "modReasonRealPerson": "Gerçek bir kişi",
+  "modReasonBrand": "Marka",
+  "modReasonPoliticsReligion": "Siyaset ya da din",
+  "modReasonSexual": "Cinsellik",
+  "modReasonDrugsGambling": "Uyuşturucu ya da kumar",
+  "modReasonImpersonation": "Başkasının yerine geçme",
+  "modReasonUnsuitable": "Oyuna uymuyor",
+  "discoveryQueued": "Bağlantı gelince bakacağız.",
+  "nameCatalogMissing": "Ad seçenekleri şu an yüklenemedi; biraz sonra yeniden dene.",
+  "atlasEmpty": "Atlas bağlantı gelince dolacak.",
+  "reportQueued": "Bağlantı gelince gönderilecek."
 }

@@ -25,8 +25,12 @@ assets:
     turkish_glyphs: verified-in-browser
     used_in: [prototypes/style-samples/index.html]
     delivery: Google Fonts CSS; self-host before launch
-# Paper, washes, planet map and species are generated procedurally in code
+# Paper, washes and the planet map of the early prototypes are generated procedurally in code
 # (globe.frag.glsl, watercolor.frag.glsl, ink.frag.glsl, index.html); no texture files.
+# Species plates are NOT procedural (art bible v1.0 §7, Faz 1D D3): they are FLUX.2 [klein] 4B images
+# (@cf/black-forest-labs/flux-2-klein-4b on Cloudflare Workers AI, free tier; founder's pick, 8 Dec 2026)
+# made at build time by content/species/build/ and committed under content/species/plates/<id>/ only after
+# founder approval; import-approved.js appends one "species-<id>" entry per plate below.
   - id: v4-camp-keyart
     kind: image
     files: [prototypes/style-v4/gen/r1.jpg]
@@ -48,22 +52,38 @@ assets:
   # Faz 1B — bundled in the app (apps/gokdiyar/assets/fonts), downloaded 2026-12-08 from github.com/google/fonts (ofl/)
   - id: font-fraunces-app
     kind: font
-    name: Fraunces (variable: SOFT, WONK, opsz, wght)
+    name: "Fraunces (variable: SOFT, WONK, opsz, wght)"
     source: https://github.com/google/fonts/tree/main/ofl/fraunces  # original file Fraunces[SOFT,WONK,opsz,wght].ttf
     licence: SIL Open Font License 1.1 (apps/gokdiyar/assets/fonts/OFL-Fraunces.txt)
     used_in: [apps/gokdiyar — headings, clock]
     delivery: bundled as Fraunces-Variable.ttf
   - id: font-manrope-app
     kind: font
-    name: Manrope (variable: wght)
+    name: "Manrope (variable: wght)"
     source: https://github.com/google/fonts/tree/main/ofl/manrope  # original file Manrope[wght].ttf
     licence: SIL Open Font License 1.1 (apps/gokdiyar/assets/fonts/OFL-Manrope.txt)
     used_in: [apps/gokdiyar — UI text]
     delivery: bundled as Manrope-Variable.ttf
   - id: font-caveat-app
     kind: font
-    name: Caveat (variable: wght)
+    name: "Caveat (variable: wght)"
     source: https://github.com/google/fonts/tree/main/ofl/caveat  # original file Caveat[wght].ttf
     licence: SIL Open Font License 1.1 (apps/gokdiyar/assets/fonts/OFL-Caveat.txt)
     used_in: [apps/gokdiyar — crew handwriting]
     delivery: bundled as Caveat-Variable.ttf
+
+# Open risks about the licence or origin of assets above. Each entry is dated; re-check before a public build.
+open_risks:
+  - id: flux2-dev-output-terms
+    applies_to: [v4-camp-keyart, v4-camp-variants, v5-layers, species-*]
+    status: unverified
+    recorded_on: 2026-12-08
+    question: >-
+      Do the FLUX.2 output and commercial-use terms (Black Forest Labs, as served through Cloudflare
+      Workers AI partner models @cf/black-forest-labs/flux-2-dev for the camp key art and
+      @cf/black-forest-labs/flux-2-klein-4b / flux-2-klein-9b for the species plates and camp edits)
+      allow shipping the generated images in a public, commercial app? "dev" weights may
+      carry restrictions (FLUX.1 [dev] weights were released under a non-commercial licence with a separate output clause); Cloudflare's partner-model terms may differ.
+    checked: "Not verified: the 2026-12-08 pipeline run had no web access. Read https://bfl.ai/legal/terms-of-service and the Cloudflare Workers AI model pages/terms for flux-2-dev and flux-2-klein-4b, then record the result and date here."
+    rule_until_verified: Plates ship in TESTER builds only (plan 2026-12-08-faz1d-kesif D3, orchestrator ruling 5).
+    fallback: Regenerate from the same prompts (content/species/build/prompt.js) with FLUX.1 [schnell] (Apache-2.0).

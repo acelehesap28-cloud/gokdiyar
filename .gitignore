@@ -4,6 +4,7 @@
 .flutter-plugins-dependencies
 .packages
 build/
+!content/species/build/
 **/android/.gradle/
 **/android/local.properties
 **/android/key.properties
@@ -39,6 +40,9 @@ Thumbs.db
 *.log
 coverage/
 .cache/
+
+# Species plate candidates (build time; only founder-approved plates are committed)
+art-out/
 
 # Superpowers execution workspace (scratch)
 .superpowers/

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/account.dart';
@@ -61,6 +62,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final l = AppLocalizations.of(context);
     final prefs = ref.watch(prefsProvider);
     final code = ref.watch(gameProvider).state?.player.accountCode;
+    final uid = ref.watch(firebaseUidProvider);
+    final small = Theme.of(context).textTheme.bodySmall;
     return Scaffold(
       appBar: AppBar(title: Text(l.settingsTitle)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
@@ -87,6 +90,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
         Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.settingsAttribution, style: Theme.of(context).textTheme.bodySmall)),
         if (code != null) SelectableText(l.settingsAccountCode(code)),
+        if (uid != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(children: [
+              Text(l.settingsUserId, style: small),
+              const SizedBox(width: 8),
+              Expanded(child: SelectableText(uid, key: const Key('settings-uid'), style: small, maxLines: 1)),
+              IconButton(
+                key: const Key('copy-uid'),
+                tooltip: l.settingsCopy,
+                visualDensity: VisualDensity.compact,
+                iconSize: 18,
+                icon: const Icon(Icons.copy),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: uid));
+                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.settingsCopied)));
+                },
+              ),
+            ]),
+          ),
         const Divider(height: 32),
         OutlinedButton(key: const Key('delete-account'), onPressed: _delete, child: Text(l.settingsDelete)),
       ]),

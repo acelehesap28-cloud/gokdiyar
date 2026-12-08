@@ -15,13 +15,17 @@ import { utcOffsetMin } from "./localday";
 import { accountCode, pidFor, pidOf, PSEUDONYM_SCHEMA, uidByCode } from "./pseudonym";
 import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
-import { SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
-import type { PatronId, SurveyCategory } from "./config";
+import { SURVEY_COLUMNS, SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
+import { atlasView, discover, discoveryView, DISCOVERY_SCHEMA, fillHandles, migrateDiscovery, type AtlasEntry, type DiscoveryView } from "./discovery";
+import { migrateNaming, NAMING_SCHEMA, proposeName, reportTarget } from "./naming";
+import { MOD_SCHEMA, ModDecisionSchema, modDecide, modQueue } from "./moderation";
+import { APPROVED, CATALOG, type SpeciesDef } from "./species";
+import { GAME, type GameConfig, type PatronId, type SurveyCategory } from "./config";
 import type { Grant } from "./book";
 import { claimJars, JAR_SCHEMA, pendingJars, readWitnesses, requirePlayer } from "./jars";
 import { MATERIAL_OF } from "./config";
 import { isLive } from "./value";
-import { GAME_SCHEMA } from "./schema";
+import { addColumnIfMissing, GAME_SCHEMA } from "./schema";
 import { detectWindows, HOUR_MS, type SkyWindow, type WeatherHour } from "./windows";
 
 /** What an action needs from outside the transaction (fetched before it, with await). */
@@ -43,28 +47,46 @@ export type SyncResponse = {
   weather: { current: WeatherType | null; windows: SkyWindow[] };
   fog: { protectedMilli: number; tarnishingMilli: number; nextTarnishAt: number | null };
   crafts: { id: string; recipe: "fog_flask"; readyAt: number }[];
-  surveys: { id: string; category: SurveyCategory }[];
+  surveys: { id: string; category: SurveyCategory; speciesId: string | null; premiumBp: number }[];
   patrons: { id: PatronId; currency: string; quotes: Record<SurveyCategory, number>; salesLeftToday: number }[];
+  discovery: DiscoveryView;
+  /** One entry per approved species, by id. No uid or pid: other finders appear only as an HMAC handle. */
+  atlas: AtlasEntry[];
+  moderator: boolean;
 };
+
+/** What sync needs from the Worker env (the Game has no env of its own). */
+export type SyncOpts = { moderator?: boolean; atlasSalt?: string | undefined };
 
 export const utcDay = (now: number) => new Date(now).toISOString().slice(0, 10);
 /** Actions that count as economic activity for patron demand: only ones that move value by effort. */
-const VALUE_MOVING: ReadonlySet<Action["type"]> = new Set(["craft_start", "craft_collect", "flask_store", "sell_survey"]);
+const VALUE_MOVING: ReadonlySet<Action["type"]> = new Set(["craft_start", "craft_collect", "flask_store", "sell_survey", "discover"]);
 const countsAsActivity = (type: Action["type"], out: unknown) =>
   VALUE_MOVING.has(type) || (type === "claim_jars" && ((out as { grants?: unknown[] }).grants?.length ?? 0) > 0);
 const err = (status: number, error: string): ActResult => ({ status, body: { error } });
+/**
+ * Refusals that clear on their own (weather, newly approved plates, a craft timer, the naming
+ * switch): not stored under the idempotency key, so a retry with the same key can succeed later.
+ * Day-scoped refusals (DISCOVERY_DONE_TODAY, DRAW_ALREADY_CLAIMED, …) stay stored.
+ */
+const TRANSIENT: ReadonlySet<string> = new Set(["DISCOVERY_UNAVAILABLE", "CRAFT_NOT_READY", "NAMING_PAUSED"]);
 
 export class Game {
   readonly book: Book;
   private readonly sql: SqlStorage;
   private readonly handlers: Partial<Record<Action["type"], Handler>> = {};
+  private approved: readonly SpeciesDef[] = APPROVED;
+  private naming: GameConfig["naming"] = GAME.naming;
 
   constructor(private readonly storage: DurableObjectStorage, ledger: Ledger, private feeds: FeedsSource) {
     this.sql = storage.sql;
     this.book = new Book(ledger);
     this.book.bootstrap();
     storage.transactionSync(() => {
-      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA]) this.sql.exec(s);
+      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA, ...DISCOVERY_SCHEMA, ...NAMING_SCHEMA, ...MOD_SCHEMA]) this.sql.exec(s);
+      for (const [column, ddl] of SURVEY_COLUMNS) addColumnIfMissing(this.sql, "survey", column, ddl);
+      migrateDiscovery(this.sql);
+      migrateNaming(this.sql);
     });
     this.handlers.set_city = (ctx, a) => {
       const city = (a as Extract<Action, { type: "set_city" }>).city;
@@ -81,6 +103,16 @@ export class Game {
       const x = a as Extract<Action, { type: "sell_survey" }>;
       return sellSurvey(ctx, x.surveyId, x.patron);
     };
+    this.handlers.discover = (ctx) => discover(ctx, this.approved);
+    // Naming and reports move no value: not in VALUE_MOVING.
+    this.handlers.name_species = (ctx, a) => {
+      const x = a as Extract<Action, { type: "name_species" }>;
+      return proposeName(ctx, x.speciesId, x.guided ? { guided: x.guided } : { free: x.free! }, this.approved, this.naming);
+    };
+    this.handlers.report = (ctx, a) => {
+      const x = a as Extract<Action, { type: "report" }>;
+      return reportTarget(ctx, x.target, x.speciesId, this.approved, this.naming);
+    };
     this.handlers.claim_jars = (ctx) => {
       const r = claimJars(ctx, requirePlayer(ctx.player));
       return { grants: r.grants, from: r.from, to: r.to };
@@ -89,6 +121,35 @@ export class Game {
 
   setFeeds(f: FeedsSource): void {
     this.feeds = f;
+  }
+
+  /** Tests only: treat exactly these catalog species as approved. */
+  setApprovedForTest(ids: readonly string[]): void {
+    const want = new Set(ids);
+    this.approved = CATALOG.filter((s) => want.has(s.id)).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }
+
+  /** Tests only: override naming config fields (e.g. the kill switch). */
+  setNamingForTest(patch: Partial<GameConfig["naming"]>): void {
+    this.naming = { ...this.naming, ...patch };
+  }
+
+  /** Founder moderation queue (the caller has checked the moderator). */
+  modQueue(now: number): ActResult {
+    return { status: 200, body: modQueue(this.sql, now) };
+  }
+
+  /** One founder decision, atomic. Bad bodies: 400; unknown targets: 404. */
+  modDecide(body: unknown, now: number): ActResult {
+    const d = ModDecisionSchema.safeParse(body);
+    if (!d.success) return err(400, "INVALID_REQUEST");
+    try {
+      return { status: 200, body: this.storage.transactionSync(() => modDecide(this.sql, now, d.data)) };
+    } catch (e) {
+      const biz = business(e);
+      if (!biz) throw e;
+      return biz;
+    }
   }
 
   /** Registers the handler of an action type (later tasks add theirs). */
@@ -135,6 +196,7 @@ export class Game {
     } catch (e) {
       const biz = business(e);
       if (!biz) throw e;
+      if (TRANSIENT.has((biz.body as { error: string }).error)) return biz;
       // The handler's writes rolled back; store the outcome so a replay returns it.
       return this.storage.transactionSync((): ActResult => {
         const again = this.readLog(uid, key, reqHash);
@@ -168,7 +230,7 @@ export class Game {
    * during a live window and the day the player was seen. Weather failures
    * degrade (jars: null) instead of failing.
    */
-  async sync(uid: string, now: number): Promise<SyncResponse> {
+  async sync(uid: string, now: number, opts: SyncOpts = {}): Promise<SyncResponse> {
     const before = readPlayer(this.sql, uid);
     const nowHour = Math.floor(now / HOUR_MS) * HOUR_MS;
     let hours: WeatherHour[] | null = null;
@@ -226,7 +288,9 @@ export class Game {
         jars = { from: pend.from, to: pend.to, grants: pend.grants, witnessedNow: witnesses.some((w) => w.hour === nowHour) };
       }
     }
-    return {
+    // Every read is synchronous and happens before the one await (hashing the finder handles).
+    const atlasRows = atlasView(this.sql, uid, pid, this.approved, this.naming);
+    const out: SyncResponse = {
       serverTime: now,
       attribution: MET_ATTRIBUTION,
       cities: CITIES.map((c) => ({ id: c.id, name: c.name })),
@@ -241,7 +305,12 @@ export class Game {
       crafts: activeCrafts(this.sql, uid),
       surveys: unsoldSurveys(this.sql, uid),
       patrons: patronsView(this.sql, uid, now),
+      discovery: discoveryView(this.sql, uid, pid, p, now, this.approved),
+      atlas: [],
+      moderator: opts.moderator === true,
     };
+    out.atlas = await fillHandles(atlasRows, opts.atlasSalt);
+    return out;
   }
 
   /**
@@ -259,8 +328,15 @@ export class Game {
           .map((b) => ({ asset: b.assetId as Grant["asset"], amount: b.amount }));
         if (grants.length) this.book.burn(pid, grants, "deleted", `delete:${pid}:${crypto.randomUUID()}`, "account_delete", { at: now });
         this.sql.exec("UPDATE survey SET uid = ? WHERE uid = ? AND sold_to IS NOT NULL", pid, uid);
+        // 1D (D10): approved names stay, unlinked ("eski bir kâşif"); pending/rejected names and reports go.
+        this.sql.exec("DELETE FROM report WHERE reporter_pid = ?", pid);
+        this.sql.exec("DELETE FROM report WHERE target_type = 'name' AND target_id IN (SELECT id FROM species_name WHERE proposer_pid = ? AND status != 'approved')", pid);
+        this.sql.exec("UPDATE species_claim SET name_id = NULL WHERE name_id IN (SELECT id FROM species_name WHERE proposer_pid = ? AND status != 'approved')", pid);
+        this.sql.exec("DELETE FROM species_name WHERE proposer_pid = ? AND status != 'approved'", pid);
+        this.sql.exec("UPDATE species_name SET proposer_pid = NULL WHERE proposer_pid = ?", pid);
+        this.sql.exec("UPDATE species_claim SET first_pid = NULL WHERE first_pid = ?", pid);
       }
-      for (const t of ["player", "activity", "action_log", "witness", "fog_lot", "craft", "survey", "harvest_log", "pseudonym"]) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid);
+      for (const t of ["player", "activity", "action_log", "witness", "fog_lot", "craft", "survey", "harvest_log", "field_find", "pseudonym"]) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid);
     });
   }
 

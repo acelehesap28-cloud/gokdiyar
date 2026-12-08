@@ -43,6 +43,18 @@ export const GameConfigSchema = z.strictObject({
   }),
   limits: z.strictObject({ dailyPatronSales: z.number().int().positive() }),
   relocation: z.strictObject({ cooldownDays: z.number().int().positive(), packingHours: z.number().int().positive() }),
+  discovery: z.strictObject({
+    firstPremiumBp: z.number().int().min(0).max(10000),
+    premiumRanks: z.number().int().positive(),
+    rarityWeights: z.strictObject({ common: z.number().int().positive(), uncommon: z.number().int().positive(), rare: z.number().int().positive() }),
+  }),
+  naming: z.strictObject({
+    enabled: z.boolean(),
+    minLen: z.number().int().positive(),
+    maxLen: z.number().int().positive(),
+    reportWindowH: z.number().int().positive(),
+    hideAtReports: z.number().int().positive(),
+  }),
 });
 export type GameConfig = z.infer<typeof GameConfigSchema>;
 

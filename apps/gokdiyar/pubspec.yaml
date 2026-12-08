@@ -45,7 +45,9 @@ flutter:
         - asset: assets/fonts/Caveat-Variable.ttf
   shaders:
     - shaders/scene.frag
+    - shaders/plate.frag
   assets:
     - assets/scene/mistcoast/
     - assets/letters/selin/
     - assets/letters/lin/
+    - assets/species/

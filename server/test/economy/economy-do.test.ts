@@ -4,6 +4,39 @@ import type { EconomyDO } from "../../src/economy/economy-do";
 import { Ledger } from "../../src/economy/ledger";
 
 describe("EconomyDO", () => {
+  it("test-only RPCs refuse outside ENV=dev", async () => {
+    const stub = env.ECONOMY.get(env.ECONOMY.newUniqueId());
+    const r = await runInDurableObject(stub, (inst: EconomyDO) => {
+      const holder = inst as unknown as { env: Record<string, unknown> };
+      const saved = holder.env;
+      const tryAll = () =>
+        [
+          () => inst.setCatalogForTest([]),
+          () => inst.setNamingForTest({ enabled: false }),
+          () => inst.setFeedsSourceForTest({ hours: async () => [], forecast: async () => [], currentType: async () => null }),
+        ].map((f) => {
+          try {
+            f();
+            return "ok";
+          } catch (e) {
+            return String(e);
+          }
+        });
+      try {
+        const dev = tryAll();
+        holder.env = { ...saved, ENV: "production" };
+        const prod = tryAll();
+        holder.env = { ...saved, ENV: undefined };
+        const unset = tryAll();
+        return { dev, prod, unset };
+      } finally {
+        holder.env = saved;
+      }
+    });
+    expect(r.dev).toEqual(["ok", "ok", "ok"]);
+    for (const x of [...r.prod, ...r.unset]) expect(x).toMatch(/dev only/);
+  });
+
   it("idempotent under concurrent duplicates", async () => {
     const stub = env.ECONOMY.get(env.ECONOMY.idFromName("concurrency"));
     const ids = await runInDurableObject(stub, (_i: EconomyDO, state) => {

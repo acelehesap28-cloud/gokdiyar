@@ -4,6 +4,7 @@ import { AuthError, KeysUnavailableError, appCheckJwks, firebaseIdJwks, verifyAp
 import type { Env } from "./env";
 import { deleteAccountHandler, deletePage, privacyPage, webDeleteHandler } from "./routes/account";
 import { actHandler } from "./routes/act";
+import { modDecideHandler, modQueueHandler } from "./routes/mod";
 import { syncHandler } from "./routes/sync";
 
 export { EconomyDO } from "./economy/economy-do";
@@ -47,6 +48,9 @@ export function createApp(deps: AppDeps) {
   app.post("/v1/sync", syncHandler);
   app.post("/v1/act", actHandler);
   app.delete("/v1/account", deleteAccountHandler);
+  // Founder moderation: the uid must also be in ADMIN_UIDS (checked in the handlers).
+  app.post("/v1/mod/queue", modQueueHandler);
+  app.post("/v1/mod/decide", modDecideHandler);
 
   // Public pages (no auth): privacy notice and account deletion without the app.
   app.get("/gizlilik", privacyPage);

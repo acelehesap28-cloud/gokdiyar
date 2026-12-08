@@ -109,5 +109,192 @@
       },
       "salesLeftToday": 15
     }
-  ]
+  ],
+  "discovery": {
+    "availableToday": false,
+    "today": null
+  },
+  "atlas": [
+    {
+      "id": "aurora-veil-medusa",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "bellhusk-seed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "breathing-fan-lichen",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "cascade-glass-reed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "comet-tail-seed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "condenser-reed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "constellation-moth",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "contour-dew-moth",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "cupbell-reed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "drip-fringe-lichen",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "fog-choir-bell",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "fog-thistle-seed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "fog-veil-drifter",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "frost-flute-reed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "frostlace-moth",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "hearth-lantern",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "lattice-lantern",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "leaf-shelter-lantern",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "mirror-dust-moth",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "night-plume-seed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "path-spore-lantern",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "patter-moth",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "pearl-ring-lichen",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "puddle-mirror-lichen",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "rain-kite-seed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "raindrum-medusa",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "rainwell-lantern",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "splashcup-seed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "star-salt-lichen",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "star-salt-medusa",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "star-tip-reed",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "stormvein-moth",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "stream-ribbon-medusa",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "tideflat-chain-lantern",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "turning-lichen",
+      "found": false,
+      "finders": 0
+    },
+    {
+      "id": "whisper-reed",
+      "found": false,
+      "finders": 0
+    }
+  ],
+  "moderator": false
 }

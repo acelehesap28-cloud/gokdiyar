@@ -1,0 +1,1025 @@
+{
+  "version": 1,
+  "morphemes": {
+    "genus": {
+      "medusa": ["velomedusa", "nimbolla", "halicampa", "aerocyma"],
+      "moth": ["nebulepis", "pruinaria", "umbrapsyche", "rorilla"],
+      "lichen": ["flabellichen", "petraflabra", "lumicrusta", "rorimantia"],
+      "seed": ["pappiflora", "vagicarpa", "plumacarpa", "anemocarpa"],
+      "reed": ["vitricalamus", "hyalarundo", "calamovitra", "sonarundo"],
+      "lantern": ["lucernula", "sporolampas", "photocysta", "lampadella"]
+    },
+    "epithet": ["nebulosa", "pluvialis", "nocturna", "lucida", "serena", "vaga", "tenera", "placida", "argentea", "caerulea", "aurea", "pallida"],
+    "fallbackEpithet": ["ignota", "incognita", "innominata", "nova", "quaesita", "silens"]
+  },
+  "species": [
+    {
+      "id": "fog-veil-drifter",
+      "kind": "fauna",
+      "bodyPlan": "medusa",
+      "weather": "fog",
+      "rarity": "common",
+      "habitat": "basalt-sea-cliffs",
+      "palette": ["#A9A7C6", "#E8EEF2", "#7FB8C4", "#C9B6E4"],
+      "features": [
+        "palm-sized translucent bell beaded with fog droplets",
+        "long silk-fine trailing threads",
+        "faint pearl glow along the bell rim",
+        "drifting slowly through cliff-top fog"
+      ],
+      "promptSeed": 10101,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Bazalt yalıların üstündeki sis",
+          "note": "Sis yalıya çöktüğünde ortaya çıkıyor, avuç kadar bir çan. Damlaları içip ağırlaşıyor, sonra yine süzülüyor. Kampın üstünden geçerken ipliklerine değen her damla bir an parlıyor. Bu sabah on dördünü saydım."
+        },
+        "en": {
+          "habitat": "Fog above the basalt sea cliffs",
+          "note": "A bell no bigger than my palm, heavy with the fog it drinks. When it has had enough it sinks a little, then rises again. I counted fourteen over camp this morning, then gladly stopped counting."
+        }
+      },
+      "epithets": ["nebulosa", "rorida", "pallens", "lenta", "vaporis"]
+    },
+    {
+      "id": "fog-choir-bell",
+      "kind": "fauna",
+      "bodyPlan": "medusa",
+      "weather": "fog",
+      "rarity": "rare",
+      "habitat": "open-fog-banks",
+      "palette": ["#6B5B95", "#A9A7C6", "#D8CCEB", "#2E2A4A"],
+      "features": [
+        "tent-sized translucent bell with ribbed folds",
+        "hundreds of slow trailing veils",
+        "low violet glow from inside the bell",
+        "looming out of thick fog over open water"
+      ],
+      "promptSeed": 10102,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Körfezin üstündeki açık sis tabakaları",
+          "note": "Önce sesini duydum: göğsümde hissettiğim alçak bir uğultu. Sonra sisin içinde çadır büyüklüğünde bir çan belirdi, mor bir ışıkla. Yanından geçerken kamp ateşi bile titredi. Böyle bir an insana yeter."
+        },
+        "en": {
+          "habitat": "Open fog banks over the sound",
+          "note": "I heard it before I saw it, a hum low enough to feel in the ribs. Then a bell the size of our tent loomed out of the fog, lit violet from within. Even the campfire leaned toward it."
+        }
+      },
+      "epithets": ["cantans", "magna", "profunda", "vesperalis", "sonora"]
+    },
+    {
+      "id": "contour-dew-moth",
+      "kind": "fauna",
+      "bodyPlan": "moth",
+      "weather": "fog",
+      "rarity": "common",
+      "habitat": "cliff-top-heath",
+      "palette": ["#C8CCD4", "#8E93A6", "#F2F0EA", "#5D6B73"],
+      "features": [
+        "moth seen from directly above with wings spread flat",
+        "silver wings patterned with fine contour-like lines",
+        "dense pale fur ruff covering the head",
+        "dew beads caught along the wing edges"
+      ],
+      "promptSeed": 10103,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Yalı üstü fundalık",
+          "note": "Kanatlarındaki ince çizgiler Selin'in eş yükselti eğrilerine öyle benziyor ki ona gösterdim; güldü, sonra defterine çizdi. Çiyi kanat kenarlarında topluyor, sabah güneşinde de yavaşça içiyor."
+        },
+        "en": {
+          "habitat": "Heath above the cliffs",
+          "note": "The fine lines on its wings look so much like Selin's contour maps that I showed her one. She laughed, then copied it into her book. It gathers dew along the wing edges and sips it at sunrise."
+        }
+      },
+      "epithets": ["isohypsa", "argentea", "rorifera", "mappata", "tenuis"]
+    },
+    {
+      "id": "mirror-dust-moth",
+      "kind": "fauna",
+      "bodyPlan": "moth",
+      "weather": "fog",
+      "rarity": "uncommon",
+      "habitat": "pine-edges-in-fog",
+      "palette": ["#DCE3E8", "#A9A7C6", "#9BA8AE", "#F7F4FA"],
+      "features": [
+        "moth seen from directly above",
+        "wings of pale mirror-like scales reflecting the fog",
+        "soft grey velvet body with feathered antennae",
+        "scales shedding a faint glittering dust"
+      ],
+      "promptSeed": 10104,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Sisli çam kıyıları",
+          "note": "Kanat pulları ayna gibi; sisin içinde neredeyse görünmez oluyor, yalnızca kıpırdadığında havada bir parıltı kalıyor. Elime konan birinden kalan toz akşama kadar parladı."
+        },
+        "en": {
+          "habitat": "Pine edges in fog",
+          "note": "Its scales are tiny mirrors, so in fog it all but vanishes; only a shimmer marks where it moved. One landed on my hand, and the dust it left glowed until supper."
+        }
+      },
+      "epithets": ["specularis", "nitens", "pulverea", "candida", "reflexa"]
+    },
+    {
+      "id": "breathing-fan-lichen",
+      "kind": "flora",
+      "bodyPlan": "lichen",
+      "weather": "fog",
+      "rarity": "common",
+      "habitat": "wet-basalt-boulders",
+      "palette": ["#B7C1C9", "#E58F7A", "#2F3437", "#DDE5EA"],
+      "features": [
+        "overlapping fan-shaped lichen lobes on dark basalt",
+        "pale sky-grey fans with coral-pink edges",
+        "fans open and swollen with fog moisture",
+        "tiny droplets beaded on every lobe"
+      ],
+      "promptSeed": 10105,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Islak bazalt kayalar",
+          "note": "Kuru havada kâğıt gibi büzülüyor. Sis gelince yelpazeleri açılıyor, kenarları mercan rengine dönüyor. Sisli sabahlarda kaya nefes alıyor sanırsınız. Selin'le bir sabahı yalnızca onu seyrederek geçirdik."
+        },
+        "en": {
+          "habitat": "Wet basalt boulders",
+          "note": "In dry air it curls like old paper. When the fog comes in, the fans unfold and their edges flush coral. On misty mornings the whole boulder seems to be breathing."
+        }
+      },
+      "epithets": ["respirans", "flabellata", "corallina", "humida", "patens"]
+    },
+    {
+      "id": "pearl-ring-lichen",
+      "kind": "flora",
+      "bodyPlan": "lichen",
+      "weather": "fog",
+      "rarity": "rare",
+      "habitat": "sheltered-rock-hollows",
+      "palette": ["#EDE6DF", "#C9B6E4", "#A8B9C2", "#5A5560"],
+      "features": [
+        "concentric rings of pearly lichen fans in a sheltered rock hollow",
+        "each ring a slightly different shade of pearl and lilac",
+        "soft iridescent sheen in diffuse fog light",
+        "rosette nearly a metre across"
+      ],
+      "promptSeed": 10106,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Rüzgârsız kaya oyukları",
+          "note": "İç içe halkalar, her biri inci renginin başka bir tonunda. Her halkanın bir sisli mevsim olduğunu düşünüyorum; öyleyse bu taşın üstünde yüzyıllar birikmiş. Dokunmadım. Yalnızca baktım, uzun uzun."
+        },
+        "en": {
+          "habitat": "Sheltered rock hollows",
+          "note": "Rings within rings, each a different shade of pearl. If every ring is one foggy season, as I suspect, then centuries are written on this stone. I did not touch it. I only looked, for a long while."
+        }
+      },
+      "epithets": ["annalis", "margaritacea", "perennis", "concentrica", "memor"]
+    },
+    {
+      "id": "fog-thistle-seed",
+      "kind": "flora",
+      "bodyPlan": "seed",
+      "weather": "fog",
+      "rarity": "common",
+      "habitat": "heather-slopes",
+      "palette": ["#F4F1E8", "#D9C27E", "#8C7A9B", "#B8C2B0"],
+      "features": [
+        "single drifting seed under a silk parachute of fine white filaments",
+        "filaments heavy with fog droplets",
+        "pale gold seed body",
+        "floating a hand's height above heather"
+      ],
+      "promptSeed": 10107,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Funda yamaçları",
+          "note": "Kuru günlerde yerinden kıpırdamıyor. Sis yükselince ipek şemsiyesi nemi emip açılıyor ve tohum ağır ağır havalanıyor. Bir sabah yamaç binlercesiyle doldu; Mateo aralarından karda yürür gibi sessizce geçti."
+        },
+        "en": {
+          "habitat": "Heather slopes",
+          "note": "On dry days it will not budge. When the fog rises, its silk parasol drinks the damp, opens, and lifts the seed away. One morning the slope filled with thousands; Mateo walked through as quietly as through snow."
+        }
+      },
+      "epithets": ["pappata", "volitans", "humidipeta", "sericea", "errans"]
+    },
+    {
+      "id": "bellhusk-seed",
+      "kind": "flora",
+      "bodyPlan": "seed",
+      "weather": "fog",
+      "rarity": "uncommon",
+      "habitat": "foggy-dune-grass",
+      "palette": ["#C9B6E4", "#EAE2F2", "#A3A07A", "#7D7294"],
+      "features": [
+        "small seed inside a hollow lilac bell-shaped husk",
+        "translucent husk walls veined like a leaf",
+        "tumbling slowly through fog over dune grass",
+        "a fine ring of condensed droplets on the rim"
+      ],
+      "promptSeed": 10108,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Sisli kumul otları",
+          "note": "Kabuğu küçük, içi boş bir çan. Rüzgârda yuvarlandıkça zar zor duyulan bir çınlama çıkarıyor. Lin birkaçını çay bardağına koyup dinledi; ben de dinledim. Sis kalkınca çınlama da susuyor."
+        },
+        "en": {
+          "habitat": "Foggy dune grass",
+          "note": "Its husk is a hollow lilac bell that chimes, just barely, as it tumbles. Lin put a few in a teacup to listen, and so did I. When the fog lifts, the chiming stops."
+        }
+      },
+      "epithets": ["tintinnans", "cava", "lilacina", "rotans", "tenera"]
+    },
+    {
+      "id": "condenser-reed",
+      "kind": "flora",
+      "bodyPlan": "reed",
+      "weather": "fog",
+      "rarity": "common",
+      "habitat": "tide-pool-margins",
+      "palette": ["#E6F0F0", "#9FC7BE", "#5E7F7A", "#A9A7C6"],
+      "features": [
+        "clusters of hollow glass-clear reeds",
+        "reeds beaded with condensed fog water",
+        "droplets running down the stems into a shallow pool",
+        "soft silver-green tint at the base"
+      ],
+      "promptSeed": 10109,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Gelgit havuzu kıyıları",
+          "note": "İçi boş, cam gibi saydam sazlar. Sisi yakalayıp damla damla dibine indiriyorlar; her kümenin altında küçük, tatlı bir gölcük oluşuyor. Lin'in bu sabahki çayı bu sudan. Tadı yağmur gibi."
+        },
+        "en": {
+          "habitat": "Tide-pool margins",
+          "note": "Hollow reeds, clear as glass. They catch the fog and walk it down their stems drop by drop, so every clump stands in its own small pool of sweet water. Lin made the morning tea from it."
+        }
+      },
+      "epithets": ["vitrea", "stillans", "fistulosa", "limpida", "guttata"]
+    },
+    {
+      "id": "whisper-reed",
+      "kind": "flora",
+      "bodyPlan": "reed",
+      "weather": "fog",
+      "rarity": "uncommon",
+      "habitat": "estuary-reed-beds",
+      "palette": ["#D7CFEA", "#A9A7C6", "#8FA39A", "#F1EEF6"],
+      "features": [
+        "tall slender glass-like reeds with tiny pores along their length",
+        "pale lavender tint",
+        "fog visibly flowing through the reed bed",
+        "reeds swaying in a gentle curve"
+      ],
+      "promptSeed": 10110,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Haliç sazlıkları",
+          "note": "Gövdelerindeki minik deliklerden sis geçtikçe fısıltıya benzer bir ses çıkıyor. Sazlık hiç susmuyor, ama kimseyi rahatsız da etmiyor. Gece çadırda yatarken onu dinlemek çok huzurlu."
+        },
+        "en": {
+          "habitat": "Estuary reed beds",
+          "note": "Fog slipping through the tiny pores along each stem makes a sound like someone whispering in the next room. The reed bed never quite falls silent. I find it a gentle thing to fall asleep to."
+        }
+      },
+      "epithets": ["susurrans", "perforata", "gracilis", "flexa", "violacea"]
+    },
+    {
+      "id": "path-spore-lantern",
+      "kind": "fauna",
+      "bodyPlan": "lantern",
+      "weather": "fog",
+      "rarity": "common",
+      "habitat": "cliff-path-hollows",
+      "palette": ["#E2B13C", "#F5DFA8", "#6E6A7E", "#A9A7C6"],
+      "features": [
+        "translucent round sac drifting just above the ground",
+        "a cloud of softly glowing amber spores inside",
+        "fine hair-like tendrils trailing beneath",
+        "warm glow diffused by the surrounding fog"
+      ],
+      "promptSeed": 10111,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Patika kenarındaki çukurlar",
+          "note": "Yere yakın süzülen saydam bir kese; içinde kehribar renkli sporlar ışıldıyor. Sisli akşamlarda patikada tek tük beliriyor, sanki biri bize yol gösteriyor. Hayvan mı, koloni mi, hâlâ emin değilim."
+        },
+        "en": {
+          "habitat": "Hollows along the cliff path",
+          "note": "A clear sac drifting at knee height, full of softly glowing amber spores. On foggy evenings a few appear along the cliff path, as if someone had set them out for us. Animal or colony? I am still unsure."
+        }
+      },
+      "epithets": ["lucens", "sporifera", "vagans", "ambrina", "humilis"]
+    },
+    {
+      "id": "tideflat-chain-lantern",
+      "kind": "fauna",
+      "bodyPlan": "lantern",
+      "weather": "fog",
+      "rarity": "uncommon",
+      "habitat": "tide-flats",
+      "palette": ["#9ED9B0", "#3F6E62", "#C7D8D0", "#A9A7C6"],
+      "features": [
+        "a chain of small pale-green glowing sacs joined by thin threads",
+        "drifting low over wet tide flats in fog",
+        "reflections on the wet sand",
+        "the sacs brightening one after another"
+      ],
+      "promptSeed": 10112,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Gelgit düzlükleri",
+          "note": "İnce ipliklerle birbirine bağlı küçük yeşil keseler. Işıkları sırayla yanıp sönüyor, bir uçtan öbür uca dalga gibi. Islak kumdaki yansımaları da aynı ritmi tutuyor. Saatlerce izledim."
+        },
+        "en": {
+          "habitat": "Tide flats",
+          "note": "Little green sacs strung together on fine threads. Their light passes from one to the next like a slow wave, and their reflections on the wet sand keep the same rhythm. I watched for hours."
+        }
+      },
+      "epithets": ["catenata", "pulsans", "litoralis", "viridula", "concors"]
+    },
+    {
+      "id": "raindrum-medusa",
+      "kind": "fauna",
+      "bodyPlan": "medusa",
+      "weather": "rain",
+      "rarity": "common",
+      "habitat": "wet-meadows",
+      "palette": ["#3FA3A6", "#BFE6E4", "#4A5A63", "#7FC8C2"],
+      "features": [
+        "translucent bell with a rain-rippled surface",
+        "rings of teal light spreading where raindrops strike",
+        "short frilled tentacles",
+        "floating low over a wet meadow in rain"
+      ],
+      "promptSeed": 10201,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Islak çayırlar",
+          "note": "Kubbesine her yağmur damlası değdiğinde camgöbeği bir halka yayılıyor. Sağanakta çayırın üstü bu halkalarla doluyor. Yağmur dinince otların arasına iniyor ve sabırla bekliyor."
+        },
+        "en": {
+          "habitat": "Wet meadows",
+          "note": "Every raindrop that strikes its bell sends out a ring of teal light. In a downpour the meadow fills with rings. When the rain stops it settles among the grasses and waits, quite patiently."
+        }
+      },
+      "epithets": ["pluvialis", "tympana", "undulata", "caerulea", "madida"]
+    },
+    {
+      "id": "stream-ribbon-medusa",
+      "kind": "fauna",
+      "bodyPlan": "medusa",
+      "weather": "rain",
+      "rarity": "uncommon",
+      "habitat": "rain-swollen-streams",
+      "palette": ["#2F8F9D", "#9AD1C9", "#5B6F8C", "#E1F2EF"],
+      "features": [
+        "long ribbon-shaped translucent body rippling like a banner",
+        "drifting just above a rain-swollen stream",
+        "iridescent blue-green edges",
+        "fine streaks of rain around it"
+      ],
+      "promptSeed": 10202,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Yağmurla kabaran dereler",
+          "note": "Bir kurdele kadar ince ve uzun. Derenin hemen üstünde suyun akışına uyarak dalgalanıyor; akıntıyla yarışmıyor, onunla dans ediyor. Kenarları yağmurda sedef gibi parlıyor."
+        },
+        "en": {
+          "habitat": "Rain-swollen streams",
+          "note": "Thin and long as a ribbon, it rides just above the stream, rippling with the current rather than against it. In rain its edges shimmer like the inside of a shell."
+        }
+      },
+      "epithets": ["fluitans", "taeniata", "rivalis", "iridea", "longa"]
+    },
+    {
+      "id": "patter-moth",
+      "kind": "fauna",
+      "bodyPlan": "moth",
+      "weather": "rain",
+      "rarity": "common",
+      "habitat": "pine-forest-floor",
+      "palette": ["#4A525A", "#3FA3A6", "#9AA4AA", "#1F2529"],
+      "features": [
+        "moth seen from directly above with wings spread",
+        "dark slate wings with a waxy water-beading sheen",
+        "raindrops rolling off the wings as beads",
+        "small teal spots arranged like ripples"
+      ],
+      "promptSeed": 10203,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Çam ormanı zemini",
+          "note": "Yalnızca yağmurda uçuyor. Kanatları mumlu; damlalar üstünde boncuk gibi yuvarlanıp düşüyor. Bazen çadır bezine konup bizimle birlikte yağmuru dinlediği oluyor."
+        },
+        "en": {
+          "habitat": "Pine forest floor",
+          "note": "It flies only in rain. Its wings are waxed so well that drops roll off them like beads. Now and then one settles on the tent canvas and listens to the rain with us."
+        }
+      },
+      "epithets": ["impluvia", "cerata", "guttifera", "ardesia", "pluviphila"]
+    },
+    {
+      "id": "stormvein-moth",
+      "kind": "fauna",
+      "bodyPlan": "moth",
+      "weather": "rain",
+      "rarity": "rare",
+      "habitat": "storm-ridges",
+      "palette": ["#1E2147", "#F4F6FF", "#6B5B95", "#3FA3A6"],
+      "features": [
+        "large moth seen from directly above with wings spread",
+        "deep indigo wings with luminous white veins",
+        "veins glowing faintly as if holding lightning",
+        "rain-dark rock beneath"
+      ],
+      "promptSeed": 10204,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Fırtına sırtları",
+          "note": "İki avucum kadar büyük. Şimşek çaktıktan sonra kanat damarları bir süre ışıldıyor, sanki ışığı saklıyor. Yalnızca bir kez gördüm, gece yarısı, sırtın üstünde. O an hâlâ içimde parlıyor."
+        },
+        "en": {
+          "habitat": "Storm ridges",
+          "note": "As wide as both my hands. After a flash of lightning its veins glow for a while, as though it keeps the light. I have seen it once, at midnight on the ridge, and the memory still glows."
+        }
+      },
+      "epithets": ["fulgurans", "magnifica", "nocturna", "venosa", "tonans"]
+    },
+    {
+      "id": "puddle-mirror-lichen",
+      "kind": "flora",
+      "bodyPlan": "lichen",
+      "weather": "rain",
+      "rarity": "common",
+      "habitat": "flat-path-stones",
+      "palette": ["#24453A", "#5E8C77", "#BFD3DA", "#3FA3A6"],
+      "features": [
+        "glossy dark-green lichen fans on a flat stone",
+        "surface turned mirror-bright by rain",
+        "raindrops beading on the lobes",
+        "overcast sky reflected in the lichen"
+      ],
+      "promptSeed": 10205,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Patika boyundaki düz taşlar",
+          "note": "Kuruyken sıradan, koyu yeşil bir leke. Yağmur yağınca öyle parlıyor ki taşın üstünde küçük bir ayna duruyor sanırsınız; bulutlar içinden akıp gidiyor."
+        },
+        "en": {
+          "habitat": "Flat stones along the path",
+          "note": "Dry, it is an ordinary dark-green smudge. Wet, it shines so brightly that the stone seems to hold a small mirror, with the clouds sliding across it."
+        }
+      },
+      "epithets": ["madefacta", "speculifera", "nigrescens", "glabra", "lucida"]
+    },
+    {
+      "id": "drip-fringe-lichen",
+      "kind": "flora",
+      "bodyPlan": "lichen",
+      "weather": "rain",
+      "rarity": "uncommon",
+      "habitat": "old-pine-branches",
+      "palette": ["#D9A441", "#7A5A2B", "#C9D6D2", "#2E3B36"],
+      "features": [
+        "pendant lichen hanging in long fringes from branches",
+        "amber-gold strands with a drop at each tip",
+        "rain dripping off in silver threads",
+        "dim forest light"
+      ],
+      "promptSeed": 10206,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Yaşlı çam dalları",
+          "note": "Dallardan saçak saçak sarkıyor, kehribar renginde. Her ucunda bir damla asılı duruyor. Yağmur geçtikten sonra orman bir saat daha ince ince damlıyor, hep onun sayesinde."
+        },
+        "en": {
+          "habitat": "Old pine branches",
+          "note": "It hangs from the branches in amber fringes, a drop at every tip. Thanks to it the forest goes on raining softly for an hour after the real rain has passed."
+        }
+      },
+      "epithets": ["pendula", "fimbriata", "aurea", "stillicidia", "comata"]
+    },
+    {
+      "id": "splashcup-seed",
+      "kind": "flora",
+      "bodyPlan": "seed",
+      "weather": "rain",
+      "rarity": "common",
+      "habitat": "mossy-banks",
+      "palette": ["#E8735A", "#4F7A4A", "#B9D3B0", "#3FA3A6"],
+      "features": [
+        "tiny cup-shaped pods holding glossy seeds",
+        "a raindrop striking a cup and splashing seeds out",
+        "bright coral seeds against wet moss",
+        "close-up with rain in the air"
+      ],
+      "promptSeed": 10207,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Yosunlu yamaçlar",
+          "note": "Tohumlar minicik kâselerde bekliyor. Bir yağmur damlası tam isabet edince hepsi birden fırlıyor, bir karış öteye. Bitki tohumunu yağmura emanet ediyor; bence çok akıllıca."
+        },
+        "en": {
+          "habitat": "Mossy banks",
+          "note": "The seeds wait in tiny cups. When a raindrop lands just so, out they leap, a hand's length away. The plant trusts its children to the rain, which strikes me as very wise."
+        }
+      },
+      "epithets": ["cyathiformis", "saltans", "coralina", "pluvicarpa", "exiliens"]
+    },
+    {
+      "id": "rain-kite-seed",
+      "kind": "flora",
+      "bodyPlan": "seed",
+      "weather": "rain",
+      "rarity": "uncommon",
+      "habitat": "forest-clearings",
+      "palette": ["#A6D8D4", "#2D4F4A", "#E5F1EE", "#3FA3A6"],
+      "features": [
+        "broad translucent winged seed shaped like a small kite",
+        "pale teal wing with fine dark veins",
+        "gliding through slanting rain",
+        "dark wet forest behind"
+      ],
+      "promptSeed": 10208,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Orman açıklıkları",
+          "note": "Kanatlı bir tohum, küçük bir uçurtma gibi. Yalnızca yağmurda dalından ayrılıyor; ıslanan kanat ağırlaşıp eğik yağmurla birlikte süzülüyor. Mateo üç tanesini şapkasında taşıyıp getirdi."
+        },
+        "en": {
+          "habitat": "Forest clearings",
+          "note": "A winged seed shaped like a small kite. It lets go only in rain, when the wet wing grows heavy enough to glide along the slanting drops. Mateo carried three home in his hat."
+        }
+      },
+      "epithets": ["planans", "alata", "pluviosa", "translucens", "vagula"]
+    },
+    {
+      "id": "cupbell-reed",
+      "kind": "flora",
+      "bodyPlan": "reed",
+      "weather": "rain",
+      "rarity": "common",
+      "habitat": "rain-pools-in-dunes",
+      "palette": ["#CFE8E6", "#3FA3A6", "#7C8B6F", "#E9E4D4"],
+      "features": [
+        "short glass-like reeds with small cupped tops",
+        "raindrops striking the cups",
+        "faint teal shimmer",
+        "reflections in a rain pool at the base"
+      ],
+      "promptSeed": 10209,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Kumul aralarındaki yağmur gölcükleri",
+          "note": "Kısa, cam gibi sazlar; uçları küçük birer fincan. Yağmur başlayınca her damla ince bir tın çıkarıyor. Bütün gölcük çalan bir çan kulesine dönüyor, ama çok, çok kısık sesle."
+        },
+        "en": {
+          "habitat": "Rain pools between the dunes",
+          "note": "Short glassy reeds, each topped with a tiny cup. When rain begins, every drop strikes a thin note, and the whole pool becomes a bell tower played very, very quietly."
+        }
+      },
+      "epithets": ["tinniens", "calyculata", "brevis", "aquatilis", "vitrella"]
+    },
+    {
+      "id": "cascade-glass-reed",
+      "kind": "flora",
+      "bodyPlan": "reed",
+      "weather": "rain",
+      "rarity": "rare",
+      "habitat": "waterfall-gorges",
+      "palette": ["#BFE3F0", "#2C7DA0", "#7FE0E8", "#1C2E36"],
+      "features": [
+        "very tall glass-clear reeds with spiral ridges",
+        "rainwater spiralling down inside the hollow stems",
+        "faint blue bioluminescence in the moving water",
+        "misty waterfall gorge behind"
+      ],
+      "promptSeed": 10210,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Şelale boğazları",
+          "note": "Boyu iki insan boyunu geçiyor. Yağmur suyu gövdenin içinde sarmal çizerek iniyor ve inerken mavi bir ışıkla parlıyor. Boğazın dibinde nefesimi tutup durdum. Gördüğüm en güzel bitki olabilir."
+        },
+        "en": {
+          "habitat": "Waterfall gorges",
+          "note": "Taller than two people stacked. Rainwater spirals down inside the hollow stem and glows blue as it falls. I stood at the bottom of the gorge holding my breath. It may be the loveliest plant I have met."
+        }
+      },
+      "epithets": ["spiralis", "cataracta", "gigantea", "luminifera", "regalis"]
+    },
+    {
+      "id": "leaf-shelter-lantern",
+      "kind": "fauna",
+      "bodyPlan": "lantern",
+      "weather": "rain",
+      "rarity": "common",
+      "habitat": "beneath-broad-leaves",
+      "palette": ["#3FA3A6", "#A8E0DA", "#2F4A3A", "#6E9A5B"],
+      "features": [
+        "small teal-glowing spore sac sheltering under a broad leaf",
+        "raindrops falling all around it",
+        "soft glow lighting the wet leaf from beneath",
+        "fine tendrils clinging to the stem"
+      ],
+      "promptSeed": 10211,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Geniş yaprakların altı",
+          "note": "Yağmur başlayınca geniş bir yaprağın altına sığınıp oradan ışıldıyor. Orman içeriden aydınlatılmış küçük şemsiyelerle doluyor. Düşününce biz de çadırda aynısını yapıyoruz."
+        },
+        "en": {
+          "habitat": "Beneath broad leaves",
+          "note": "When the rain starts it tucks itself under a broad leaf and glows from there, so the forest fills with small umbrellas lit from within. We do much the same in our tent, come to think of it."
+        }
+      },
+      "epithets": ["latens", "subfolia", "modesta", "caerulescens", "pendens"]
+    },
+    {
+      "id": "rainwell-lantern",
+      "kind": "fauna",
+      "bodyPlan": "lantern",
+      "weather": "rain",
+      "rarity": "uncommon",
+      "habitat": "rain-filled-hollows",
+      "palette": ["#E9C46A", "#F7E7B4", "#3B4A52", "#3FA3A6"],
+      "features": [
+        "a cluster of floating spore sacs rising from a rain-filled hollow",
+        "each sac glowing pale gold",
+        "rising slowly like bubbles",
+        "rain splashing in the pool beneath"
+      ],
+      "promptSeed": 10212,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Yağmurla dolan çukurlar",
+          "note": "Yağmurla dolan çukurlardan kabarcık gibi yükseliyorlar, altın sarısı. Birkaç metre çıkınca durup asılı kalıyorlar. Lin onlara 'çorba buharı' diyor; bilimsel bir ad değil ama yerinde."
+        },
+        "en": {
+          "habitat": "Rain-filled hollows",
+          "note": "They rise out of rain-filled hollows like golden bubbles, climb a few metres, then hang there. Lin calls them soup steam. Not a scientific name, but not a wrong one either."
+        }
+      },
+      "epithets": ["ascendens", "bullata", "aurescens", "fontana", "levis"]
+    },
+    {
+      "id": "star-salt-medusa",
+      "kind": "fauna",
+      "bodyPlan": "medusa",
+      "weather": "clear_night",
+      "rarity": "common",
+      "habitat": "night-sky-over-the-lake",
+      "palette": ["#6B5B95", "#7FE7F0", "#1B1B3A", "#F2EFFF"],
+      "features": [
+        "small translucent bell drifting high in a clear night sky",
+        "bell flecked with tiny glints like salt crystals",
+        "cyan and violet glow",
+        "stars visible through its body"
+      ],
+      "promptSeed": 10301,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Göl üstündeki açık gece göğü",
+          "note": "Açık gecelerde yükseklere çıkıyor; kubbesindeki tuz kristalleri yıldız ışığını tutuyor. Bazen hangisi yıldız, hangisi medüz, ayırt edemiyorum. Galiba bu belirsizliği seviyorum."
+        },
+        "en": {
+          "habitat": "Clear night sky over the lake",
+          "note": "On clear nights it climbs high, and the salt crystals in its bell catch the starlight. Sometimes I cannot tell which points are stars and which are medusae. I think I like not knowing."
+        }
+      },
+      "epithets": ["stellata", "salina", "alta", "serena", "cyanea"]
+    },
+    {
+      "id": "aurora-veil-medusa",
+      "kind": "fauna",
+      "bodyPlan": "medusa",
+      "weather": "clear_night",
+      "rarity": "uncommon",
+      "habitat": "high-mountain-air",
+      "palette": ["#56E39F", "#8E6CCF", "#141634", "#C6F7E2"],
+      "features": [
+        "large bell trailing long curtain-like veils",
+        "veils shimmering green and violet like an aurora",
+        "drifting slowly against a starry sky",
+        "mountain silhouettes far below"
+      ],
+      "promptSeed": 10302,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Yüksek dağ havası",
+          "note": "Arkasından perde perde tüller sürükleniyor, yeşil ve mor. Kutup ışıklarının olduğu gecelerde ikisini ayırmak neredeyse imkânsız; belki de birbirlerini taklit ediyorlar."
+        },
+        "en": {
+          "habitat": "High mountain air",
+          "note": "It trails veil after veil of green and violet behind it. On aurora nights the two are almost impossible to tell apart. Perhaps each is imitating the other."
+        }
+      },
+      "epithets": ["borealis", "velata", "fulgida", "undans", "perlucida"]
+    },
+    {
+      "id": "constellation-moth",
+      "kind": "fauna",
+      "bodyPlan": "moth",
+      "weather": "clear_night",
+      "rarity": "common",
+      "habitat": "pale-shore-stones",
+      "palette": ["#1C2A55", "#E8ECFF", "#6B5B95", "#B9C4E8"],
+      "features": [
+        "moth seen from directly above with wings spread",
+        "midnight-blue wings dusted with tiny pale points like constellations",
+        "soft white fur ruff covering the head",
+        "resting on a pale stone under starlight"
+      ],
+      "promptSeed": 10303,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Kıyıdaki açık renk taşlar",
+          "note": "Kanatlarındaki benekler gerçek takımyıldızlara benziyor; Selin birinde Kuğu'yu bulduğuna yemin ediyor. Oysa bu dünyanın göğü bizimki değil. Belki de güve bizim bildiğimiz bir göğü hatırlıyor."
+        },
+        "en": {
+          "habitat": "Pale stones on the shore",
+          "note": "The specks on its wings look like real constellations; Selin swears she found Cygnus on one. Yet this world's sky is not ours. Perhaps the moth remembers a sky we know."
+        }
+      },
+      "epithets": ["astrifera", "constellata", "sideralis", "velutina", "quieta"]
+    },
+    {
+      "id": "frostlace-moth",
+      "kind": "fauna",
+      "bodyPlan": "moth",
+      "weather": "clear_night",
+      "rarity": "uncommon",
+      "habitat": "frosted-meadows",
+      "palette": ["#EAF6FB", "#CFE3EA", "#26324F", "#9FB6CC"],
+      "features": [
+        "moth seen from directly above",
+        "glass-clear wings with white lace-like vein patterns",
+        "starlight passing through the wings",
+        "frost crystals on the grass below"
+      ],
+      "promptSeed": 10304,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Kırağılı çayırlar",
+          "note": "Kanatları camdan, üzerinde dantel gibi beyaz damarlar. En soğuk, en açık gecelerde uçuyor; kırağıyla aynı saatte ortaya çıkıyor. Elime aldığımda ağırlığını neredeyse hissetmedim."
+        },
+        "en": {
+          "habitat": "Frosted meadows",
+          "note": "Glass wings laced with white veins. It flies on the coldest, clearest nights, arriving with the frost. When I held one, I could barely feel it at all."
+        }
+      },
+      "epithets": ["hyalina", "reticulata", "gelida", "diaphana", "nivea"]
+    },
+    {
+      "id": "star-salt-lichen",
+      "kind": "flora",
+      "bodyPlan": "lichen",
+      "weather": "clear_night",
+      "rarity": "common",
+      "habitat": "dark-sea-rocks",
+      "palette": ["#6B5B95", "#F4F1FF", "#2A2833", "#B7A6E0"],
+      "features": [
+        "crusty lichen rosettes on dark rock",
+        "tiny crystalline salt grains glittering on the lobes",
+        "faint violet phosphorescence",
+        "clear starry night"
+      ],
+      "promptSeed": 10305,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Deniz üstündeki kara kayalar",
+          "note": "Yaprakçıklarının üstünde minik tuz taneleri birikiyor ve gece mor bir ışıkla parlıyor. Lin bir tutam alıp tadına baktı; tuzlu, biraz da çiçeksi dedi. Ben bakmadım, ama merak ediyorum."
+        },
+        "en": {
+          "habitat": "Dark rocks above the sea",
+          "note": "Tiny salt grains gather on its lobes and give off a faint violet light at night. Lin tasted a pinch and declared it salty, a little floral. I did not try it. I am curious, though."
+        }
+      },
+      "epithets": ["salifera", "crystallina", "stellulata", "ianthina", "sicca"]
+    },
+    {
+      "id": "turning-lichen",
+      "kind": "flora",
+      "bodyPlan": "lichen",
+      "weather": "clear_night",
+      "rarity": "uncommon",
+      "habitat": "lakeside-boulders",
+      "palette": ["#AFC4E0", "#5B6E9A", "#E6EEF8", "#232A40"],
+      "features": [
+        "lichen fans on a pale boulder all tilted the same way",
+        "silver-blue lobes catching starlight",
+        "stars wheeling over the boulder",
+        "faint glow along the lobe edges"
+      ],
+      "promptSeed": 10306,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Göl kıyısı kayaları",
+          "note": "Gece boyunca yelpazeleri yavaşça dönüyor, hep en parlak yıldıza doğru. Akşam çizdiğim taslakla sabahki birbirini hiç tutmuyor. Önce kendi çizimimden şüphelendim, sonra anladım."
+        },
+        "en": {
+          "habitat": "Lakeside boulders",
+          "note": "Through the night its fans slowly turn, always toward the brightest star. My evening sketch and my morning sketch never agree. At first I doubted my drawing. Then I understood."
+        }
+      },
+      "epithets": ["vertens", "polaris", "fidelis", "nocticola", "argyrea"]
+    },
+    {
+      "id": "night-plume-seed",
+      "kind": "flora",
+      "bodyPlan": "seed",
+      "weather": "clear_night",
+      "rarity": "common",
+      "habitat": "hillside-grasslands",
+      "palette": ["#9CC9FF", "#1A2240", "#DDE8FF", "#6B5B95"],
+      "features": [
+        "drifting seed with a feathery glowing plume",
+        "pale blue light along each filament",
+        "many seeds rising under a clear starry sky",
+        "dark hillside below"
+      ],
+      "promptSeed": 10307,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Yamaç otlakları",
+          "note": "Tüyleri gece hafif mavi bir ışık veriyor. Rüzgârsız, açık gecelerde tohumlar ağır ağır havalanıyor; yamaç sanki göğe yıldız gönderiyor. Mateo bunu görünce uzun süre konuşmadı."
+        },
+        "en": {
+          "habitat": "Hillside grasslands",
+          "note": "Its plume glows a faint blue at night. On still, clear nights the seeds lift slowly, as if the hillside were sending stars up to the sky. Mateo saw it and said nothing for a long time."
+        }
+      },
+      "epithets": ["noctiflua", "plumosa", "glauca", "stellifera", "placida"]
+    },
+    {
+      "id": "comet-tail-seed",
+      "kind": "flora",
+      "bodyPlan": "seed",
+      "weather": "clear_night",
+      "rarity": "rare",
+      "habitat": "high-night-air",
+      "palette": ["#F6E7B0", "#FFFFFF", "#141A33", "#6B5B95"],
+      "features": [
+        "single seed trailing a long luminous tail of silk",
+        "white-gold glow",
+        "arcing across a dark starry sky above a lake",
+        "its reflection on still water"
+      ],
+      "promptSeed": 10308,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Göl üstünde yüksek gece havası",
+          "note": "Upuzun, ışıklı bir ipek kuyruk sürükleyen tek bir tohum. Gölün bir ucundan öbür ucuna geçti, suda da yansıdı. Rüya görmediğimden emin olmak için Selin'i uyandırdım. O da gördü."
+        },
+        "en": {
+          "habitat": "High night air above the lake",
+          "note": "A single seed trailing a long tail of glowing silk. It crossed the whole lake, its reflection crossing beneath it. I woke Selin to make sure I was not dreaming. She saw it too."
+        }
+      },
+      "epithets": ["caudata", "peregrina", "longinqua", "cometaris", "aurifila"]
+    },
+    {
+      "id": "star-tip-reed",
+      "kind": "flora",
+      "bodyPlan": "reed",
+      "weather": "clear_night",
+      "rarity": "common",
+      "habitat": "still-lake-shallows",
+      "palette": ["#E8F0FF", "#7FE7F0", "#0F1630", "#6B5B95"],
+      "features": [
+        "clusters of slender glass reeds",
+        "each reed glowing softly at its tip like a small star",
+        "still dark water around the base",
+        "starry sky reflected in the water"
+      ],
+      "promptSeed": 10309,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Durgun göl sığlıkları",
+          "note": "Gün boyu sıradan cam sazlar. Hava kararınca uçları birer yıldız gibi yanıyor, durgun suda yansımalarıyla ikiye katlanıyor. Gölün kıyısı göğün bir parçasına dönüşüyor."
+        },
+        "en": {
+          "habitat": "Still lake shallows",
+          "note": "By day, ordinary glass reeds. After dark each tip kindles like a small star, doubled in the still water, until the shore looks like a strip of sky that has come down to rest."
+        }
+      },
+      "epithets": ["apicalis", "stellans", "tranquilla", "nitida", "palustris"]
+    },
+    {
+      "id": "frost-flute-reed",
+      "kind": "flora",
+      "bodyPlan": "reed",
+      "weather": "clear_night",
+      "rarity": "uncommon",
+      "habitat": "frost-rimmed-lake-edges",
+      "palette": ["#CFE3EA", "#9EE8F0", "#1E2A3E", "#F5FBFD"],
+      "features": [
+        "tall frosted glass reeds with ringed joints",
+        "delicate hoarfrost feathers along the stems",
+        "pale cyan inner glow",
+        "clear star-filled sky"
+      ],
+      "promptSeed": 10310,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Buz tutmuş göl kenarları",
+          "note": "Hava soğudukça gövdeleri tok, flüt gibi bir ses veriyor. En açık gecelerde sazlık kendi kendine bir ezgi tutturuyor. Lin eşlik etmeye çalıştı; sazlar pek oralı olmadı."
+        },
+        "en": {
+          "habitat": "Frost-rimmed lake edges",
+          "note": "As the air cools, the stems give a soft, round, flute-like note. On the clearest nights the reed bed hums a tune to itself. Lin tried to harmonize; the reeds did not seem to mind."
+        }
+      },
+      "epithets": ["fistularis", "pruinosa", "canora", "annulata", "frigida"]
+    },
+    {
+      "id": "hearth-lantern",
+      "kind": "fauna",
+      "bodyPlan": "lantern",
+      "weather": "clear_night",
+      "rarity": "common",
+      "habitat": "around-campfires",
+      "palette": ["#E2B13C", "#FF8A4C", "#1B1B2F", "#F7E2B0"],
+      "features": [
+        "round spore lantern glowing warm amber",
+        "drifting near a campfire at night",
+        "sparks and spores mingling in the air",
+        "starry sky above"
+      ],
+      "promptSeed": 10311,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Kamp ateşlerinin çevresi",
+          "note": "Ateşimizi yaktığımız gecelerde birkaç tanesi gelip çevremizde süzülüyor. Sıcaklığı mı seviyorlar, sohbeti mi, bilmiyorum. Bazı akşamlar kıvılcımla sporu birbirinden ayırmak zor."
+        },
+        "en": {
+          "habitat": "Around campfires",
+          "note": "On nights when we light the fire, a few drift in and circle us. Whether they come for the warmth or the conversation, I cannot say. Some evenings the sparks and the spores are hard to tell apart."
+        }
+      },
+      "epithets": ["focalis", "calida", "ignicola", "fida", "rotunda"]
+    },
+    {
+      "id": "lattice-lantern",
+      "kind": "fauna",
+      "bodyPlan": "lantern",
+      "weather": "clear_night",
+      "rarity": "rare",
+      "habitat": "high-above-the-lake",
+      "palette": ["#F2F4FF", "#8E6CCF", "#0E1228", "#7FE7F0"],
+      "features": [
+        "vast drifting colony of hundreds of glowing sacs",
+        "sacs linked in a delicate hexagonal lattice",
+        "cool white and violet light",
+        "high above a mountain lake under stars"
+      ],
+      "promptSeed": 10312,
+      "art": "draft",
+      "text": {
+        "tr": {
+          "habitat": "Gölün çok yukarısı",
+          "note": "Yüzlerce ışıklı keseden örülmüş, altıgen bir ağa benzeyen dev bir koloni. Gölün üstünden geçerken bütün kamp dışarı çıktı. Kimse konuşmadı. Bu dünyanın bize bir şey gösterdiğini hissettim."
+        },
+        "en": {
+          "habitat": "High above the lake",
+          "note": "A vast colony of hundreds of glowing sacs, woven into a hexagonal net. When it passed over the lake the whole camp came outside, and nobody spoke. I felt this world was showing us something."
+        }
+      },
+      "epithets": ["reticularis", "immensa", "hexagona", "concordia", "sublimis"]
+    }
+  ]
+}

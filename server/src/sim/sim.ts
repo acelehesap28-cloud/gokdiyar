@@ -5,8 +5,10 @@ import type { WeatherType } from "../feeds/weather-type";
 import { GAME, LIVE_MATERIALS, PATRON_IDS, type LiveMaterial, type PatronId } from "../game/config";
 import { drawGrants } from "../game/draw";
 import { decay, tarnishDue, type Lot } from "../game/fog";
+import { pickSpecies, premiumFor } from "../game/discovery";
 import { countsAsActive, priceFor } from "../game/patrons";
 import { DAY_MS } from "../game/player";
+import { CATALOG, surveyCategoryOf } from "../game/species";
 import { HOUR_MS } from "../game/windows";
 import { hourYieldMilli, monthIn } from "../game/yield";
 
@@ -15,6 +17,10 @@ export type SimResult = {
   perCityMonthlySvu: Record<CityId, number[]>;
   hoarderFogLossShare: number;
   patronMinorPerActivePerWeek: Record<PatronId, number>;
+  /** Lowest and highest sale price as a multiple of the patron's base. */
+  priceBand: { min: number; max: number };
+  /** Sales that carried a first-finder premium. */
+  premiumSales: number;
 };
 
 const WEATHER_OF: Record<LiveMaterial, WeatherType> = { fog_silver: "fog", rain_glass: "rain", star_salt: "clear_night" };
@@ -102,13 +108,20 @@ export function simulate(o: SimOptions): SimResult {
   }
   const kept = lots.reduce((s, l) => s + l.amount, 0);
 
-  // 3. Patrons: 20 regulars sell one survey a day to each patron; Sybils only open the app.
+  // 3. Patrons: 20 regulars discover once a day (the whole catalog as the pool, as if
+  //    every plate were approved) and sell that survey: botanical to the Academy, species
+  //    to Sterling, with the first-finder premium. Sybils only open the app.
   const REGULARS = 20;
   const created = START - 30 * DAY_MS;
   const activity: string[][] = Array.from({ length: REGULARS }, () => []);
   const sybilActivity: string[][] = Array.from({ length: o.sybils }, () => []); // sync never records activity
+  const owned: Set<string>[] = Array.from({ length: REGULARS }, () => new Set());
+  const finders = new Map<string, number>();
   const sales: Record<PatronId, number[]> = { sterling: [], academy: [] };
   const income: Record<PatronId, number> = { sterling: 0, academy: 0 };
+  const spent: Record<PatronId, number> = { sterling: 0, academy: 0 };
+  const priceBand = { min: Infinity, max: 0 };
+  let premiumSales = 0;
   let activeSum = 0;
   for (let d = 0; d < o.days; d++) {
     const now = START + d * DAY_MS + 12 * HOUR_MS;
@@ -117,18 +130,27 @@ export function simulate(o: SimOptions): SimResult {
     const active = Math.max(GAME.demand.minActivePlayers, [...activity, ...sybilActivity].filter((a) => countsAsActive(created, a, now)).length);
     activeSum += active;
     const target = GAME.demand.targetPerActivePlayerWeek * active;
-    for (const p of PATRON_IDS) {
+    for (const p of PATRON_IDS) spent[p] = 0;
+    for (let i = 0; i < REGULARS; i++) {
+      const s = pickSpecies(CATALOG, owned[i]!, `r${i}|${day}|ist`, GAME.discovery.rarityWeights);
+      const isNew = !owned[i]!.has(s.id);
+      owned[i]!.add(s.id);
+      const rank = isNew ? (finders.get(s.id) ?? 0) + 1 : 0;
+      if (isNew) finders.set(s.id, rank);
+      const premiumBp = premiumFor(rank);
+      const category = surveyCategoryOf(s);
+      const p: PatronId = category === "botanical" ? "academy" : "sterling";
       const base = GAME.patrons[p].baseMinor;
       const budget = Math.floor((base * GAME.demand.dailyBudgetFactor * target) / 7);
-      let spent = 0;
-      for (let i = 0; i < REGULARS; i++) {
-        const actual = sales[p].filter((t) => t > now - 7 * DAY_MS).length;
-        const price = priceFor(base, target, actual, false);
-        if (spent + price > budget) break;
-        spent += price;
-        sales[p].push(now);
-      }
-      income[p] += spent;
+      const actual = sales[p].filter((t) => t > now - 7 * DAY_MS).length;
+      const price = Math.floor((priceFor(base, target, actual, GAME.patrons[p].specialty.includes(category)) * (10000 + premiumBp)) / 10000);
+      if (spent[p] + price > budget) continue;
+      spent[p] += price;
+      sales[p].push(now);
+      income[p] += price;
+      if (premiumBp > 0) premiumSales++;
+      priceBand.min = Math.min(priceBand.min, price / base);
+      priceBand.max = Math.max(priceBand.max, price / base);
     }
   }
   const weeks = o.days / 7;
@@ -137,5 +159,7 @@ export function simulate(o: SimOptions): SimResult {
     perCityMonthlySvu,
     hoarderFogLossShare: 1 - kept / acquired,
     patronMinorPerActivePerWeek: { sterling: income.sterling / avgActive / weeks, academy: income.academy / avgActive / weeks },
+    priceBand,
+    premiumSales,
   };
 }
