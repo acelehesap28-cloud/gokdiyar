@@ -20,5 +20,75 @@
   },
   "cityConfirmBody": "You can change it once for free in the first 24 hours; after that, once every 30 days.",
   "cityConfirmYes": "Camp here",
-  "cityConfirmNo": "Back"
+  "cityConfirmNo": "Back",
+  "matFogSilver": "Fog Silver",
+  "matRainGlass": "Rain Glass",
+  "matStarSalt": "Star Salt",
+  "matSunAmber": "Sun Amber",
+  "matFrostQuartz": "Frost Quartz",
+  "matWindThread": "Wind Thread",
+  "matFogFlask": "Fog Flask",
+  "jarsTitle": "Sky Jars",
+  "jarsEmpty": "The jars are empty for now. They fill whenever your city's sky turns.",
+  "jarsClaim": "Collect",
+  "jarsWitness": "You were here for this window: +20%",
+  "drawTitle": "Steady Draw",
+  "drawClaim": "Take today's share",
+  "drawTaken": "Today's share is in. A new one tomorrow.",
+  "fogTitle": "Fog Silver",
+  "fogProtected": "In flasks: {amount}",
+  "fogTarnishing": "Starting to tarnish: {amount}",
+  "@fogProtected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@fogTarnishing": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fogNextTarnish": "Unflasked fog dulls a little each day after a week.",
+  "craftFlask": "Make a Fog Flask (3 Fog Silver + 1 Rain Glass)",
+  "craftReady": "Take the flask",
+  "craftWorking": "The flask is cooling…",
+  "flaskStore": "Put fog in a flask",
+  "patronsTitle": "Patrons",
+  "patronSalesLeft": "Sales left today: {count}",
+  "@patronSalesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "surveysEmpty": "Discoveries are coming soon.",
+  "catSpecies": "Species",
+  "catMap": "Map",
+  "catRoute": "Route",
+  "catBotanical": "Botanical",
+  "patronSterling": "Sterling Society",
+  "patronAcademy": "Euro Academy",
+  "errGeneric": "Something didn't work. Try again in a moment.",
+  "errServer": "The camp server isn't answering right now. Try again a little later.",
+  "errRateLimited": "That was a lot at once. Take a breath and try again in a minute.",
+  "errInvalid": "The app sent something the camp didn't understand. Updating the app may help.",
+  "errRetry": "Let's try that once more.",
+  "errFeeds": "The weather station is quiet right now; your jars are safe and will fill later.",
+  "errCityNotSet": "Choose a camp city first.",
+  "errRelocationCooldown": "Your camp can move once every 30 days.",
+  "errDrawClaimed": "You've taken today's share already.",
+  "errInsufficient": "Not enough materials for that yet.",
+  "errCraftQueueFull": "Three things are already being made. Collect one first.",
+  "errCraftNotReady": "Not ready yet.",
+  "errUnknownCraft": "That item was already collected.",
+  "errNoFlask": "Make a Fog Flask first.",
+  "errNothingToProtect": "All your Fog Silver is already safe.",
+  "errSurveyGone": "That survey has already gone.",
+  "errDailySaleCap": "That's enough selling for today.",
+  "errPatronBudget": "This patron has spent today's budget. Try tomorrow or another patron."
 }

@@ -269,7 +269,7 @@ components:
       properties: { priceMinor: { type: integer, minimum: 1 }, currency: { type: string } }
     ErrorCode:
       type: string
-      enum: [unauthorized, auth_unavailable, not_found, internal, INVALID_REQUEST, PAYLOAD_TOO_LARGE, IDEMPOTENCY_CONFLICT, RETRY, FEEDS_UNAVAILABLE,
+      enum: [unauthorized, auth_unavailable, misconfigured, RATE_LIMITED, not_found, internal, INVALID_REQUEST, PAYLOAD_TOO_LARGE, IDEMPOTENCY_CONFLICT, RETRY, FEEDS_UNAVAILABLE,
              CITY_NOT_SET, RELOCATION_COOLDOWN, DRAW_ALREADY_CLAIMED, INSUFFICIENT_FUNDS, CRAFT_QUEUE_FULL, CRAFT_NOT_READY, UNKNOWN_CRAFT,
              NO_FLASK, NOTHING_TO_PROTECT, SURVEY_NOT_FOUND, SURVEY_ALREADY_SOLD, DAILY_SALE_CAP, PATRON_BUDGET_EXHAUSTED]
     Error:

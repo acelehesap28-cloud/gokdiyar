@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +12,7 @@ import 'app/bootstrap.dart';
 import 'app/game_controller.dart';
 import 'diagnostics/overlay.dart';
 import 'l10n/app_localizations.dart';
+import 'screens/camp.dart';
 import 'screens/onboarding.dart';
 import 'hud/clock_text.dart';
 import 'quality/tier.dart';
@@ -113,6 +115,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.dispose();
   }
 
+  /// The scene shows the camp city's real weather (debug builds can override it).
+  Weather _sceneWeather() {
+    if (kDebugMode && _weather != Weather.clear) return _weather;
+    return switch (ref.watch(gameProvider).state?.weather.current) {
+      'fog' => Weather.fog,
+      'rain' => Weather.rain,
+      _ => Weather.clear,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -120,7 +132,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          SceneView(tier: _tier, weather: _weather, onReady: _startMeasuring, onFailed: _onSceneFailed),
+          SceneView(tier: _tier, weather: _sceneWeather(), onReady: _startMeasuring, onFailed: _onSceneFailed),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -141,17 +153,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   const Spacer(),
-                  Row(children: [
-                    for (final w in Weather.values)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(const {Weather.clear: 'Açık', Weather.fog: 'Sis', Weather.rain: 'Yağmur'}[w]!),
-                          selected: _weather == w,
-                          onSelected: (_) => setState(() => _weather = w),
+                  const Flexible(flex: 3, child: SingleChildScrollView(child: CampPanel())),
+                  if (kDebugMode)
+                    Row(children: [
+                      for (final w in Weather.values)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            label: Text(const {Weather.clear: 'Açık', Weather.fog: 'Sis', Weather.rain: 'Yağmur'}[w]!),
+                            selected: _weather == w,
+                            onSelected: (_) => setState(() => _weather = w),
+                          ),
                         ),
-                      ),
-                  ]),
+                    ]),
                   const SizedBox(height: 8),
                   DiagnosticsOverlay(tier: _tier),
                 ],
