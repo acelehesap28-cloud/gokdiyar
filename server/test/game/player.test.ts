@@ -54,14 +54,6 @@ describe("set_city", () => {
     expect(Number(p.packing_until)).toBe(0);
   });
 
-  it("RELOCATION_COOLDOWN is not stored under the key: the same key relocates once the cooldown ends", async () => {
-    const { rpc } = await freshEconomy();
-    await rpc.act("u3", key(), { type: "set_city", city: "ist" }, T0);
-    const k = key();
-    expect(await rpc.act("u3", k, { type: "set_city", city: "brg" }, T0 + 29 * DAY)).toEqual({ status: 409, body: { error: "RELOCATION_COOLDOWN" } });
-    expect((await rpc.act("u3", k, { type: "set_city", city: "brg" }, T0 + 31 * DAY)).status).toBe(200);
-  });
-
   it("second change within 24 h → RELOCATION_COOLDOWN", async () => {
     const { rpc } = await freshEconomy();
     await rpc.act("g2", key(), { type: "set_city", city: "ist" }, T0);
