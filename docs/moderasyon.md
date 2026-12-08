@@ -4,7 +4,7 @@ Tür adlarını yalnızca sen denetlersin. Bu ekran senin kendi uygulamanda gizl
 
 ## Kendi uid'ini ekleme
 
-1. Uygulamada Ayarlar ekranını aç ve hesap kimliğini (uid) oku.
+1. Hesap kimliğini (uid) [Firebase konsolundan](https://console.firebase.google.com) oku: projemiz → **Authentication** → **Users** → senin satırındaki **User UID**. Ayarlar ekranındaki "Hesap kodu" uid değildir; işe yaramaz.
 2. Bilgisayarda `server` klasöründe şunu çalıştır:
    ```
    npx wrangler secret put ADMIN_UIDS
@@ -25,7 +25,7 @@ Kuyruk en eski kayıttan başlar ve en çok 50 ad ile 50 levha gösterir.
 
 ## Kararlar
 
-- **Onayla:** ad herkese görünür. Eski şikâyetler kapanır. 48 saatlik şikâyet süresi yeniden başlar.
+- **Onayla:** ad herkese görünür. Eski şikâyetler kapanır. 48 saatlik şikâyet süresi yeniden başlamaz; ilk onaydan sayılır. Şikâyet almış bir adı onayladıysan, yeni şikâyetler onu kuyruğa getirir ama artık gizlemez.
 - **Reddet:** herkes yedek adı görür. Öneren kişi kâşif olarak kalır ve **bir kez daha** ad önerebilir. İkinci ret de olursa tür yedek adla kalır.
 - **Kapat:** levha şikâyetini inceledin ve levha kalıyor.
 
