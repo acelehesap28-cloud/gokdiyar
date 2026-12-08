@@ -128,6 +128,18 @@ describe("responses match openapi.yaml", () => {
     for (const c of [...codes.filter(Boolean), "TERMS_REQUIRED"]) expect(documented).toContain(c);
   });
 
+  it("ModDecision pairs reasons with decisions like the server does", () => {
+    const v = new Validator({ $ref: "#/components/schemas/ModDecision", components: doc.components } as Schema, "2020-12", false);
+    const ok = (b: unknown) => v.validate(b).valid;
+    expect(ok({ nameId: "n", decision: "approve", reason: "ok" })).toBe(true);
+    expect(ok({ nameId: "n", decision: "reject", reason: "profanity" })).toBe(true);
+    expect(ok({ speciesId: "s", decision: "dismiss", reason: "ok" })).toBe(true);
+    expect(ok({ nameId: "n", decision: "approve", reason: "brand" })).toBe(false);
+    expect(ok({ nameId: "n", decision: "reject", reason: "ok" })).toBe(false);
+    expect(ok({ speciesId: "s", decision: "dismiss", reason: "sexual" })).toBe(false);
+    expect((parse(spec) as { info: { version: string } }).info.version).toBe("0.3.2");
+  });
+
   it("the app's test fixtures match SyncResponse", () => {
     check("SyncResponse", JSON.parse(appEstablished));
     check("SyncResponse", JSON.parse(appNew));

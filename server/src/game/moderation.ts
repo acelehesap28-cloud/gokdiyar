@@ -21,9 +21,12 @@ export const MOD_REASONS = ["ok", "profanity", "real_person", "brand", "politics
 export type ModReason = (typeof MOD_REASONS)[number];
 
 const Id = z.string().min(1).max(64);
+const REJECT_REASONS = MOD_REASONS.filter((r): r is Exclude<ModReason, "ok"> => r !== "ok") as [Exclude<ModReason, "ok">, ...Exclude<ModReason, "ok">[]];
+/** Approve and dismiss say "ok"; a rejection names what was wrong (never "ok"). */
 export const ModDecisionSchema = z.union([
-  z.strictObject({ nameId: Id, decision: z.enum(["approve", "reject"]), reason: z.enum(MOD_REASONS) }),
-  z.strictObject({ speciesId: Id, decision: z.literal("dismiss"), reason: z.enum(MOD_REASONS) }),
+  z.strictObject({ nameId: Id, decision: z.literal("approve"), reason: z.literal("ok") }),
+  z.strictObject({ nameId: Id, decision: z.literal("reject"), reason: z.enum(REJECT_REASONS) }),
+  z.strictObject({ speciesId: Id, decision: z.literal("dismiss"), reason: z.literal("ok") }),
 ]);
 export type ModDecision = z.infer<typeof ModDecisionSchema>;
 
@@ -87,7 +90,7 @@ export function modDecide(sql: SqlStorage, now: number, d: ModDecision): { ok: t
   if (d.decision === "approve") {
     if (n.status === "rejected") throw new GameError("NAME_DECIDED", 409);
     if (n.status === "approved" && open === 0) return { ok: true };
-    // Pending names are not unique among themselves: the first one approved wins the text.
+    // Pending names are not unique among themselves: the first one approved wins the text (a hidden name keeps it).
     if (n.status !== "approved" && approvedNameTaken(sql, n.normalized, d.nameId)) throw new GameError("NAME_TAKEN", 409);
     // The report window runs from the first approval; approving over reports confirms the name.
     const confirm = n.status === "hidden" || open > 0 ? 1 : 0;

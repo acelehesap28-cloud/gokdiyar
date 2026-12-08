@@ -143,6 +143,43 @@ describe("moderation", () => {
     expect((await rpc.modDecide(ADMIN, { nameId: b.nameId, decision: "reject", reason: "unsuitable" }, AT + H)).status).toBe(200);
   });
 
+  it("a hidden name keeps its text reserved: other proposals get NAME_TAKEN, approving one is refused, restoring it works", async () => {
+    const { stub, rpc } = await camp();
+    const S2 = CATALOG.filter((s) => s.rarity === "common")[1]!.id;
+    const a = (await propose(rpc, "Gece Feneri")).body as { nameId: string };
+    await withCatalog(stub, [S1, S2]);
+    expect((await rpc.act("B", key(), { type: "discover" }, T0 + DAY)).body).toMatchObject({ speciesId: S2, isFirst: true });
+    const proposeB = (at: number) => rpc.act("B", key(), { type: "name_species", speciesId: S2, free: { text: "GECE FENERİ", acceptTerms: true } }, at);
+    const b = (await proposeB(AT)).body as { nameId: string; status: string };
+    expect(b.status).toBe("pending");
+    expect((await rpc.modDecide(ADMIN, { nameId: a.nameId, decision: "approve", reason: "ok" }, AT + H)).status).toBe(200);
+    for (const u of ["C", "D", "E"]) expect((await rpc.act(u, key(), { type: "report", target: "name", speciesId: S1 }, AT + 2 * H)).status).toBe(200);
+    const statusOf = (id: string) => runInDurableObject(stub, (_i: EconomyDO, s) => s.storage.sql.exec<{ status: string }>("SELECT status FROM species_name WHERE id = ?", id).one().status);
+    expect(await statusOf(a.nameId)).toBe("hidden");
+    expect(await rpc.modDecide(ADMIN, { nameId: b.nameId, decision: "approve", reason: "ok" }, AT + 3 * H)).toEqual({ status: 409, body: { error: "NAME_TAKEN" } });
+    expect(await statusOf(b.nameId)).toBe("pending");
+    expect((await rpc.modDecide(ADMIN, { nameId: b.nameId, decision: "reject", reason: "unsuitable" }, AT + 3 * H)).status).toBe(200);
+    expect(await proposeB(AT + 4 * H)).toEqual({ status: 409, body: { error: "NAME_TAKEN" } });
+    expect(await rpc.modDecide(ADMIN, { nameId: a.nameId, decision: "approve", reason: "ok" }, AT + 5 * H)).toEqual({ status: 200, body: { ok: true } });
+    expect(await statusOf(a.nameId)).toBe("approved");
+  });
+
+  it("the unique index covers approved and hidden names", async () => {
+    const { stub } = await camp();
+    const err = await runInDurableObject(stub, (_i: EconomyDO, s) => {
+      const ins = (id: string, status: string) =>
+        s.storage.sql.exec("INSERT INTO species_name (id, species_id, kind, text, normalized, status, created_at) VALUES (?, 's', 'free', 'x', 'x', ?, 1)", id, status);
+      ins("h", "hidden");
+      try {
+        ins("a", "approved");
+        return null;
+      } catch (e) {
+        return String(e);
+      }
+    });
+    expect(err).toMatch(/UNIQUE/);
+  });
+
   it("repeating a decision is a no-op: same result, log count unchanged", async () => {
     const { stub, rpc } = await camp();
     const n = (await propose(rpc, "Gece Feneri")).body as { nameId: string };
@@ -168,6 +205,10 @@ describe("moderation", () => {
       { speciesId: S1, decision: "approve", reason: "ok" },
       { nameId: "x", speciesId: S1, decision: "reject", reason: "ok" },
       { nameId: "x", decision: "approve", reason: "ok", extra: 1 },
+      // Reason pairing: approve and dismiss say "ok"; a rejection names what was wrong.
+      { nameId: "x", decision: "approve", reason: "profanity" },
+      { nameId: "x", decision: "reject", reason: "ok" },
+      { speciesId: S1, decision: "dismiss", reason: "brand" },
     ]) expect(await rpc.modDecide(ADMIN, b, AT), JSON.stringify(b)).toEqual({ status: 400, body: { error: "INVALID_REQUEST" } });
     expect(await rpc.modDecide(ADMIN, { nameId: "nope", decision: "approve", reason: "ok" }, AT)).toEqual({ status: 404, body: { error: "UNKNOWN_NAME" } });
     expect(await rpc.modDecide(ADMIN, { speciesId: "nope", decision: "dismiss", reason: "ok" }, AT)).toEqual({ status: 404, body: { error: "UNKNOWN_SPECIES" } });

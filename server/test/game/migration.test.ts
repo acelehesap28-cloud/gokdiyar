@@ -34,7 +34,7 @@ describe("survey migration (1A → 1D)", () => {
     expect(cols.again).toBe(false);
   });
 
-  it("1D live DO: species_claim gains finders (backfilled once), name index becomes approved-only", async () => {
+  it("1D live DO: species_claim gains finders (backfilled once), name index reserves approved and hidden texts", async () => {
     const stub = env.ECONOMY.get(env.ECONOMY.newUniqueId());
     const r = await runInDurableObject(stub, (_i: EconomyDO, s) => {
       const sql = s.storage.sql;
@@ -56,7 +56,23 @@ describe("survey migration (1A → 1D)", () => {
       };
     });
     expect(r.finders).toEqual([["s1", 1], ["s2", 7]]);
-    expect(r.indexes).toEqual(["name_norm_approved"]);
+    expect(r.indexes).toEqual(["name_norm_reserved"]);
+  });
+
+  it("the approved-only name index (1D draft on the live DO) is replaced by the reserved index, idempotently", async () => {
+    const stub = env.ECONOMY.get(env.ECONOMY.newUniqueId());
+    const idx = await runInDurableObject(stub, (_i: EconomyDO, s) => {
+      const sql = s.storage.sql;
+      sql.exec("DROP INDEX IF EXISTS name_norm_reserved");
+      sql.exec("CREATE UNIQUE INDEX IF NOT EXISTS name_norm_approved ON species_name (normalized) WHERE status = 'approved'");
+      const ledger = new Ledger(s.storage);
+      ledger.migrate();
+      new Game(s.storage, ledger, new FakeFeeds());
+      new Game(s.storage, ledger, new FakeFeeds());
+      return sql.exec<{ name: string; sql: string }>("SELECT name, sql FROM sqlite_master WHERE type = 'index' AND tbl_name = 'species_name' AND name LIKE 'name_norm%'").toArray();
+    });
+    expect(idx.map((x) => x.name)).toEqual(["name_norm_reserved"]);
+    expect(idx[0]!.sql).toContain("('approved','hidden')");
   });
 
   it("addColumnIfMissing alters once, then returns false", async () => {

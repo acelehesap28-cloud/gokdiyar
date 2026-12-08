@@ -70,18 +70,26 @@ export class EconomyDO extends DurableObject<Env> {
     return this.game.modDecide(body, now);
   }
 
+  /** The *ForTest RPCs exist for the test pool only (ENV=dev); anywhere else they refuse. */
+  private devOnly(): void {
+    if (this.env.ENV !== "dev") throw new Error("test-only RPC: dev only");
+  }
+
   /** Tests only: the species treated as approved. */
   setCatalogForTest(approvedIds: string[]): void {
+    this.devOnly();
     this.game.setApprovedForTest(approvedIds);
   }
 
   /** Tests only: override naming config fields. */
   setNamingForTest(patch: { enabled?: boolean }): void {
+    this.devOnly();
     this.game.setNamingForTest(patch);
   }
 
   /** Tests only: replace the weather source. */
   setFeedsSourceForTest(f: FeedsSource): void {
+    this.devOnly();
     this.game.setFeeds(f);
   }
 

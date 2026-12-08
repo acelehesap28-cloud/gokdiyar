@@ -14,10 +14,12 @@ export const NAMING_SCHEMA: readonly string[] = [
      kind TEXT NOT NULL CHECK (kind IN ('guided','free')), text TEXT NOT NULL, normalized TEXT NOT NULL,
      status TEXT NOT NULL CHECK (status IN ('pending','approved','rejected','hidden')), reason TEXT, terms TEXT,
      created_at INTEGER NOT NULL, decided_at INTEGER, approved_at INTEGER)`,
-  // Only approved names are unique (a pending name is private to its proposer; NAME_TAKEN must not reveal it).
-  // The 1D draft index over pending/approved/hidden is dropped on the live DO.
+  // Approved and hidden names are unique: a hidden name stays reserved while the founder reviews it.
+  // Pending names are not (a pending name is private to its proposer; NAME_TAKEN must not reveal it).
+  // The earlier 1D indexes (pending/approved/hidden, then approved-only) are dropped on the live DO.
   `DROP INDEX IF EXISTS name_norm_live`,
-  `CREATE UNIQUE INDEX IF NOT EXISTS name_norm_approved ON species_name (normalized) WHERE status = 'approved'`,
+  `DROP INDEX IF EXISTS name_norm_approved`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS name_norm_reserved ON species_name (normalized) WHERE status IN ('approved','hidden')`,
   `CREATE INDEX IF NOT EXISTS name_species ON species_name (species_id, status)`,
   `CREATE TABLE IF NOT EXISTS report (
      target_type TEXT NOT NULL CHECK (target_type IN ('name','plate')), target_id TEXT NOT NULL, reporter_pid TEXT NOT NULL,
@@ -56,9 +58,9 @@ export function canName(sql: SqlStorage, speciesId: string, pid: string | null, 
   return naming.enabled && pid !== null && claim !== undefined && claim.first_pid === pid && proposalOpen(sql, claim);
 }
 
-/** True when an approved name (other than `exceptId`) already has this normalized text. */
+/** True when an approved or hidden name (other than `exceptId`) already has this normalized text. */
 export function approvedNameTaken(sql: SqlStorage, normalized: string, exceptId = ""): boolean {
-  return sql.exec("SELECT 1 FROM species_name WHERE normalized = ? AND status = 'approved' AND id != ?", normalized, exceptId).toArray().length > 0;
+  return sql.exec("SELECT 1 FROM species_name WHERE normalized = ? AND status IN ('approved','hidden') AND id != ?", normalized, exceptId).toArray().length > 0;
 }
 
 export function proposeName(
