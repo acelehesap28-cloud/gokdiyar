@@ -14,6 +14,7 @@ import 'diagnostics/overlay.dart';
 import 'l10n/app_localizations.dart';
 import 'app/providers.dart';
 import 'screens/camp.dart';
+import 'screens/header_buttons.dart';
 import 'screens/settings.dart';
 import 'screens/onboarding.dart';
 import 'hud/clock_text.dart';
@@ -159,6 +160,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     const Expanded(
                       child: Text('SİS KIYISI · 41. GÜN', style: TextStyle(color: Colors.white, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700, shadows: _shadow)),
                     ),
+                    const HeaderButtons(),
                     IconButton(
                       key: const Key('open-settings'),
                       icon: const Icon(Icons.settings_outlined, color: Colors.white),

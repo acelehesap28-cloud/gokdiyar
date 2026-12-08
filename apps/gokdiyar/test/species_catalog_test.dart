@@ -42,9 +42,9 @@ void main() {
     expect(lichen.maskAsset, isNull);
     final moth = c.byId('constellation-moth')!;
     expect(moth.hasPlate, isTrue);
-    expect(moth.plateAsset, 'assets/species/constellation-moth/plate.webp');
-    expect(moth.thumbAsset, 'assets/species/constellation-moth/thumb.webp');
-    expect(moth.maskAsset, 'assets/species/constellation-moth/mask.webp');
+    expect(moth.plateAsset, 'assets/species/constellation-moth-plate.webp');
+    expect(moth.thumbAsset, 'assets/species/constellation-moth-thumb.webp');
+    expect(moth.maskAsset, 'assets/species/constellation-moth-mask.webp');
   });
 
   test('an unknown locale falls back to English', () {

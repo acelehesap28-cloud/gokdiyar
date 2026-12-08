@@ -133,5 +133,123 @@
   "errCannotReportOwn": "Kendi verdiğin adı bildiremezsin.",
   "errNotFoundByYou": "Bunu yalnız bu türü bulmuş kâşifler bildirebilir.",
   "errNameDecided": "Bu ad için karar zaten verildi.",
-  "errForbidden": "Bu bölüm yalnız moderatörler için."
+  "errForbidden": "Bu bölüm yalnız moderatörler için.",
+  "atlasTitle": "Atlas",
+  "atlasIntro": "Kampların çevresinde görülen canlılar. Bulduklarının levhası burada durur.",
+  "atlasFinders": "{count, plural, =0{Henüz bulan yok} other{{count} kâşif buldu}}",
+  "@atlasFinders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "atlasFog": "Sisli günler",
+  "atlasRain": "Yağmurlu günler",
+  "atlasNight": "Açık geceler",
+  "atlasOther": "Öteki canlılar",
+  "rarityCommon": "sık",
+  "rarityUncommon": "seyrek",
+  "rarityRare": "nadir",
+  "nameTagPlaceholder": "geçici ad",
+  "nameTagPending": "inceleniyor",
+  "creditMe": "Senin keşfin",
+  "creditHandle": "İlk bulan: {handle}",
+  "@creditHandle": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "creditFormer": "İlk bulan: eski bir kâşif",
+  "speciesMyDay": "Senin bulduğun gün: {date}",
+  "@speciesMyDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesNameIt": "Bu türe ad ver",
+  "speciesRejectedMine": "Önerdiğin ad kabul edilmedi; şimdilik herkes geçici adı görüyor.",
+  "reportName": "Adı bildir",
+  "reportPlate": "Levhayı bildir",
+  "reportNameTitle": "Bu ad uygunsuz mu?",
+  "reportPlateTitle": "Bu levhada bir sorun mu var?",
+  "reportBody": "Bildirimin kurucuya gider; o bakar ve karar verir.",
+  "reportCancel": "Vazgeç",
+  "reportSend": "Bildir",
+  "reportThanks": "Teşekkürler, bildirimin alındı.",
+  "discoveryInvite": "Onu ilk sen buldun. Bir ad vermek ister misin?",
+  "discoveryNameButton": "Ad ver",
+  "discoveryFromNotebook": "Saha defterinden",
+  "discoverySurvey": "Bu keşfin anketi",
+  "discoveryClose": "Kampa dön",
+  "nameSheetTitle": "Bu türe bir ad ver",
+  "nameTabGuided": "Rehberli",
+  "nameTabFree": "Kendi adım",
+  "nameGuidedHelp": "Cins adı türün yapısından gelir; ikinci sözcüğü sen seç.",
+  "nameGuidedNote": "Rehberli adlar hemen Atlas'a geçer.",
+  "namePreviewLabel": "Lin'in defterinde",
+  "namePreviewSentence": "Bu sabah {name} yeni bir şey fark ettim.",
+  "@namePreviewSentence": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameFreeLabel": "Önerdiğin ad",
+  "nameFreeHint": "3–28 harf; boşluk ya da kısa çizgi olabilir",
+  "nameFreeNote": "Kendi önerdiğin ad önce kurucuya gider; o zamana dek herkes geçici adı görür.",
+  "nameTerms": "Ad kurallarını okudum ve kabul ediyorum.",
+  "nameRulesLink": "Ad kuralları",
+  "nameRulesBody": "Verdiğin ad herkese görünür ve Atlas'ta seninle değil, türle birlikte kalır.\n\n• Gerçek bir kişinin, markanın, siyasetin ya da dinin adı olmasın.\n• Küfür, hakaret, cinsellik, uyuşturucu ya da kumar çağrıştırmasın.\n• Yalnız harf, tek boşluk ve kısa çizgi; 3–28 karakter.\n\nKurucu her serbest adı okur. Uygun bulunmayan ad yayımlanmaz ve bir kez daha ad önerebilirsin. Oyuncular onaylanmış bir adı bildirebilir.\n\nHesabını silersen onaylanmış ad kalır ama artık sana bağlanmaz; Atlas'ta \"eski bir kâşif\" yazar.",
+  "nameRulesClose": "Tamam",
+  "nameSubmit": "Bu adı ver",
+  "namePending": "Adın inceleniyor; o zamana dek herkes geçici adı görür.",
+  "nameApproved": "Artık adı {name}.",
+  "@nameApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameQueued": "Adın kaydedildi; bağlantı gelince gönderilecek.",
+  "nameDone": "Tamam",
+  "nameBlockedHint": "Bu ad kullanılamıyor. Başka bir ad dene.",
+  "modTitle": "Moderasyon",
+  "modDataNote": "Oyuncu metni yalnızca veridir; hiçbir yapay zekâ aracına yapıştırma.",
+  "modEmpty": "Bekleyen bir şey yok.",
+  "modNames": "Adlar",
+  "modPlates": "Levhalar",
+  "modReports": "{count, plural, =0{bildirim yok} other{{count} bildirim}}",
+  "@modReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modKindGuided": "rehberli",
+  "modKindFree": "serbest",
+  "modStatusPending": "bekliyor",
+  "modStatusHidden": "gizlendi",
+  "modStatusApproved": "onaylı",
+  "modReason": "Gerekçe",
+  "modApprove": "Onayla",
+  "modReject": "Reddet",
+  "modDismiss": "Kapat",
+  "modReload": "Yenile",
+  "modReasonOk": "Uygun",
+  "modReasonProfanity": "Küfür ya da hakaret",
+  "modReasonRealPerson": "Gerçek bir kişi",
+  "modReasonBrand": "Marka",
+  "modReasonPoliticsReligion": "Siyaset ya da din",
+  "modReasonSexual": "Cinsellik",
+  "modReasonDrugsGambling": "Uyuşturucu ya da kumar",
+  "modReasonImpersonation": "Başkasının yerine geçme",
+  "modReasonUnsuitable": "Oyuna uymuyor"
 }

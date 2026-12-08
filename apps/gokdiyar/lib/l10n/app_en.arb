@@ -199,5 +199,123 @@
   "errCannotReportOwn": "You can't report a name you gave.",
   "errNotFoundByYou": "Only explorers who have found this species can report it.",
   "errNameDecided": "This name has already been decided.",
-  "errForbidden": "This part is for moderators only."
+  "errForbidden": "This part is for moderators only.",
+  "atlasTitle": "Atlas",
+  "atlasIntro": "The living things seen around the camps. The ones you've found keep their plates here.",
+  "atlasFinders": "{count, plural, =0{Not found yet} =1{Found by 1 explorer} other{Found by {count} explorers}}",
+  "@atlasFinders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "atlasFog": "Foggy days",
+  "atlasRain": "Rainy days",
+  "atlasNight": "Clear nights",
+  "atlasOther": "Other living things",
+  "rarityCommon": "common",
+  "rarityUncommon": "uncommon",
+  "rarityRare": "rare",
+  "nameTagPlaceholder": "placeholder name",
+  "nameTagPending": "under review",
+  "creditMe": "Your discovery",
+  "creditHandle": "First found by {handle}",
+  "@creditHandle": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      }
+    }
+  },
+  "creditFormer": "First found by a former explorer",
+  "speciesMyDay": "You found it on {date}",
+  "@speciesMyDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "speciesNameIt": "Name this species",
+  "speciesRejectedMine": "The name you proposed wasn't accepted; for now everyone sees the placeholder name.",
+  "reportName": "Report the name",
+  "reportPlate": "Report the plate",
+  "reportNameTitle": "Is this name inappropriate?",
+  "reportPlateTitle": "Is something wrong with this plate?",
+  "reportBody": "Your report goes to the founder, who looks at it and decides.",
+  "reportCancel": "Cancel",
+  "reportSend": "Report",
+  "reportThanks": "Thank you — your report is in.",
+  "discoveryInvite": "You're the first to find it. Would you like to name it?",
+  "discoveryNameButton": "Name it",
+  "discoveryFromNotebook": "From the field notebook",
+  "discoverySurvey": "This discovery's survey",
+  "discoveryClose": "Back to camp",
+  "nameSheetTitle": "Give this species a name",
+  "nameTabGuided": "Guided",
+  "nameTabFree": "My own name",
+  "nameGuidedHelp": "The genus comes from the creature's build; you choose the second word.",
+  "nameGuidedNote": "Guided names go into the Atlas straight away.",
+  "namePreviewLabel": "In Lin's notebook",
+  "namePreviewSentence": "This morning I noticed something new about {name}.",
+  "@namePreviewSentence": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameFreeLabel": "Your name",
+  "nameFreeHint": "3–28 letters; spaces or hyphens are fine",
+  "nameFreeNote": "A name of your own goes to the founder first; until then everyone sees a placeholder name.",
+  "nameTerms": "I've read and accept the naming rules.",
+  "nameRulesLink": "Naming rules",
+  "nameRulesBody": "The name you give is public, and in the Atlas it stays with the species, not with you.\n\n• It must not be the name of a real person, a brand, a politician or party, or a religion.\n• No swearing, insults, sexual references, drugs or gambling.\n• Letters, single spaces and hyphens only; 3–28 characters.\n\nThe founder reads every free-text name. A name that isn't accepted is never published, and you may propose once more. Players can report an approved name.\n\nIf you delete your account the approved name stays, but it is no longer linked to you: the Atlas says \"a former explorer\".",
+  "nameRulesClose": "OK",
+  "nameSubmit": "Give this name",
+  "namePending": "Your name is being reviewed; until then everyone sees a placeholder name.",
+  "nameApproved": "Its name is now {name}.",
+  "@nameApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nameQueued": "Your name is saved and will be sent once you're back online.",
+  "nameDone": "Done",
+  "nameBlockedHint": "That name can't be used. Try another one.",
+  "modTitle": "Moderation",
+  "modDataNote": "Player text is data only — never paste it into an AI tool.",
+  "modEmpty": "Nothing is waiting.",
+  "modNames": "Names",
+  "modPlates": "Plates",
+  "modReports": "{count, plural, =0{no reports} =1{1 report} other{{count} reports}}",
+  "@modReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "modKindGuided": "guided",
+  "modKindFree": "free text",
+  "modStatusPending": "pending",
+  "modStatusHidden": "hidden",
+  "modStatusApproved": "approved",
+  "modReason": "Reason",
+  "modApprove": "Approve",
+  "modReject": "Reject",
+  "modDismiss": "Dismiss",
+  "modReload": "Refresh",
+  "modReasonOk": "Fine",
+  "modReasonProfanity": "Swearing or insult",
+  "modReasonRealPerson": "A real person",
+  "modReasonBrand": "A brand",
+  "modReasonPoliticsReligion": "Politics or religion",
+  "modReasonSexual": "Sexual content",
+  "modReasonDrugsGambling": "Drugs or gambling",
+  "modReasonImpersonation": "Impersonation",
+  "modReasonUnsuitable": "Not right for the game"
 }

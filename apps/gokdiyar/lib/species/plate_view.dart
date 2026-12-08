@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app/providers.dart';
 import 'catalog.dart';
 
-const _paper = Color(0xFFF2EBDD);
-const _ink = Color(0xFF4A4238);
+const paper = Color(0xFFF3EAD8);
+const ink = Color(0xFF2A211A);
+const paperEdge = Color(0xFFD9CDB6);
 
-/// A species plate: the approved painting, or a calm paper card with the
-/// habitat line while the species has no approved plate (or the file is
-/// missing). Never throws on a missing asset.
+/// A species plate as a still picture (thumbnails, lists): the approved
+/// painting, or a calm paper card with the habitat line while the species has
+/// no approved plate (or the file is missing). Never throws on a missing asset.
 class SpeciesPlate extends StatelessWidget {
   const SpeciesPlate({super.key, required this.info, this.thumb = false});
   final SpeciesInfo? info;
@@ -20,65 +19,50 @@ class SpeciesPlate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final asset = thumb ? info?.thumbAsset : info?.plateAsset;
-    final paper = _PaperCard(habitat: info?.text(Localizations.localeOf(context)).habitat, small: thumb);
-    if (asset == null) return paper;
+    final card = PaperPlate(habitat: info?.text(Localizations.localeOf(context)).habitat, small: thumb);
+    if (asset == null) return card;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(6),
-      child: Image.asset(asset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => paper),
+      borderRadius: BorderRadius.circular(4),
+      child: Image.asset(asset, fit: BoxFit.cover, width: double.infinity, height: double.infinity, errorBuilder: (_, __, ___) => card),
     );
   }
 }
 
-class _PaperCard extends StatelessWidget {
-  const _PaperCard({required this.habitat, required this.small});
+/// The stand-in for a plate not painted (or approved) yet: a mounted sheet of
+/// field paper with a soft wash and the habitat written on it.
+class PaperPlate extends StatelessWidget {
+  const PaperPlate({super.key, required this.habitat, this.small = false});
   final String? habitat;
   final bool small;
   @override
   Widget build(BuildContext context) => Container(
         key: const Key('species-placeholder'),
         decoration: BoxDecoration(
-          color: _paper,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: const Color(0xFFD9CDB6)),
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: paperEdge),
+          gradient: const RadialGradient(
+            center: Alignment(-0.2, -0.35),
+            radius: 1.1,
+            colors: [Color(0xFFF8F1E3), paper, Color(0xFFE9DCC3)],
+            stops: [0, 0.55, 1],
+          ),
         ),
-        padding: EdgeInsets.all(small ? 8 : 24),
-        alignment: Alignment.center,
-        child: habitat == null
-            ? null
-            : Text(
-                habitat!,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontFamily: 'Fraunces', fontStyle: FontStyle.italic, fontSize: small ? 12 : 18, color: _ink, height: 1.3),
-              ),
+        padding: EdgeInsets.all(small ? 5 : 12),
+        child: DecoratedBox(
+          // The thin inner rule of a specimen mount.
+          decoration: BoxDecoration(border: Border.all(color: paperEdge.withValues(alpha: 0.7), width: 0.8)),
+          child: Center(
+            child: habitat == null
+                ? null
+                : Padding(
+                    padding: EdgeInsets.all(small ? 6 : 20),
+                    child: Text(
+                      habitat!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontFamily: 'Fraunces', fontStyle: FontStyle.italic, fontSize: small ? 11 : 18, color: ink.withValues(alpha: 0.78), height: 1.3),
+                    ),
+                  ),
+          ),
+        ),
       );
-}
-
-/// The plate of one species with its field note. Task 11 replaces the still
-/// image with the living plate.
-class PlatePage extends ConsumerWidget {
-  const PlatePage({super.key, required this.speciesId, required this.name});
-  final String speciesId;
-  final String name;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final info = ref.watch(speciesCatalogProvider).value?.byId(speciesId);
-    final text = info?.text(Localizations.localeOf(context));
-    return Scaffold(
-      backgroundColor: _paper,
-      appBar: AppBar(backgroundColor: _paper, foregroundColor: _ink, title: Text(name, style: const TextStyle(fontFamily: 'Fraunces'))),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          AspectRatio(aspectRatio: 3 / 4, child: SpeciesPlate(info: info)),
-          if (text != null) ...[
-            const SizedBox(height: 16),
-            Text(text.habitat, style: const TextStyle(fontFamily: 'Fraunces', fontStyle: FontStyle.italic, fontSize: 16, color: _ink)),
-            const SizedBox(height: 8),
-            Text(text.note, style: const TextStyle(fontFamily: 'Caveat', fontSize: 22, color: _ink, height: 1.25)),
-          ],
-        ]),
-      ),
-    );
-  }
 }

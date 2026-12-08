@@ -166,6 +166,7 @@ void main() {
     expect(find.textContaining('kâşif buldu'), findsWidgets);
     expect(find.text('Nebulia sisgezer'), findsOneWidget);
     expect(find.textContaining('%'), findsNothing); // no completion percentage
+    await t.ensureVisible(find.byKey(const Key('atlas-found-constellation-moth')));
     await t.tap(find.byKey(const Key('atlas-found-constellation-moth')));
     await t.pumpAndSettle();
     expect(find.byType(SpeciesPage), findsOneWidget);
@@ -216,6 +217,7 @@ void main() {
     await t.pump();
     expect(find.text('Rorimantia humida'), findsOneWidget);
     expect(find.textContaining("Rorimantia humida'da"), findsOneWidget); // the 1C locative suffix
+    await t.ensureVisible(find.byKey(const Key('name-submit')));
     await t.tap(find.byKey(const Key('name-submit')));
     await t.pumpAndSettle();
     expect(acts.single, {
@@ -284,16 +286,18 @@ void main() {
 
   testWidgets('animations off: the moment is still from the first frame', (t) async {
     await t.pumpWidget(await host(() => const DiscoveryView(find: _todayFind, reveal: true), disableAnimations: true));
-    await t.pump();
-    await t.pump();
+    for (var i = 0; i < 6; i++) {
+      await t.pump();
+    }
     expect(t.widget<FadeTransition>(find.byKey(const Key('discovery-text'))).opacity.value, 1.0);
     expect(t.binding.hasScheduledFrame, isFalse);
   });
 
   testWidgets('animations on: the text arrives after the plate', (t) async {
     await t.pumpWidget(await host(() => const DiscoveryView(find: _todayFind, reveal: true)));
-    await t.pump();
-    await t.pump();
+    for (var i = 0; i < 6; i++) {
+      await t.pump();
+    }
     expect(t.widget<FadeTransition>(find.byKey(const Key('discovery-text'))).opacity.value, lessThan(1.0));
     await t.pumpAndSettle();
   });

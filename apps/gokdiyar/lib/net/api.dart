@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
+import '../model/mod.dart';
 import '../model/sync.dart';
 import 'auth.dart';
 
@@ -78,6 +79,33 @@ class Api {
     if (r.statusCode == 409 && code == 'RETRY') return const ActRetry();
     if (r.statusCode == 400 || r.statusCode == 404 || r.statusCode == 409 || r.statusCode == 413) return ActRefused(code, r.statusCode);
     throw ApiUnavailable('act ${r.statusCode}');
+  }
+
+  /// The founder's moderation queue. A non-moderator gets [ActRefused] FORBIDDEN.
+  Future<ModQueue> modQueue() async {
+    final r = await _send('POST', '/v1/mod/queue');
+    if (r.statusCode == 403) throw const ActRefused('FORBIDDEN', 403);
+    if (r.statusCode != 200) throw ApiUnavailable('mod queue ${r.statusCode}');
+    try {
+      return ModQueue.fromJson(jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>);
+    } catch (e) {
+      throw ApiUnavailable('bad mod queue: $e');
+    }
+  }
+
+  /// One reasoned decision: {nameId, decision: approve|reject, reason} or {speciesId, decision: dismiss, reason}.
+  Future<ActOutcome> modDecide(Map<String, dynamic> decision) async {
+    final r = await _send('POST', '/v1/mod/decide', body: jsonEncode(decision));
+    Map<String, dynamic> body = const {};
+    try {
+      final text = utf8.decode(r.bodyBytes);
+      if (text.isNotEmpty) body = jsonDecode(text) as Map<String, dynamic>;
+    } catch (e) {
+      throw ApiUnavailable('bad mod decide response: $e');
+    }
+    if (r.statusCode == 200) return ActOk(body);
+    if (const {400, 403, 404, 409, 413}.contains(r.statusCode)) return ActRefused(body['error'] as String? ?? 'UNKNOWN', r.statusCode);
+    throw ApiUnavailable('mod decide ${r.statusCode}');
   }
 
   Future<void> deleteAccount() async {
