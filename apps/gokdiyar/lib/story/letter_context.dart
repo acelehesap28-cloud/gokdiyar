@@ -64,15 +64,26 @@ LetterContext dawnContext(SyncState s, Locale l, {required int daysAway}) {
   return LetterContext(vars: vars, tags: tags);
 }
 
-/// Evening context (Kamp Ateşi): today's harvest instead of the jars.
+/// Today's sky as the dominant type of the last 24 h of windows (by hours); none → "none".
+String todayTag(List<SkyWindow> windows) {
+  final hours = <String, int>{};
+  for (final w in windows) {
+    hours[w.type] = (hours[w.type] ?? 0) + ((w.end - w.start) ~/ 3600000);
+  }
+  if (hours.isEmpty) return 'none';
+  return (hours.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).first.key;
+}
+
+/// Evening context (Kamp Ateşi): today's sky and harvest instead of the forecast and jars.
 LetterContext campfireContext(SyncState s, Locale l, {required int daysAway}) {
   final lang = l.languageCode == 'tr' ? 'tr' : 'en';
   int amount(String a) => s.today.harvested.where((g) => g.asset == a).fold(0, (n, g) => n + g.amount);
   final vars = _common(s, lang)
     ..['harvest'] = {for (final a in ['fog_silver', 'rain_glass', 'star_salt']) a: formatMilli(amount(a), l)};
   final tags = <String>{
-    weatherTag(s.forecast),
+    todayTag(s.weather.windows),
     'evening',
+    if (s.today.harvested.isNotEmpty) 'h_any',
     if (amount('fog_silver') > 0) 'h_fog',
     if (amount('rain_glass') > 0) 'h_rain',
     if (amount('star_salt') > 0) 'h_star',

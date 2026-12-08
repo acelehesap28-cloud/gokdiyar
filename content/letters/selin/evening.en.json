@@ -1,0 +1,176 @@
+{
+  "id": "selin.evening.en",
+  "lang": "en",
+  "rules": {
+    "root": [
+      {
+        "text": "#ev_sky# #ev_close#",
+        "id": "selin.evening.en.root.01",
+        "kind": "frame"
+      }
+    ],
+    "ev_sky": [
+      {
+        "text": "The fog circled the camp all day; I added only three lines to the map.",
+        "id": "selin.evening.en.ev_sky.01",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Finding your way in fog is tiring, but its quiet is lovely.",
+        "id": "selin.evening.en.ev_sky.02",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "The fog barely let us go today; even now it stands around the fire.",
+        "id": "selin.evening.en.ev_sky.03",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "The rain went on all day; my drawings are damp but my readings are dry.",
+        "id": "selin.evening.en.ev_sky.04",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "The rain turned the path to mud today. My boots weigh twice as much.",
+        "id": "selin.evening.en.ev_sky.05",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "After the rain the lake rose; I will have to redraw the shoreline.",
+        "id": "selin.evening.en.ev_sky.06",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "The sky cleared as it got dark; tonight I am counting stars.",
+        "id": "selin.evening.en.ev_sky.07",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "A clear evening. My ink is ready for the constellations.",
+        "id": "selin.evening.en.ev_sky.08",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "The sun was merciless today; shadows were easy to measure, walking was not.",
+        "id": "selin.evening.en.ev_sky.09",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "A hot day; my papers are still curled.",
+        "id": "selin.evening.en.ev_sky.10",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "The cold got into my bones today; my pen shook.",
+        "id": "selin.evening.en.ev_sky.11",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "The frost lasted all day; I had to keep the ink by the fire.",
+        "id": "selin.evening.en.ev_sky.12",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "The wind chased my maps all day; I rescued one from the lake.",
+        "id": "selin.evening.en.ev_sky.13",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "A windy day; the fire was slow to catch, but it caught.",
+        "id": "selin.evening.en.ev_sky.14",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "The sky stayed calm today; I made fair copies of my readings.",
+        "id": "selin.evening.en.ev_sky.15",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "A quiet day; the map grew a little, that is all.",
+        "id": "selin.evening.en.ev_sky.16",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Today I had to read the sky myself, and I did not read it badly.",
+        "id": "selin.evening.en.ev_sky.17",
+        "when": [
+          "unknown"
+        ]
+      }
+    ],
+    "ev_close": [
+      {
+        "text": "I will be up early tomorrow. Good night, Captain.",
+        "id": "selin.evening.en.ev_close.01"
+      },
+      {
+        "text": "I will not sleep before the fire goes out; a little more drawing.",
+        "id": "selin.evening.en.ev_close.02"
+      },
+      {
+        "text": "Lin is telling a story again; I am going to listen.",
+        "id": "selin.evening.en.ev_close.03"
+      },
+      {
+        "text": "I am closing my notebook. A new page tomorrow.",
+        "id": "selin.evening.en.ev_close.04"
+      },
+      {
+        "text": "Good night. The sky is yours; the map is mine.",
+        "id": "selin.evening.en.ev_close.05"
+      },
+      {
+        "text": "That is all for today. I am putting down the pen, not the ink.",
+        "id": "selin.evening.en.ev_close.06"
+      },
+      {
+        "text": "Everyone in camp is where they should be. Writing that does me good.",
+        "id": "selin.evening.en.ev_close.07"
+      },
+      {
+        "text": "Mateo has the night watch. I will sleep, or at least try.",
+        "id": "selin.evening.en.ev_close.08"
+      },
+      {
+        "text": "My letter will be waiting for you in the morning.",
+        "id": "selin.evening.en.ev_close.09"
+      },
+      {
+        "text": "Good night, Captain. Look after your sky.",
+        "id": "selin.evening.en.ev_close.10"
+      }
+    ]
+  }
+}

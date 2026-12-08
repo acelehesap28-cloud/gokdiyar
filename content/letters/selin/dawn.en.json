@@ -152,7 +152,7 @@
         ]
       },
       {
-        "text": "Fog's down, Captain. I am drawing the map from memory.",
+        "text": "Fog's down, Captain. I am drawing the map from memory and hoping the hills agree with me.",
         "id": "selin.dawn.en.weather_open.10",
         "kind": "opening",
         "when": [
@@ -328,7 +328,7 @@
         ]
       },
       {
-        "text": "Neither good weather nor bad; there is little to measure.",
+        "text": "Neither good weather nor bad; there is little to measure, so I will measure it carefully.",
         "id": "selin.dawn.en.weather_open.32",
         "kind": "opening",
         "when": [
@@ -336,7 +336,7 @@
         ]
       },
       {
-        "text": "The clouds are high and pass without touching us.",
+        "text": "The clouds are high and pass without touching us, like visitors who never knock.",
         "id": "selin.dawn.en.weather_open.33",
         "kind": "opening",
         "when": [
@@ -344,7 +344,7 @@
         ]
       },
       {
-        "text": "An ordinary morning. Ordinary mornings are good for keeping records.",
+        "text": "An ordinary morning. Ordinary mornings are good for keeping records, and I have kept many.",
         "id": "selin.dawn.en.weather_open.34",
         "kind": "opening",
         "when": [
@@ -360,7 +360,7 @@
         ]
       },
       {
-        "text": "Still air, the lake like a mirror.",
+        "text": "Still air, and the lake like a mirror; I could copy the hills straight off its surface.",
         "id": "selin.dawn.en.weather_open.36",
         "kind": "opening",
         "when": [
@@ -400,7 +400,7 @@
         ]
       },
       {
-        "text": "My forecast table is empty. That is a record too.",
+        "text": "My forecast table is empty this morning. An empty column is a record too.",
         "id": "selin.dawn.en.weather_open.41",
         "kind": "opening",
         "when": [
@@ -424,7 +424,7 @@
         ]
       },
       {
-        "text": "Heavy, hot air and short shadows.",
+        "text": "Heavy, hot air and short shadows; the ink thickens in the well before I can use it.",
         "id": "selin.dawn.en.weather_open.44",
         "kind": "opening",
         "when": [
@@ -432,7 +432,7 @@
         ]
       },
       {
-        "text": "A hot day, Captain. My papers are curling.",
+        "text": "A hot day, Captain. My papers are curling at the corners like dry leaves.",
         "id": "selin.dawn.en.weather_open.45",
         "kind": "opening",
         "when": [
@@ -448,7 +448,7 @@
         ]
       },
       {
-        "text": "Frost came down; the guy ropes were iced this morning.",
+        "text": "Frost came down in the night; the guy ropes were iced stiff this morning.",
         "id": "selin.dawn.en.weather_open.47",
         "kind": "opening",
         "when": [
@@ -472,7 +472,7 @@
         ]
       },
       {
-        "text": "Hoarfrost has painted everything white, cleaner than my map.",
+        "text": "Hoarfrost has painted everything white, cleaner and more even than my map.",
         "id": "selin.dawn.en.weather_open.50",
         "kind": "opening",
         "when": [
@@ -512,7 +512,7 @@
         ]
       },
       {
-        "text": "The wind is whistling; Mateo thinks it is a song.",
+        "text": "The wind is whistling through the rocks; Mateo thinks it is a song and hums along.",
         "id": "selin.dawn.en.weather_open.55",
         "kind": "opening",
         "when": [
@@ -520,7 +520,7 @@
         ]
       },
       {
-        "text": "A hard breeze, and the fire is slow to catch.",
+        "text": "A hard breeze this morning, and the fire is slow to catch; Lin is not amused.",
         "id": "selin.dawn.en.weather_open.56",
         "kind": "opening",
         "when": [
@@ -640,7 +640,7 @@
         "id": "selin.dawn.en.day_line.13"
       },
       {
-        "text": "We will walk slowly today; Amara stops at every flower.",
+        "text": "We will walk slowly today; Amara stops at every flower and every flower stops her.",
         "id": "selin.dawn.en.day_line.14"
       },
       {
@@ -934,7 +934,7 @@
         ]
       },
       {
-        "text": "You have a Fog Flask; a good home for silver.",
+        "text": "You have a Fog Flask now; a good home for silver while the days go by.",
         "id": "selin.dawn.en.extra.21",
         "when": [
           "flask_owned",
@@ -943,7 +943,7 @@
         ]
       },
       {
-        "text": "I held the flask to the light; empty, but patient.",
+        "text": "I held your flask up to the morning light; empty for now, but patient.",
         "id": "selin.dawn.en.extra.22",
         "when": [
           "flask_owned",
@@ -952,7 +952,7 @@
         ]
       },
       {
-        "text": "Nothing else. Quiet days are part of the map too.",
+        "text": "Nothing else to report. Quiet days are part of the map too, even if nobody draws them.",
         "id": "selin.dawn.en.extra.23",
         "when": [
           "!tarnish",
@@ -963,7 +963,7 @@
         ]
       },
       {
-        "text": "Not much to write today, which is a good thing.",
+        "text": "Not much to write about today, which in my experience is a good thing.",
         "id": "selin.dawn.en.extra.24",
         "when": [
           "!tarnish",
@@ -974,7 +974,7 @@
         ]
       },
       {
-        "text": "All is well at camp. I like writing that.",
+        "text": "All is well at camp. I like writing that sentence; I do not get to write it often enough.",
         "id": "selin.dawn.en.extra.25",
         "when": [
           "!tarnish",
@@ -1130,7 +1130,7 @@
         ]
       },
       {
-        "text": "P.S. The clear night left us {yield.star_salt} measures of salt.",
+        "text": "P.S. The clear night left us {yield.star_salt} measures of salt in the jars.",
         "id": "selin.dawn.en.ps.11",
         "when": [
           "ps_star",
@@ -1139,7 +1139,7 @@
         ]
       },
       {
-        "text": "P.S. {yield.star_salt} measures of Star Salt, the night's gift.",
+        "text": "P.S. {yield.star_salt} measures of Star Salt are in the jars, the night's gift to you.",
         "id": "selin.dawn.en.ps.12",
         "when": [
           "ps_star",
@@ -1162,14 +1162,14 @@
         ]
       },
       {
-        "text": "P.S. The jars are waiting, Captain. So are we.",
+        "text": "P.S. The jars are empty and waiting, Captain. So are we.",
         "id": "selin.dawn.en.ps.15",
         "when": [
           "ps_none"
         ]
       },
       {
-        "text": "P.S. Nothing to collect today. Patience.",
+        "text": "P.S. Nothing to collect from the jars today. Patience; the sky will turn.",
         "id": "selin.dawn.en.ps.16",
         "when": [
           "ps_none"

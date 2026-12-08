@@ -12,7 +12,7 @@ void main() {
       expect(texts, isNotEmpty, reason: f);
       for (final t in texts) {
         expect(bannedIn(t), isNull, reason: '$f: "$t"');
-        expect(RegExp(r'd').hasMatch(t), isFalse, reason: 'no countdown numbers: $t');
+        expect(RegExp(r'\d').hasMatch(t), isFalse, reason: 'no countdown numbers: $t');
       }
     }
   });

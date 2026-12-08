@@ -13,7 +13,7 @@ class LetterLibrary {
   Grammar grammar(String who, String kind, String lang) =>
       _grammars['$who/$kind.$lang'] ?? _grammars['$who/$kind.en']!;
 
-  static const files = ['selin/dawn'];
+  static const files = ['selin/dawn', 'selin/evening', 'lin/campfire'];
 
   static Future<LetterLibrary> load([AssetBundle? bundle]) async {
     final b = bundle ?? rootBundle;
