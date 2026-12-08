@@ -18,7 +18,7 @@ class Memory {
   Memory([Map<String, String>? used]) : lastUsed = {...?used};
   final Map<String, String> lastUsed;
 
-  static int windowFor(String kind) => kind == 'opening' || kind == 'closing' ? 30 : 60;
+  static int windowFor(String kind) => switch (kind) { 'frame' => 0, 'opening' || 'closing' => 30, _ => 60 };
 
   /// Fresh when never used, used today (re-rendering the same day is stable) or rested long enough.
   bool fresh(String id, String kind, String today) {
@@ -73,10 +73,10 @@ class Grammar {
   }
 
   Iterable<String> get ruleNames => _rules.keys;
-  Iterable<({String rule, String id, String text, Set<String> need, Set<String> forbid})> get options sync* {
+  Iterable<({String rule, String id, String text, String kind, Set<String> need, Set<String> forbid})> get options sync* {
     for (final e in _rules.entries) {
       for (final o in e.value) {
-        yield (rule: e.key, id: o.id, text: o.text, need: o.need, forbid: o.forbid);
+        yield (rule: e.key, id: o.id, text: o.text, kind: o.kind, need: o.need, forbid: o.forbid);
       }
     }
   }

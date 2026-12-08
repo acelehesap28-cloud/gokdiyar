@@ -47,3 +47,4 @@ flutter:
     - shaders/scene.frag
   assets:
     - assets/scene/mistcoast/
+    - assets/letters/selin/

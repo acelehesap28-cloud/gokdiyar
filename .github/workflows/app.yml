@@ -3,9 +3,9 @@ name: app
 on:
   workflow_dispatch:
   push:
-    paths: ["apps/**", ".github/workflows/app.yml"]
+    paths: ["apps/**", "content/letters/**", ".github/workflows/app.yml"]
   pull_request:
-    paths: ["apps/**", ".github/workflows/app.yml"]
+    paths: ["apps/**", "content/letters/**", ".github/workflows/app.yml"]
 
 permissions:
   contents: read
@@ -28,6 +28,8 @@ jobs:
           rm -f test/widget_test.dart
       - name: Android patch is idempotent and complete
         run: python3 tool/test_patch_android.py android
+      - name: Copy letter content into the app
+        run: python3 tool/copy_content.py
       - run: flutter pub get
       - run: flutter --version
       - name: Analyze
@@ -63,6 +65,7 @@ jobs:
         run: |
           flutter create --org com.gokdiyar --project-name gokdiyar --platforms android,web .
           rm -f test/widget_test.dart
+          python3 tool/copy_content.py
           if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
             echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
             python3 tool/patch_android.py android --firebase
