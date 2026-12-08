@@ -1,0 +1,267 @@
+{
+  "id": "lin.campfire.en",
+  "lang": "en",
+  "rules": {
+    "root": [
+      {
+        "text": "#note_away#",
+        "id": "lin.campfire.en.root.01",
+        "kind": "frame",
+        "when": [
+          "away"
+        ]
+      },
+      {
+        "text": "#note_day#",
+        "id": "lin.campfire.en.root.02",
+        "kind": "frame",
+        "when": [
+          "!away"
+        ]
+      }
+    ],
+    "note_away": [
+      {
+        "text": "You were away for a while. I set your share aside every evening; tonight it is warm.",
+        "id": "lin.campfire.en.note_away.01"
+      },
+      {
+        "text": "When I heard you were back, I made something sweet. In the book I call it \"the return pudding\".",
+        "id": "lin.campfire.en.note_away.02"
+      },
+      {
+        "text": "Your place at the table was never empty; there was always a cup for you.",
+        "id": "lin.campfire.en.note_away.03"
+      }
+    ],
+    "note_day": [
+      {
+        "text": "Tonight I boiled the rice in fog water. It comes out softer; fog is never in a rush.",
+        "id": "lin.campfire.en.note_day.01",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "On foggy days the soup must be thick. I have started a page called \"fog soup\".",
+        "id": "lin.campfire.en.note_day.02",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "When the fog comes I move the spices closer to the fire. Smells travel further in fog.",
+        "id": "lin.campfire.en.note_day.03",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "I collect rainwater in its own pot. Tea brews differently with it.",
+        "id": "lin.campfire.en.note_day.04",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "On rainy evenings I fry the bread in the pan. The crackle drowns out the awning.",
+        "id": "lin.campfire.en.note_day.05",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "When it rains nobody wants to leave the fire, so I choose the longest recipe.",
+        "id": "lin.campfire.en.note_day.06",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "On clear nights we eat outside. Stars are the best salt.",
+        "id": "lin.campfire.en.note_day.07",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "I cooked tonight looking at the sky. I burned nothing; a miracle.",
+        "id": "lin.campfire.en.note_day.08",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "On clear nights tea cools faster. That went into the book too.",
+        "id": "lin.campfire.en.note_day.09",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Nobody wants hot food in the heat. Today I salted cucumbers and put them in the shade.",
+        "id": "lin.campfire.en.note_day.10",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "In this heat the dough rises by itself. I did nothing; I only watched.",
+        "id": "lin.campfire.en.note_day.11",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "In the cold I never lift the lid. An impatient cook serves a cold meal.",
+        "id": "lin.campfire.en.note_day.12",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "On frosty nights I double the ginger. It warms the stomach, and the conversation.",
+        "id": "lin.campfire.en.note_day.13",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "On windy evenings I ring the fire with stones. It keeps the flame together, and the people.",
+        "id": "lin.campfire.en.note_day.14",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "The wind scattered the flour; half of it is in Mateo's hair. The bread happened anyway.",
+        "id": "lin.campfire.en.note_day.15",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "The sky was calm today, so I cooked something simple: rice, egg, a little patience.",
+        "id": "lin.campfire.en.note_day.16",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Calm days make plain food. My book is mostly plain recipes.",
+        "id": "lin.campfire.en.note_day.17",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "No weather news came, so I made the recipe that suits any weather: soup.",
+        "id": "lin.campfire.en.note_day.18",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "The jars filled today. Full jars make me hungry; I do not know why.",
+        "id": "lin.campfire.en.note_day.19",
+        "when": [
+          "h_any"
+        ]
+      },
+      {
+        "text": "I saw what you gathered. A meal is half ingredients and half the hand that gathered them.",
+        "id": "lin.campfire.en.note_day.20",
+        "when": [
+          "h_any"
+        ]
+      },
+      {
+        "text": "I set one more plate at the table in honour of today's harvest.",
+        "id": "lin.campfire.en.note_day.21",
+        "when": [
+          "h_any"
+        ]
+      },
+      {
+        "text": "My recipe book is old. Some pages hold lines written before mine; I do not rub them out.",
+        "id": "lin.campfire.en.note_day.22"
+      },
+      {
+        "text": "Don't ask me for your mother's recipe, someone used to say. I never asked; it is in the book anyway.",
+        "id": "lin.campfire.en.note_day.23"
+      },
+      {
+        "text": "Selin looked at the map for three hours today and at her food for three minutes. I keep the balance.",
+        "id": "lin.campfire.en.note_day.24"
+      },
+      {
+        "text": "Amara asked me to put a leaf in the tea. I did. We will discuss the results tomorrow.",
+        "id": "lin.campfire.en.note_day.25"
+      },
+      {
+        "text": "Mateo did not ask for a second plate; he asked for a third. That is a compliment.",
+        "id": "lin.campfire.en.note_day.26"
+      },
+      {
+        "text": "Nobody gets hungry by the fire, they say. Untrue: everyone does; they just do not say so.",
+        "id": "lin.campfire.en.note_day.27"
+      },
+      {
+        "text": "Today I forgot a recipe and found another. Nothing is ever really gone in a kitchen.",
+        "id": "lin.campfire.en.note_day.28"
+      },
+      {
+        "text": "Salt, patience and hot water. With those three, a camp is a camp.",
+        "id": "lin.campfire.en.note_day.29"
+      },
+      {
+        "text": "A pot of soup is like a map: you need to know where everything goes.",
+        "id": "lin.campfire.en.note_day.30"
+      },
+      {
+        "text": "I break the bread by hand. Bread cut with a knife cuts the conversation too.",
+        "id": "lin.campfire.en.note_day.31"
+      },
+      {
+        "text": "In Penang my mother always served dinner with a story. I am trying.",
+        "id": "lin.campfire.en.note_day.32"
+      },
+      {
+        "text": "Tonight everyone went quiet and only listened to the fire. I counted that as a recipe too.",
+        "id": "lin.campfire.en.note_day.33"
+      },
+      {
+        "text": "One page of my book holds an old camp list. I know who wrote it; I am not saying.",
+        "id": "lin.campfire.en.note_day.34"
+      },
+      {
+        "text": "The dough for tomorrow is rising. Tonight time will cook it, not me.",
+        "id": "lin.campfire.en.note_day.35"
+      },
+      {
+        "text": "Rushing the tea spoils it. That is not advice; it is a measurement.",
+        "id": "lin.campfire.en.note_day.36"
+      },
+      {
+        "text": "Nobody said they disliked dinner today. For me that is applause.",
+        "id": "lin.campfire.en.note_day.37"
+      },
+      {
+        "text": "A cook's most important tool is not the spoon but the ear. The fire tells you when it is ready.",
+        "id": "lin.campfire.en.note_day.38"
+      },
+      {
+        "text": "I left a flask of tea for the night watch. Staying awake is a recipe too.",
+        "id": "lin.campfire.en.note_day.39"
+      },
+      {
+        "text": "Few plates in this camp, many stories. Stories are easier to wash.",
+        "id": "lin.campfire.en.note_day.40"
+      },
+      {
+        "text": "Good night. Tomorrow I will brew the first tea; you only have to wake up.",
+        "id": "lin.campfire.en.note_day.41"
+      }
+    ]
+  }
+}

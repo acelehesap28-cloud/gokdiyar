@@ -1,0 +1,1180 @@
+{
+  "id": "selin.dawn.en",
+  "lang": "en",
+  "rules": {
+    "root": [
+      {
+        "text": "#header#\n\n#salute#\n\n#weather_open# #mirror_line#\n\n#day_line# #crew_aside#\n\n#note_line#\n\n#extra#\n\n#signoff#\n\n#ps#",
+        "id": "selin.dawn.en.root.01",
+        "kind": "frame"
+      }
+    ],
+    "header": [
+      {
+        "text": "Day {day}, {region.name}",
+        "id": "selin.dawn.en.header.01",
+        "kind": "frame"
+      },
+      {
+        "text": "{region.name}, day {day}",
+        "id": "selin.dawn.en.header.02",
+        "kind": "frame"
+      },
+      {
+        "text": "Camp log, day {day}",
+        "id": "selin.dawn.en.header.03",
+        "kind": "frame"
+      }
+    ],
+    "salute": [
+      {
+        "text": "Captain,",
+        "id": "selin.dawn.en.salute.01",
+        "kind": "opening"
+      },
+      {
+        "text": "Good morning, Captain,",
+        "id": "selin.dawn.en.salute.02",
+        "kind": "opening"
+      },
+      {
+        "text": "Captain. Early, I know.",
+        "id": "selin.dawn.en.salute.03",
+        "kind": "opening"
+      },
+      {
+        "text": "Captain, the coffee is not ready but the maps are,",
+        "id": "selin.dawn.en.salute.04",
+        "kind": "opening"
+      },
+      {
+        "text": "Captain, good morning,",
+        "id": "selin.dawn.en.salute.05",
+        "kind": "opening"
+      },
+      {
+        "text": "Captain, writing before the ink dries,",
+        "id": "selin.dawn.en.salute.06",
+        "kind": "opening"
+      },
+      {
+        "text": "Captain, the camp is about to wake,",
+        "id": "selin.dawn.en.salute.07",
+        "kind": "opening"
+      },
+      {
+        "text": "Dear Captain,",
+        "id": "selin.dawn.en.salute.08",
+        "kind": "opening"
+      },
+      {
+        "text": "Captain, Lin has lit the stove and I my pen,",
+        "id": "selin.dawn.en.salute.09",
+        "kind": "opening"
+      },
+      {
+        "text": "Captain, at first light,",
+        "id": "selin.dawn.en.salute.10",
+        "kind": "opening"
+      }
+    ],
+    "weather_open": [
+      {
+        "text": "The fog came down off the ridge before dawn and swallowed half the ink on my map.",
+        "id": "selin.dawn.en.weather_open.01",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Fog again. The compass needle sulks in it, and so do I.",
+        "id": "selin.dawn.en.weather_open.02",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "We woke inside a cloud; Lin says it tastes of iron.",
+        "id": "selin.dawn.en.weather_open.03",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "The fog is so thick I can't see the fire from the tent flap.",
+        "id": "selin.dawn.en.weather_open.04",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "The morning began as a wall of milk. Ink will not dry on paper like this.",
+        "id": "selin.dawn.en.weather_open.05",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Fog has settled on the guy ropes and left a bead of silver on every knot.",
+        "id": "selin.dawn.en.weather_open.06",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "This morning the world is ten paces wide; beyond that, fog.",
+        "id": "selin.dawn.en.weather_open.07",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "The fog lies low and heavy, breathing slowly between the rocks.",
+        "id": "selin.dawn.en.weather_open.08",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Last night's fog is still in the valley. The lake is invisible; only its sound is left.",
+        "id": "selin.dawn.en.weather_open.09",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Fog's down, Captain. I am drawing the map from memory and hoping the hills agree with me.",
+        "id": "selin.dawn.en.weather_open.10",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "The rain started before dawn and turned the tent into a drum.",
+        "id": "selin.dawn.en.weather_open.11",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "It rained all night; by morning the stream had doubled its voice.",
+        "id": "selin.dawn.en.weather_open.12",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "The rain is fine but stubborn. My papers are under the oilcloth.",
+        "id": "selin.dawn.en.weather_open.13",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "The sky is the colour of lead and the rain is coming sideways.",
+        "id": "selin.dawn.en.weather_open.14",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Every drop that hits the lake opens a small ring; I gave up counting.",
+        "id": "selin.dawn.en.weather_open.15",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "It's raining, Captain. Mateo calls it walking weather. I call it the enemy of ink.",
+        "id": "selin.dawn.en.weather_open.16",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "A cool, wet morning. The rope is hung with drops as bright as glass.",
+        "id": "selin.dawn.en.weather_open.17",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "I listened to the rain all night; it still has not stopped.",
+        "id": "selin.dawn.en.weather_open.18",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "We woke to rain. Lin moved the stove under the awning.",
+        "id": "selin.dawn.en.weather_open.19",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "The clouds are heavy and the rain does not know how to stop.",
+        "id": "selin.dawn.en.weather_open.20",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "The sky is opening; tonight I will try to count the stars and sleep badly again.",
+        "id": "selin.dawn.en.weather_open.21",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "The clouds are breaking up. The night will be clear and the frost will come right into the tent.",
+        "id": "selin.dawn.en.weather_open.22",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Tonight is meant to be perfectly clear; I have set aside ink for the constellations.",
+        "id": "selin.dawn.en.weather_open.23",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "The sky is clearing. Tonight the stars will look as if they have fallen into the lake.",
+        "id": "selin.dawn.en.weather_open.24",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "The air is sharp and bright; the night will be cloudless.",
+        "id": "selin.dawn.en.weather_open.25",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "A cloudless night ahead, Captain. Star Salt could not ask for better.",
+        "id": "selin.dawn.en.weather_open.26",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Every corner of the sky is clean; tonight every edge will be sharper.",
+        "id": "selin.dawn.en.weather_open.27",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "The stars will be out early tonight. You heard it here first.",
+        "id": "selin.dawn.en.weather_open.28",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "The sky is undecided today: no fog, no rain, only a grey quiet.",
+        "id": "selin.dawn.en.weather_open.29",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Calm weather. I dislike calm weather; I like something to happen even while I draw.",
+        "id": "selin.dawn.en.weather_open.30",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "The sky seems to be resting today. Even the wind is not yawning.",
+        "id": "selin.dawn.en.weather_open.31",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Neither good weather nor bad; there is little to measure, so I will measure it carefully.",
+        "id": "selin.dawn.en.weather_open.32",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "The clouds are high and pass without touching us, like visitors who never knock.",
+        "id": "selin.dawn.en.weather_open.33",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "An ordinary morning. Ordinary mornings are good for keeping records, and I have kept many.",
+        "id": "selin.dawn.en.weather_open.34",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "The sky does not seem to want to give us anything today, and we are not asking.",
+        "id": "selin.dawn.en.weather_open.35",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Still air, and the lake like a mirror; I could copy the hills straight off its surface.",
+        "id": "selin.dawn.en.weather_open.36",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "The weather station is silent this morning; I have to read the sky myself.",
+        "id": "selin.dawn.en.weather_open.37",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "No forecast today, Captain. The old way: wet finger, held to the wind.",
+        "id": "selin.dawn.en.weather_open.38",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "I do not know what the sky will do; the readings never came.",
+        "id": "selin.dawn.en.weather_open.39",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "The sky is not explaining itself today. We will wait and see.",
+        "id": "selin.dawn.en.weather_open.40",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "My forecast table is empty this morning. An empty column is a record too.",
+        "id": "selin.dawn.en.weather_open.41",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "The sun is early and hard. Ink dries on the nib.",
+        "id": "selin.dawn.en.weather_open.42",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "It will be hot today; the resin trees have already started to weep.",
+        "id": "selin.dawn.en.weather_open.43",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Heavy, hot air and short shadows; the ink thickens in the well before I can use it.",
+        "id": "selin.dawn.en.weather_open.44",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "A hot day, Captain. My papers are curling at the corners like dry leaves.",
+        "id": "selin.dawn.en.weather_open.45",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "The stones were warm by morning; walking will be hard by noon.",
+        "id": "selin.dawn.en.weather_open.46",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Frost came down in the night; the guy ropes were iced stiff this morning.",
+        "id": "selin.dawn.en.weather_open.47",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "It froze last night. The inkwell was solid and I had to warm it.",
+        "id": "selin.dawn.en.weather_open.48",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "The air is sharp and cold; our breath turns to cloud in front of us.",
+        "id": "selin.dawn.en.weather_open.49",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Hoarfrost has painted everything white, cleaner and more even than my map.",
+        "id": "selin.dawn.en.weather_open.50",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "It will be cold today, Captain. I am learning to draw in gloves.",
+        "id": "selin.dawn.en.weather_open.51",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "The wind argued with the tent all night and has not given up this morning.",
+        "id": "selin.dawn.en.weather_open.52",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "The wind is coming down the ridge and throwing my papers in every direction.",
+        "id": "selin.dawn.en.weather_open.53",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Windy today. I have pinned the map down with four stones.",
+        "id": "selin.dawn.en.weather_open.54",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "The wind is whistling through the rocks; Mateo thinks it is a song and hums along.",
+        "id": "selin.dawn.en.weather_open.55",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "A hard breeze this morning, and the fire is slow to catch; Lin is not amused.",
+        "id": "selin.dawn.en.weather_open.56",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "The wind is talking in the treetops, Captain. I could not make out what it says.",
+        "id": "selin.dawn.en.weather_open.57",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      }
+    ],
+    "mirror_line": [
+      {
+        "text": "Your sky did this, they tell me. I wonder what it is like over {city.name}; here every change leaves a mark.",
+        "id": "selin.dawn.en.mirror_line.01"
+      },
+      {
+        "text": "Lin swears {city.name}'s sky is mirrored here. I only measure it.",
+        "id": "selin.dawn.en.mirror_line.02"
+      },
+      {
+        "text": "Your city's sky is our sky, Captain. If a cloud passes over {city.name}, it passes over our tent too.",
+        "id": "selin.dawn.en.mirror_line.03"
+      },
+      {
+        "text": "This must be what they mean by the Mirror: the weather of {city.name}, the morning of {region.name}.",
+        "id": "selin.dawn.en.mirror_line.04"
+      },
+      {
+        "text": "Sometimes I think of the sky that comes from {city.name} as a letter. We are learning to read it.",
+        "id": "selin.dawn.en.mirror_line.05"
+      },
+      {
+        "text": "The sky you see from a window in {city.name} draws our road here.",
+        "id": "selin.dawn.en.mirror_line.06"
+      },
+      {
+        "text": "This is how the Lattice works, I think: the sky over {city.name} falls here and we gather it.",
+        "id": "selin.dawn.en.mirror_line.07"
+      },
+      {
+        "text": "{city.name} sent us this today. I could not decide whether to thank it or complain.",
+        "id": "selin.dawn.en.mirror_line.08"
+      },
+      {
+        "text": "I try to read the sky like a cartographer, but really I am reading {city.name}.",
+        "id": "selin.dawn.en.mirror_line.09"
+      },
+      {
+        "text": "The weather in {region.name} comes from your city; every morning I find that a little less strange.",
+        "id": "selin.dawn.en.mirror_line.10"
+      },
+      {
+        "text": "My readings match the sky over {city.name} exactly. As a scientist I find that troubling; as a cartographer, pleasing.",
+        "id": "selin.dawn.en.mirror_line.11"
+      },
+      {
+        "text": "One day I would like to see {city.name}, Captain. I already know its sky.",
+        "id": "selin.dawn.en.mirror_line.12"
+      }
+    ],
+    "day_line": [
+      {
+        "text": "Today we walk north along the shore; unless Mateo finds another shortcut, we will be back by evening.",
+        "id": "selin.dawn.en.day_line.01"
+      },
+      {
+        "text": "Today I'm staying near camp; last week's readings need a fair copy.",
+        "id": "selin.dawn.en.day_line.02"
+      },
+      {
+        "text": "Today I will draw the valley behind the ridge. Nobody has named it yet.",
+        "id": "selin.dawn.en.day_line.03"
+      },
+      {
+        "text": "Today's plan is simple: put another {n:3-6} kilometres of the lake shore on the map.",
+        "id": "selin.dawn.en.day_line.04"
+      },
+      {
+        "text": "Today we follow the stream bed; nobody knows where it comes out, me included.",
+        "id": "selin.dawn.en.day_line.05"
+      },
+      {
+        "text": "Today I climb the high crag. From up there the shore looks like another map.",
+        "id": "selin.dawn.en.day_line.06"
+      },
+      {
+        "text": "Today we follow an old path. The stones are set in a line; someone passed this way.",
+        "id": "selin.dawn.en.day_line.07"
+      },
+      {
+        "text": "Today is a measuring day: triangle, angle, distance. It sounds dull, but that is how maps are born.",
+        "id": "selin.dawn.en.day_line.08"
+      },
+      {
+        "text": "We are not moving camp today; there is too much to draw.",
+        "id": "selin.dawn.en.day_line.09"
+      },
+      {
+        "text": "Today we go down to the south shore, {n:4-7} kilometres or so. I have oiled my boots.",
+        "id": "selin.dawn.en.day_line.10"
+      },
+      {
+        "text": "Today I want to look at the islet in the lake; Mateo says he will take me in the boat.",
+        "id": "selin.dawn.en.day_line.11"
+      },
+      {
+        "text": "Today I'll fill in the empty corner of the map. Empty corners bother me.",
+        "id": "selin.dawn.en.day_line.12"
+      },
+      {
+        "text": "Today I count the cairns; some of them are not ours.",
+        "id": "selin.dawn.en.day_line.13"
+      },
+      {
+        "text": "We will walk slowly today; Amara stops at every flower and every flower stops her.",
+        "id": "selin.dawn.en.day_line.14"
+      },
+      {
+        "text": "Today I note the caves along the shore, without going in. For now.",
+        "id": "selin.dawn.en.day_line.15"
+      }
+    ],
+    "crew_aside": [
+      {
+        "text": "{crew.botanist.first} has been collecting leaves since dawn; half my tent is her herbarium now.",
+        "id": "selin.dawn.en.crew_aside.01"
+      },
+      {
+        "text": "{crew.scout.first} left before I woke. From his footprints, he was walking fast.",
+        "id": "selin.dawn.en.crew_aside.02"
+      },
+      {
+        "text": "{crew.cook.first} made something salty for breakfast; I did not ask what it was, and I am glad I did not.",
+        "id": "selin.dawn.en.crew_aside.03"
+      },
+      {
+        "text": "{crew.botanist.first} says one beetle deserves to be drawn {n:3-5} times. I have not managed once.",
+        "id": "selin.dawn.en.crew_aside.04"
+      },
+      {
+        "text": "{crew.scout.first} brought back a stone from the ridge with a thin silver vein in it.",
+        "id": "selin.dawn.en.crew_aside.05"
+      },
+      {
+        "text": "{crew.cook.first} looked at the sky as he does every morning and muttered something. A recipe or a prayer, I could not tell.",
+        "id": "selin.dawn.en.crew_aside.06"
+      },
+      {
+        "text": "{crew.botanist.first} and I argued about Latin names last night. I won; she does not think so.",
+        "id": "selin.dawn.en.crew_aside.07"
+      },
+      {
+        "text": "{crew.scout.first} folded my map. Maps are not folded, Captain; I have told him for the hundredth time.",
+        "id": "selin.dawn.en.crew_aside.08"
+      },
+      {
+        "text": "{crew.cook.first} put one more chair by the fire. He did not say who it was for.",
+        "id": "selin.dawn.en.crew_aside.09"
+      },
+      {
+        "text": "{crew.botanist.first} found a flower that opens inside the fog; she wants to leave its name to you.",
+        "id": "selin.dawn.en.crew_aside.10"
+      },
+      {
+        "text": "{crew.scout.first} says he heard something on night watch. We will look in the morning.",
+        "id": "selin.dawn.en.crew_aside.11"
+      },
+      {
+        "text": "{crew.cook.first} brewed the tea too strong and I drank too much. My hand is a little shaky; forgive the lines.",
+        "id": "selin.dawn.en.crew_aside.12"
+      },
+      {
+        "text": "{crew.botanist.first} is coming with me today; she wants to map the roots. Roots cannot be mapped, I said. She laughed.",
+        "id": "selin.dawn.en.crew_aside.13"
+      },
+      {
+        "text": "{crew.scout.first} said as little as ever: \"Road's clear.\" From him, that is poetry.",
+        "id": "selin.dawn.en.crew_aside.14"
+      },
+      {
+        "text": "{crew.cook.first} makes coffee the way my mother did. I have not told him.",
+        "id": "selin.dawn.en.crew_aside.15"
+      }
+    ],
+    "note_line": [
+      {
+        "text": "Last night I went through my old notebooks. Some pages are in my mother's hand; her lines are more patient than mine.",
+        "id": "selin.dawn.en.note_line.01"
+      },
+      {
+        "text": "I rubbed out the shoreline three times. The shore stays where it is; I am the one who cannot decide.",
+        "id": "selin.dawn.en.note_line.02"
+      },
+      {
+        "text": "I have made my ink twice as thick. In this climate a fine line fades in a week, while a thick one lasts a lifetime.",
+        "id": "selin.dawn.en.note_line.03"
+      },
+      {
+        "text": "I put a marker stone at every corner of the camp. Mateo calls them gravestones; I call them addresses.",
+        "id": "selin.dawn.en.note_line.04"
+      },
+      {
+        "text": "My compass struggles to find north. Perhaps north here is not a direction but an idea.",
+        "id": "selin.dawn.en.note_line.05"
+      },
+      {
+        "text": "I started a new page in my notebook: places without names. It is filling faster than I expected.",
+        "id": "selin.dawn.en.note_line.06"
+      },
+      {
+        "text": "I measured the ridge above the lake; it came out two paces taller than yesterday. Either I am tired or the ridge is growing.",
+        "id": "selin.dawn.en.note_line.07"
+      },
+      {
+        "text": "I drew a small compass rose in the corner of the map. My mother always did that; I never asked her why.",
+        "id": "selin.dawn.en.note_line.08"
+      },
+      {
+        "text": "I made a little ink from the ash of the campfire. Its colour suits a foggy morning very well.",
+        "id": "selin.dawn.en.note_line.09"
+      },
+      {
+        "text": "Every evening I draw the sky from the same spot. Laid side by side, the drawings tell a story.",
+        "id": "selin.dawn.en.note_line.10"
+      },
+      {
+        "text": "I am running low on paper. Lin says I can have the back pages of his recipe book if it comes to that.",
+        "id": "selin.dawn.en.note_line.11"
+      },
+      {
+        "text": "I am learning to leave blanks on maps. We do not have to know every place, Captain.",
+        "id": "selin.dawn.en.note_line.12"
+      },
+      {
+        "text": "Among the old stones on the ridge I found a sign: three flat stones and a pointer. I am not making anything of it, yet.",
+        "id": "selin.dawn.en.note_line.13"
+      },
+      {
+        "text": "A corner of my ruler broke off. Every measurement is now a finger short; I am recording that too.",
+        "id": "selin.dawn.en.note_line.14"
+      },
+      {
+        "text": "On the last page of the notebook I marked every camp we have made so far. They look like a small constellation.",
+        "id": "selin.dawn.en.note_line.15"
+      }
+    ],
+    "extra": [
+      {
+        "text": "One more thing: some of the Fog Silver is starting to dull. A Fog Flask would keep it.",
+        "id": "selin.dawn.en.extra.01",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "Fog Silver darkens as it waits, Captain. Flask it and it keeps its shine.",
+        "id": "selin.dawn.en.extra.02",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "The old fog is giving up its gleam. What we did not flask fades a little every day.",
+        "id": "selin.dawn.en.extra.03",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "Lin says dulling silver changes its sound. I only look at its colour; that is changing too.",
+        "id": "selin.dawn.en.extra.04",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "Some Fog Silver has started to darken. Nobody's fault; that is what fog is.",
+        "id": "selin.dawn.en.extra.05",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "We have only just arrived, but the camp already feels like home. The first lines on the map are the lines of your sky.",
+        "id": "selin.dawn.en.extra.06",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Our first week, Captain. I am recording everything; firsts do not come twice.",
+        "id": "selin.dawn.en.extra.07",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "We do not know the paths yet, but we are learning the sky. That is a start.",
+        "id": "selin.dawn.en.extra.08",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Mateo says the first week is always the longest. I do not believe him, but I wrote it down.",
+        "id": "selin.dawn.en.extra.09",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "A new shore, a new map. Most of the paper is still white, and that excites me.",
+        "id": "selin.dawn.en.extra.10",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "You have been away a while, Captain. Do not worry; the jars waited for you, and so did we.",
+        "id": "selin.dawn.en.extra.11",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "I could not write to you for a long time. Everything here is in place; only the map has grown a little.",
+        "id": "selin.dawn.en.extra.12",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "While you were away the sky kept visiting us. We set aside what it left for you.",
+        "id": "selin.dawn.en.extra.13",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "I am glad you are back. A few stories have piled up; I will write them one at a time.",
+        "id": "selin.dawn.en.extra.14",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "You were quiet for a few days. Lin set out a cup for you every evening.",
+        "id": "selin.dawn.en.extra.15",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "You were here while the window was open, were you not? The jars filled fuller.",
+        "id": "selin.dawn.en.extra.16",
+        "when": [
+          "witness",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "When the fog came I felt someone watching. Was it you?",
+        "id": "selin.dawn.en.extra.17",
+        "when": [
+          "witness",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "It was good to have you with us while the sky changed; even the readings are cleaner.",
+        "id": "selin.dawn.en.extra.18",
+        "when": [
+          "witness",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "We stood inside the window together. I have put it in the record.",
+        "id": "selin.dawn.en.extra.19",
+        "when": [
+          "witness",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Your flask is ready, Captain. Keep the Fog Silver in it so it does not darken.",
+        "id": "selin.dawn.en.extra.20",
+        "when": [
+          "flask_owned",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "You have a Fog Flask now; a good home for silver while the days go by.",
+        "id": "selin.dawn.en.extra.21",
+        "when": [
+          "flask_owned",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "I held your flask up to the morning light; empty for now, but patient.",
+        "id": "selin.dawn.en.extra.22",
+        "when": [
+          "flask_owned",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Nothing else to report. Quiet days are part of the map too, even if nobody draws them.",
+        "id": "selin.dawn.en.extra.23",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "Not much to write about today, which in my experience is a good thing.",
+        "id": "selin.dawn.en.extra.24",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "All is well at camp. I like writing that sentence; I do not get to write it often enough.",
+        "id": "selin.dawn.en.extra.25",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "Lin is preparing something for tonight. Do not ask what; I do not know either.",
+        "id": "selin.dawn.en.extra.26",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "The fire burns well, the ropes are taut, the ink is enough.",
+        "id": "selin.dawn.en.extra.27",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "Perhaps the biggest event of the day is this letter. So be it.",
+        "id": "selin.dawn.en.extra.28",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      }
+    ],
+    "signoff": [
+      {
+        "text": "Selin",
+        "id": "selin.dawn.en.signoff.01",
+        "kind": "closing"
+      },
+      {
+        "text": "In ink,\nSelin",
+        "id": "selin.dawn.en.signoff.02",
+        "kind": "closing"
+      },
+      {
+        "text": "From the head of the map,\nSelin",
+        "id": "selin.dawn.en.signoff.03",
+        "kind": "closing"
+      },
+      {
+        "text": "Selin\n(cold hands, bad writing)",
+        "id": "selin.dawn.en.signoff.04",
+        "kind": "closing"
+      },
+      {
+        "text": "My pen is with you,\nSelin",
+        "id": "selin.dawn.en.signoff.05",
+        "kind": "closing"
+      },
+      {
+        "text": "S.",
+        "id": "selin.dawn.en.signoff.06",
+        "kind": "closing"
+      }
+    ],
+    "ps": [
+      {
+        "text": "P.S. Fog Silver in the jars this morning: {yield.fog_silver} measures. Don't leave it more than a week; it darkens.",
+        "id": "selin.dawn.en.ps.01",
+        "when": [
+          "ps_fog"
+        ]
+      },
+      {
+        "text": "P.S. We gathered {yield.fog_silver} measures of Fog Silver from the fog. Remember to flask it.",
+        "id": "selin.dawn.en.ps.02",
+        "when": [
+          "ps_fog"
+        ]
+      },
+      {
+        "text": "P.S. The fog left us {yield.fog_silver} measures of silver. The flasks are ready when you are.",
+        "id": "selin.dawn.en.ps.03",
+        "when": [
+          "ps_fog"
+        ]
+      },
+      {
+        "text": "P.S. {yield.fog_silver} measures of Fog Silver are waiting for you. Bright, for now.",
+        "id": "selin.dawn.en.ps.04",
+        "when": [
+          "ps_fog"
+        ]
+      },
+      {
+        "text": "P.S. The rain left {yield.rain_glass} measures of Rain Glass in the jars. Fragile; careful.",
+        "id": "selin.dawn.en.ps.05",
+        "when": [
+          "ps_rain",
+          "!ps_fog"
+        ]
+      },
+      {
+        "text": "P.S. {yield.rain_glass} measures of Rain Glass have gathered. Lin mistook one for a tea glass.",
+        "id": "selin.dawn.en.ps.06",
+        "when": [
+          "ps_rain",
+          "!ps_fog"
+        ]
+      },
+      {
+        "text": "P.S. We collected {yield.rain_glass} measures of glass from the rain; they hold the light.",
+        "id": "selin.dawn.en.ps.07",
+        "when": [
+          "ps_rain",
+          "!ps_fog"
+        ]
+      },
+      {
+        "text": "P.S. There are {yield.rain_glass} measures of Rain Glass in the jars. Collect them.",
+        "id": "selin.dawn.en.ps.08",
+        "when": [
+          "ps_rain",
+          "!ps_fog"
+        ]
+      },
+      {
+        "text": "P.S. {yield.star_salt} measures of Star Salt settled overnight. A patient material; it can wait.",
+        "id": "selin.dawn.en.ps.09",
+        "when": [
+          "ps_star",
+          "!ps_fog",
+          "!ps_rain"
+        ]
+      },
+      {
+        "text": "P.S. {yield.star_salt} measures of Star Salt in the jars. Don't taste it; Lin did.",
+        "id": "selin.dawn.en.ps.10",
+        "when": [
+          "ps_star",
+          "!ps_fog",
+          "!ps_rain"
+        ]
+      },
+      {
+        "text": "P.S. The clear night left us {yield.star_salt} measures of salt in the jars.",
+        "id": "selin.dawn.en.ps.11",
+        "when": [
+          "ps_star",
+          "!ps_fog",
+          "!ps_rain"
+        ]
+      },
+      {
+        "text": "P.S. {yield.star_salt} measures of Star Salt are in the jars, the night's gift to you.",
+        "id": "selin.dawn.en.ps.12",
+        "when": [
+          "ps_star",
+          "!ps_fog",
+          "!ps_rain"
+        ]
+      },
+      {
+        "text": "P.S. The jars are empty for now. They will fill when the sky turns.",
+        "id": "selin.dawn.en.ps.13",
+        "when": [
+          "ps_none"
+        ]
+      },
+      {
+        "text": "P.S. Nothing in the jars this morning; I wiped them anyway.",
+        "id": "selin.dawn.en.ps.14",
+        "when": [
+          "ps_none"
+        ]
+      },
+      {
+        "text": "P.S. The jars are empty and waiting, Captain. So are we.",
+        "id": "selin.dawn.en.ps.15",
+        "when": [
+          "ps_none"
+        ]
+      },
+      {
+        "text": "P.S. Nothing to collect from the jars today. Patience; the sky will turn.",
+        "id": "selin.dawn.en.ps.16",
+        "when": [
+          "ps_none"
+        ]
+      }
+    ]
+  }
+}

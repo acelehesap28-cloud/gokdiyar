@@ -30,6 +30,8 @@ export class FeedsDO extends DurableObject<Env> {
         expires INTEGER NOT NULL, last_modified TEXT, stale INTEGER NOT NULL)`);
       ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS weather_hour (
         city TEXT NOT NULL, start INTEGER NOT NULL, type TEXT NOT NULL, PRIMARY KEY (city, start))`);
+      ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS forecast_hour (
+        city TEXT NOT NULL, start INTEGER NOT NULL, type TEXT NOT NULL, PRIMARY KEY (city, start))`);
       if ((await ctx.storage.getAlarm()) === null) await ctx.storage.setAlarm(Date.now() + 5_000);
     });
   }
@@ -86,12 +88,21 @@ export class FeedsDO extends DurableObject<Env> {
     const e = this.read(city);
     if (!e || e.body === null) return;
     const start = Math.floor(now / HOUR_MS) * HOUR_MS;
-    let hour;
+    let parsed;
     try {
-      hour = parseMet(e.body).find((h) => Date.parse(h.time) === start);
+      parsed = parseMet(e.body);
     } catch {
       return;
     }
+    // Keep the next 48 classified forecast hours for letters (replaced on every pass).
+    this.ctx.storage.sql.exec("DELETE FROM forecast_hour WHERE city = ?", city);
+    for (const h of parsed) {
+      const t = Date.parse(h.time);
+      if (t >= start && t < start + HORIZON_HOURS * HOUR_MS) {
+        this.ctx.storage.sql.exec("INSERT OR REPLACE INTO forecast_hour (city, start, type) VALUES (?, ?, ?)", city, t, classifyHour(h));
+      }
+    }
+    const hour = parsed.find((h) => Date.parse(h.time) === start);
     if (!hour) return;
     this.ctx.storage.sql.exec(
       "INSERT INTO weather_hour (city, start, type) VALUES (?, ?, ?) ON CONFLICT(city, start) DO UPDATE SET type = excluded.type",
@@ -103,6 +114,14 @@ export class FeedsDO extends DurableObject<Env> {
   hours(city: CityId, from: number, to: number): WeatherHour[] {
     return this.ctx.storage.sql
       .exec<{ start: number; type: WeatherType }>("SELECT start, type FROM weather_hour WHERE city = ? AND start >= ? AND start < ? ORDER BY start", city, from, to)
+      .toArray()
+      .map((r) => ({ start: Number(r.start), type: r.type }));
+  }
+
+  /** The next forecast hours from the hour containing `now` (RPC, at most 18). */
+  forecast(city: CityId, now: number): WeatherHour[] {
+    return this.ctx.storage.sql
+      .exec<{ start: number; type: WeatherType }>("SELECT start, type FROM forecast_hour WHERE city = ? AND start >= ? ORDER BY start LIMIT 18", city, Math.floor(now / HOUR_MS) * HOUR_MS)
       .toArray()
       .map((r) => ({ start: Number(r.start), type: r.type }));
   }

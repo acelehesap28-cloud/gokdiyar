@@ -7,6 +7,8 @@ import type { WeatherHour } from "./windows";
 export type FeedsSource = {
   hours(city: CityId, from: number, to: number): Promise<WeatherHour[]>;
   currentType(city: CityId, now: number): Promise<WeatherType | null>;
+  /** Classified forecast hours from the current hour on (from the cached MET forecast). */
+  forecast(city: CityId, now: number): Promise<WeatherHour[]>;
 };
 
 export function feedsFromEnv(env: Env): FeedsSource {
@@ -14,5 +16,6 @@ export function feedsFromEnv(env: Env): FeedsSource {
   return {
     hours: async (city, from, to) => (await stub().hours(city, from, to)) as WeatherHour[],
     currentType: async (city, now) => (await stub().currentType(city, now)) as WeatherType | null,
+    forecast: async (city, now) => (await stub().forecast(city, now)) as WeatherHour[],
   };
 }

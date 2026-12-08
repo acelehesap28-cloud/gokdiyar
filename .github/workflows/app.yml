@@ -3,12 +3,18 @@ name: app
 on:
   workflow_dispatch:
   push:
-    paths: ["apps/**", ".github/workflows/app.yml"]
+    paths: ["apps/**", "content/letters/**", ".github/workflows/app.yml"]
   pull_request:
-    paths: ["apps/**", ".github/workflows/app.yml"]
+    paths: ["apps/**", "content/letters/**", ".github/workflows/app.yml"]
 
 permissions:
   contents: read
+
+# GitHub Free gives 2,000 Actions minutes/month for private repos: a newer push
+# cancels the older run on the same branch.
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -28,16 +34,26 @@ jobs:
           rm -f test/widget_test.dart
       - name: Android patch is idempotent and complete
         run: python3 tool/test_patch_android.py android
+      - name: Copy letter content into the app
+        run: python3 tool/copy_content.py
       - run: flutter pub get
       - run: flutter --version
       - name: Analyze
         run: flutter analyze --no-fatal-infos
       - name: Tests
         run: flutter test
+      - name: Sample letters for the founder (build/ornekler.html)
+        run: SAMPLES=1 flutter test test/tool/sample_letters_test.dart
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ornek-mektuplar-${{ github.run_number }}
+          path: apps/gokdiyar/build/ornekler.html
+          retention-days: 30
 
   apk:
     needs: test
-    if: github.event_name != 'pull_request'
+    # APKs only for main or on demand (Actions → app → Run workflow), not for every branch push.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -63,6 +79,7 @@ jobs:
         run: |
           flutter create --org com.gokdiyar --project-name gokdiyar --platforms android,web .
           rm -f test/widget_test.dart
+          python3 tool/copy_content.py
           if [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
             echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
             python3 tool/patch_android.py android --firebase

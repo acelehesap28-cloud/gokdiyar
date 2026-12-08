@@ -11,6 +11,7 @@ import type { FeedsSource } from "./feeds-source";
 import { DAY_MS, playerView, readPlayer, setCity, type PlayerRow } from "./player";
 import { activeCrafts, craftCollect, craftStart, CRAFT_SCHEMA, flaskStore } from "./craft";
 import { canDraw, claimDraw, drawGrants, localDay } from "./draw";
+import { utcOffsetMin } from "./localday";
 import { accountCode, pidFor, pidOf, PSEUDONYM_SCHEMA, uidByCode } from "./pseudonym";
 import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
@@ -33,7 +34,9 @@ export type SyncResponse = {
   serverTime: number;
   attribution: string;
   cities: { id: CityId; name: string }[];
-  player: { city: CityId | null; packingUntil: number | null; relocationAvailableAt: number | null; accountCode: string | null };
+  player: { city: CityId | null; packingUntil: number | null; relocationAvailableAt: number | null; accountCode: string | null; dayOnPlanet: number | null; campUtcOffsetMin: number | null };
+  forecast: WeatherHour[];
+  today: { harvested: Grant[]; drew: boolean };
   balances: Record<string, number>;
   jars: { from: number; to: number; grants: Grant[]; witnessedNow: boolean } | null;
   draw: { available: boolean; day: string | null; grants: Grant[] };
@@ -170,12 +173,18 @@ export class Game {
     const nowHour = Math.floor(now / HOUR_MS) * HOUR_MS;
     let hours: WeatherHour[] | null = null;
     let cur: WeatherType | null = null;
+    let forecast: WeatherHour[] = [];
     if (before) {
       try {
-        [hours, cur] = await Promise.all([this.feeds.hours(before.city, nowHour - 26 * HOUR_MS, nowHour + HOUR_MS), this.feeds.currentType(before.city, now)]);
+        [hours, cur, forecast] = await Promise.all([
+          this.feeds.hours(before.city, nowHour - 26 * HOUR_MS, nowHour + HOUR_MS),
+          this.feeds.currentType(before.city, now),
+          this.feeds.forecast(before.city, now),
+        ]);
       } catch {
         hours = null;
         cur = null;
+        forecast = [];
       }
     }
     const pid = pidOf(this.sql, uid);
@@ -195,9 +204,21 @@ export class Game {
     if (pid) for (const b of this.book.ledger.balancesOf(pid)) if (b.kind === "player") balances[b.assetId] = b.amount;
     let jars: SyncResponse["jars"] = null;
     let draw: SyncResponse["draw"] = { available: false, day: null, grants: [] };
+    let today: SyncResponse["today"] = { harvested: [], drew: false };
+    let dayOnPlanet: number | null = null;
+    let campUtcOffsetMin: number | null = null;
     if (p) {
       const city = cityById(p.city);
       const day = localDay(city.tz, now);
+      campUtcOffsetMin = utcOffsetMin(city.tz, now);
+      dayOnPlanet = Math.round((Date.parse(day) - Date.parse(localDay(city.tz, p.created_at))) / DAY_MS) + 1;
+      today = {
+        harvested: this.sql
+          .exec<{ asset: Grant["asset"]; amount: number }>("SELECT asset, amount FROM harvest_log WHERE uid = ? AND day = ? ORDER BY asset", uid, day)
+          .toArray()
+          .map((r) => ({ asset: r.asset, amount: Number(r.amount) })),
+        drew: p.last_draw_day === day,
+      };
       draw = { available: canDraw(p, day, now), day, grants: drawGrants(city, now) };
       if (hours && p.city === before?.city) {
         const witnesses = readWitnesses(this.sql, uid, nowHour - 48 * HOUR_MS);
@@ -209,7 +230,9 @@ export class Game {
       serverTime: now,
       attribution: MET_ATTRIBUTION,
       cities: CITIES.map((c) => ({ id: c.id, name: c.name })),
-      player: playerView(p, p && pid ? accountCode(pid) : null),
+      player: { ...playerView(p, p && pid ? accountCode(pid) : null), dayOnPlanet, campUtcOffsetMin },
+      forecast,
+      today,
       balances,
       jars,
       draw,
@@ -237,7 +260,7 @@ export class Game {
         if (grants.length) this.book.burn(pid, grants, "deleted", `delete:${pid}:${crypto.randomUUID()}`, "account_delete", { at: now });
         this.sql.exec("UPDATE survey SET uid = ? WHERE uid = ? AND sold_to IS NOT NULL", pid, uid);
       }
-      for (const t of ["player", "activity", "action_log", "witness", "fog_lot", "craft", "survey", "pseudonym"]) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid);
+      for (const t of ["player", "activity", "action_log", "witness", "fog_lot", "craft", "survey", "harvest_log", "pseudonym"]) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid);
     });
   }
 

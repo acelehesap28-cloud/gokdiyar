@@ -1,0 +1,267 @@
+{
+  "id": "lin.campfire.tr",
+  "lang": "tr",
+  "rules": {
+    "root": [
+      {
+        "text": "#note_away#",
+        "id": "lin.campfire.tr.root.01",
+        "kind": "frame",
+        "when": [
+          "away"
+        ]
+      },
+      {
+        "text": "#note_day#",
+        "id": "lin.campfire.tr.root.02",
+        "kind": "frame",
+        "when": [
+          "!away"
+        ]
+      }
+    ],
+    "note_away": [
+      {
+        "text": "Bir süredir yoktun. Senin payını her akşam ayırdım; bu akşamki sıcak.",
+        "id": "lin.campfire.tr.note_away.01"
+      },
+      {
+        "text": "Döndüğünü duyunca tatlı yaptım. Defterde buna \"dönüş tatlısı\" diyorum.",
+        "id": "lin.campfire.tr.note_away.02"
+      },
+      {
+        "text": "Masada senin yerin boş kalmadı; sana ait bir fincan hep vardı.",
+        "id": "lin.campfire.tr.note_away.03"
+      }
+    ],
+    "note_day": [
+      {
+        "text": "Bu akşam pirinci sisli suyla haşladım. Daha yumuşak oluyor; sis telaşsızdır.",
+        "id": "lin.campfire.tr.note_day.01",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Sisli günlerde çorba koyu olmalı. Tarif defterime \"sis çorbası\" diye bir sayfa açtım.",
+        "id": "lin.campfire.tr.note_day.02",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Sis gelince baharatları ateşe yaklaştırırım. Kokular sisin içinde daha uzağa gidiyor.",
+        "id": "lin.campfire.tr.note_day.03",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Yağmur suyunu ayrı bir kapta topluyorum. Çay onunla başka demleniyor.",
+        "id": "lin.campfire.tr.note_day.04",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Yağmurlu akşamlarda ekmeği tavada kızartırım. Çıtırtısı tentenin sesini bastırıyor.",
+        "id": "lin.campfire.tr.note_day.05",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Yağmur yağarken kimse ateşten uzaklaşmak istemiyor. Ben de en uzun tarifi seçiyorum.",
+        "id": "lin.campfire.tr.note_day.06",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Açık gecelerde yemeği dışarıda yeriz. Yıldızlar en iyi tuzdur.",
+        "id": "lin.campfire.tr.note_day.07",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Bu gece göğe bakarak yemek pişirdim. Bir şey yakmadım, mucize.",
+        "id": "lin.campfire.tr.note_day.08",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Açık gecelerde çay daha çabuk soğur. Bunu da deftere yazdım.",
+        "id": "lin.campfire.tr.note_day.09",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Sıcakta kimse sıcak yemek istemez. Bugün salatalığı tuzlayıp gölgeye koydum.",
+        "id": "lin.campfire.tr.note_day.10",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Bu sıcakta hamur kendiliğinden kabarıyor. Ben bir şey yapmadım, yalnızca izledim.",
+        "id": "lin.campfire.tr.note_day.11",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Soğukta tencere kapağını hiç açmam. Sabırsız aşçının yemeği soğuk olur.",
+        "id": "lin.campfire.tr.note_day.12",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Don olan gecelerde zencefili iki kat koyarım. Mideyi ısıtır, sohbeti de.",
+        "id": "lin.campfire.tr.note_day.13",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Rüzgârlı akşamlarda ateşi taşlarla çeviririm. Alevi de insanları da bir arada tutar.",
+        "id": "lin.campfire.tr.note_day.14",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Rüzgâr unu savurdu, yarısı Mateo'nun saçında. Ekmek yine de oldu.",
+        "id": "lin.campfire.tr.note_day.15",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Bugün gök sakindi, ben de basit bir şey pişirdim: pirinç, yumurta, biraz sabır.",
+        "id": "lin.campfire.tr.note_day.16",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Sakin günlerin yemeği sade olur. Defterimde en çok sade tarifler var.",
+        "id": "lin.campfire.tr.note_day.17",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Hava haberi gelmedi; ben de hangi havaya uyarsa o tarifi yaptım: çorba.",
+        "id": "lin.campfire.tr.note_day.18",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "Bugün kavanozlar doldu. Dolu kavanoz görünce iştahım açılır, bilmem neden.",
+        "id": "lin.campfire.tr.note_day.19",
+        "when": [
+          "h_any"
+        ]
+      },
+      {
+        "text": "Topladıklarını gördüm. Yemeğin yarısı malzemedir, yarısı onu toplayan el.",
+        "id": "lin.campfire.tr.note_day.20",
+        "when": [
+          "h_any"
+        ]
+      },
+      {
+        "text": "Bugünkü hasadın şerefine sofraya bir tabak fazla koydum.",
+        "id": "lin.campfire.tr.note_day.21",
+        "when": [
+          "h_any"
+        ]
+      },
+      {
+        "text": "Tarif defterim eskidi. Bazı sayfalarda benden önce yazılmış satırlar var; onları silmiyorum.",
+        "id": "lin.campfire.tr.note_day.22"
+      },
+      {
+        "text": "Annenin tarifini sorma bana, derdi biri. Ben de sormadım; yine de defterde duruyor.",
+        "id": "lin.campfire.tr.note_day.23"
+      },
+      {
+        "text": "Selin bugün haritaya üç saat baktı, yemeğe üç dakika. Dengeyi ben kuruyorum.",
+        "id": "lin.campfire.tr.note_day.24"
+      },
+      {
+        "text": "Amara bir yaprağı çaya atmamı istedi. Attım. Sonucu yarın konuşacağız.",
+        "id": "lin.campfire.tr.note_day.25"
+      },
+      {
+        "text": "Mateo ikinci tabağı istemedi, üçüncüyü istedi. Bu bir iltifattır.",
+        "id": "lin.campfire.tr.note_day.26"
+      },
+      {
+        "text": "Ateşin başında kimse acıkmaz, derler. Yalan; herkes acıkır, yalnızca söylemez.",
+        "id": "lin.campfire.tr.note_day.27"
+      },
+      {
+        "text": "Bugün bir tarifi unuttum, başka bir tarif buldum. Mutfakta kayıp diye bir şey yok.",
+        "id": "lin.campfire.tr.note_day.28"
+      },
+      {
+        "text": "Tuz, sabır ve sıcak su. Bu üçü varsa kamp kamp olur.",
+        "id": "lin.campfire.tr.note_day.29"
+      },
+      {
+        "text": "Bir tencere çorba bir harita gibidir: neyin nereye gittiğini bilmen gerekir.",
+        "id": "lin.campfire.tr.note_day.30"
+      },
+      {
+        "text": "Ekmeği elle bölüyorum. Bıçakla bölünen ekmek sohbeti de böler.",
+        "id": "lin.campfire.tr.note_day.31"
+      },
+      {
+        "text": "Penang'da annem akşam yemeğini hep bir hikâyeyle verirdi. Ben de deniyorum.",
+        "id": "lin.campfire.tr.note_day.32"
+      },
+      {
+        "text": "Bu akşam herkes sustu ve yalnızca ateşi dinledi. Bunu da bir tarif saydım.",
+        "id": "lin.campfire.tr.note_day.33"
+      },
+      {
+        "text": "Defterimin bir sayfasında eski bir kamp listesi var. Kimin yazdığını biliyorum, söylemiyorum.",
+        "id": "lin.campfire.tr.note_day.34"
+      },
+      {
+        "text": "Yarın için hamur mayalandı. Gece onu ben değil, zaman pişirecek.",
+        "id": "lin.campfire.tr.note_day.35"
+      },
+      {
+        "text": "Çay demlenirken sabırsızlık çayı bozar. Bu bir öğüt değil, bir ölçü.",
+        "id": "lin.campfire.tr.note_day.36"
+      },
+      {
+        "text": "Bugün kimse yemeği beğenmedi demedi. Bu benim için alkıştır.",
+        "id": "lin.campfire.tr.note_day.37"
+      },
+      {
+        "text": "Bir aşçının en önemli aleti kaşık değil, kulaktır. Ateş ne zaman hazır olduğunu söyler.",
+        "id": "lin.campfire.tr.note_day.38"
+      },
+      {
+        "text": "Gece nöbetçisine bir termos çay bıraktım. Uyanık kalmak da bir tariftir.",
+        "id": "lin.campfire.tr.note_day.39"
+      },
+      {
+        "text": "Bu kampta tabak az, hikâye çok. Hikâyeler daha kolay yıkanıyor.",
+        "id": "lin.campfire.tr.note_day.40"
+      },
+      {
+        "text": "İyi geceler. Yarın sabah ilk çayı ben demleyeceğim; sen yalnızca uyan.",
+        "id": "lin.campfire.tr.note_day.41"
+      }
+    ]
+  }
+}

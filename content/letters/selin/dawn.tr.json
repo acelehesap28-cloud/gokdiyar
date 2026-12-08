@@ -1,0 +1,1180 @@
+{
+  "id": "selin.dawn.tr",
+  "lang": "tr",
+  "rules": {
+    "root": [
+      {
+        "text": "#header#\n\n#salute#\n\n#weather_open# #mirror_line#\n\n#day_line# #crew_aside#\n\n#note_line#\n\n#extra#\n\n#signoff#\n\n#ps#",
+        "id": "selin.dawn.tr.root.01",
+        "kind": "frame"
+      }
+    ],
+    "header": [
+      {
+        "text": "{day}. gün · {region.name}",
+        "id": "selin.dawn.tr.header.01",
+        "kind": "frame"
+      },
+      {
+        "text": "{region.name}, {day}. gün",
+        "id": "selin.dawn.tr.header.02",
+        "kind": "frame"
+      },
+      {
+        "text": "Kamp günlüğü, {day}. gün",
+        "id": "selin.dawn.tr.header.03",
+        "kind": "frame"
+      }
+    ],
+    "salute": [
+      {
+        "text": "Kaptan,",
+        "id": "selin.dawn.tr.salute.01",
+        "kind": "opening"
+      },
+      {
+        "text": "Günaydın Kaptan,",
+        "id": "selin.dawn.tr.salute.02",
+        "kind": "opening"
+      },
+      {
+        "text": "Kaptan, erken olduğunu biliyorum,",
+        "id": "selin.dawn.tr.salute.03",
+        "kind": "opening"
+      },
+      {
+        "text": "Kaptan, kahve henüz demlenmedi ama haritalar hazır,",
+        "id": "selin.dawn.tr.salute.04",
+        "kind": "opening"
+      },
+      {
+        "text": "Kaptan, iyi sabahlar,",
+        "id": "selin.dawn.tr.salute.05",
+        "kind": "opening"
+      },
+      {
+        "text": "Kaptan, mürekkebim kurumadan yazıyorum,",
+        "id": "selin.dawn.tr.salute.06",
+        "kind": "opening"
+      },
+      {
+        "text": "Kaptan, kamp uyanmak üzere,",
+        "id": "selin.dawn.tr.salute.07",
+        "kind": "opening"
+      },
+      {
+        "text": "Sevgili Kaptan,",
+        "id": "selin.dawn.tr.salute.08",
+        "kind": "opening"
+      },
+      {
+        "text": "Kaptan, Lin ocağı yaktı, ben de kalemi,",
+        "id": "selin.dawn.tr.salute.09",
+        "kind": "opening"
+      },
+      {
+        "text": "Kaptan, şafak sökerken,",
+        "id": "selin.dawn.tr.salute.10",
+        "kind": "opening"
+      }
+    ],
+    "weather_open": [
+      {
+        "text": "Sis gece yarısından sonra sırttan indi ve haritamın yarısını yuttu.",
+        "id": "selin.dawn.tr.weather_open.01",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Yine sis. Pusula iğnesi sisin içinde surat asıyor, ben de.",
+        "id": "selin.dawn.tr.weather_open.02",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Bir bulutun içinde uyandık; Lin sisin demir tadında olduğunu söylüyor.",
+        "id": "selin.dawn.tr.weather_open.03",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Sis o kadar yoğun ki çadırın kapısından ateşi bile seçemiyorum.",
+        "id": "selin.dawn.tr.weather_open.04",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Sabah sütten bir duvarla başladı. Mürekkep kâğıtta zor kuruyor.",
+        "id": "selin.dawn.tr.weather_open.05",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Sis kamp ipine tutunmuş, her düğümde küçük gümüş damlalar bırakmış.",
+        "id": "selin.dawn.tr.weather_open.06",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Bu sabah dünya on adım genişliğinde; ötesi sis.",
+        "id": "selin.dawn.tr.weather_open.07",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Sis alçak ve ağır; kayaların arasında yavaşça nefes alıyor gibi.",
+        "id": "selin.dawn.tr.weather_open.08",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Gecenin sisi hâlâ vadide. Göl görünmüyor, yalnızca sesi duyuluyor.",
+        "id": "selin.dawn.tr.weather_open.09",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Sis çökmüş, Kaptan. Haritayı ezbere çiziyorum.",
+        "id": "selin.dawn.tr.weather_open.10",
+        "kind": "opening",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Yağmur şafaktan önce başladı ve çadır bezini davula çevirdi.",
+        "id": "selin.dawn.tr.weather_open.11",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Bütün gece yağmur yağdı; dere sabaha kadar sesini iki katına çıkardı.",
+        "id": "selin.dawn.tr.weather_open.12",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Yağmur ince ama inatçı. Kâğıtlarımı muşambanın altına sakladım.",
+        "id": "selin.dawn.tr.weather_open.13",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Gökyüzü kurşun renginde, yağmur yatay geliyor.",
+        "id": "selin.dawn.tr.weather_open.14",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Damlalar göle düştükçe küçük halkalar açılıyor; saymaktan vazgeçtim.",
+        "id": "selin.dawn.tr.weather_open.15",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Yağmur yağıyor, Kaptan. Mateo buna yürüyüş havası diyor, ben mürekkep düşmanı.",
+        "id": "selin.dawn.tr.weather_open.16",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Sabah serin ve ıslak. İpte cam gibi parlak damlalar asılı.",
+        "id": "selin.dawn.tr.weather_open.17",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Gece boyunca yağmurun sesini dinledim; şimdi bile dinmedi.",
+        "id": "selin.dawn.tr.weather_open.18",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Yağmurla uyandık. Lin ocağı tentenin altına taşıdı.",
+        "id": "selin.dawn.tr.weather_open.19",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Bulutlar ağırlaşmış, yağmur dinmek bilmiyor.",
+        "id": "selin.dawn.tr.weather_open.20",
+        "kind": "opening",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Gökyüzü açılıyor; bu gece yıldızları saymaya çalışıp yine uykumu bölerim.",
+        "id": "selin.dawn.tr.weather_open.21",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Bulutlar dağılıyor. Gece açık olacak, ayaz da çadırın içine kadar girecek.",
+        "id": "selin.dawn.tr.weather_open.22",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Bu gece gökyüzü apaçık olacakmış; takımyıldızlar için mürekkep ayırdım.",
+        "id": "selin.dawn.tr.weather_open.23",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Gök temizleniyor. Gece yıldızlar göle düşmüş gibi görünecek.",
+        "id": "selin.dawn.tr.weather_open.24",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Hava keskin ve berrak; gece bulutsuz geçecek.",
+        "id": "selin.dawn.tr.weather_open.25",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Gece bulutsuz olacak, Kaptan. Yıldız Tuzu için bundan iyisi olmaz.",
+        "id": "selin.dawn.tr.weather_open.26",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Gökyüzünün her köşesi temiz; gece her şeyin kenarı daha net olacak.",
+        "id": "selin.dawn.tr.weather_open.27",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Bu gece yıldızlar erken çıkacak, benden söylemesi.",
+        "id": "selin.dawn.tr.weather_open.28",
+        "kind": "opening",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Bugün gökyüzü kararsız; ne sis var ne yağmur, yalnızca gri bir sessizlik.",
+        "id": "selin.dawn.tr.weather_open.29",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Hava sakin. Sakin havayı sevmem; harita çizerken bile bir şey olsun isterim.",
+        "id": "selin.dawn.tr.weather_open.30",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Gökyüzü bugün dinleniyor gibi. Rüzgâr bile esnemiyor.",
+        "id": "selin.dawn.tr.weather_open.31",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Hava ne iyi ne kötü; ölçülecek pek bir şey yok.",
+        "id": "selin.dawn.tr.weather_open.32",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Bulutlar yükseklerde, bize dokunmadan geçiyor.",
+        "id": "selin.dawn.tr.weather_open.33",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Sıradan bir sabah. Sıradan sabahlar kayıt düşmek için iyidir.",
+        "id": "selin.dawn.tr.weather_open.34",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Gök bugün bize bir şey vermeyecek gibi; biz de ona bir şey sormuyoruz.",
+        "id": "selin.dawn.tr.weather_open.35",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Hava durgun, göl ayna gibi.",
+        "id": "selin.dawn.tr.weather_open.36",
+        "kind": "opening",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Hava istasyonu bu sabah susuyor; gökyüzüne ben bakmak zorundayım.",
+        "id": "selin.dawn.tr.weather_open.37",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "Bugün tahmin yok, Kaptan. Eski usul: parmağımı ıslatıp rüzgâra tutacağım.",
+        "id": "selin.dawn.tr.weather_open.38",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "Göğün ne yapacağını bilmiyorum; ölçümler gelmedi.",
+        "id": "selin.dawn.tr.weather_open.39",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "Bugün gökyüzü kendini anlatmıyor. Bekleyip göreceğiz.",
+        "id": "selin.dawn.tr.weather_open.40",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "Tahmin cetvelim boş. Bu da bir tür kayıt.",
+        "id": "selin.dawn.tr.weather_open.41",
+        "kind": "opening",
+        "when": [
+          "unknown"
+        ]
+      },
+      {
+        "text": "Güneş erken ve sert. Mürekkep kalemin ucunda kuruyor.",
+        "id": "selin.dawn.tr.weather_open.42",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Bugün sıcak olacak; reçine ağaçları şimdiden damlamaya başladı.",
+        "id": "selin.dawn.tr.weather_open.43",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Hava ağır ve sıcak, gölgeler kısa.",
+        "id": "selin.dawn.tr.weather_open.44",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Sıcak bir gün, Kaptan. Kâğıtlarım kıvrılıyor.",
+        "id": "selin.dawn.tr.weather_open.45",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Taşlar sabahtan ısınmış; öğlene doğru yürümek zor olacak.",
+        "id": "selin.dawn.tr.weather_open.46",
+        "kind": "opening",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Ayaz bastırdı; çadır ipleri sabah buz tuttu.",
+        "id": "selin.dawn.tr.weather_open.47",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Gece don oldu. Mürekkep hokkası katılaşmış, ısıtmam gerekti.",
+        "id": "selin.dawn.tr.weather_open.48",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Hava keskin ve soğuk; nefesimiz önümüzde bulut oluyor.",
+        "id": "selin.dawn.tr.weather_open.49",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Kırağı her şeyi beyaza boyamış, haritamdan daha temiz.",
+        "id": "selin.dawn.tr.weather_open.50",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Bugün soğuk olacak, Kaptan. Eldivenle çizmeyi öğreniyorum.",
+        "id": "selin.dawn.tr.weather_open.51",
+        "kind": "opening",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Rüzgâr gece boyunca çadırla kavga etti; sabah hâlâ bırakmadı.",
+        "id": "selin.dawn.tr.weather_open.52",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Rüzgâr sırttan aşağı iniyor ve kâğıtlarımı her yöne savuruyor.",
+        "id": "selin.dawn.tr.weather_open.53",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Bugün rüzgârlı. Haritayı dört taşla yere bastırdım.",
+        "id": "selin.dawn.tr.weather_open.54",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Rüzgâr ıslık çalıyor; Mateo bunu bir şarkı sanıyor.",
+        "id": "selin.dawn.tr.weather_open.55",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Esinti sert, ateş zor tutuşuyor.",
+        "id": "selin.dawn.tr.weather_open.56",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Rüzgâr ağaçların tepesinde konuşuyor, Kaptan. Ne dediğini çözemedim.",
+        "id": "selin.dawn.tr.weather_open.57",
+        "kind": "opening",
+        "when": [
+          "wind"
+        ]
+      }
+    ],
+    "mirror_line": [
+      {
+        "text": "Bunu senin göğün yaptı, öyle diyorlar. {city.name|loc} hava nasıl, merak ediyorum; burada her değişiklik iz bırakıyor.",
+        "id": "selin.dawn.tr.mirror_line.01"
+      },
+      {
+        "text": "Lin, {city.name} göğünün buraya yansıdığına yemin ediyor. Ben yalnızca ölçüyorum.",
+        "id": "selin.dawn.tr.mirror_line.02"
+      },
+      {
+        "text": "Senin şehrinin göğü bizim göğümüz, Kaptan. {city.name|loc} bir bulut geçse bizim çadırın üstünden de geçiyor.",
+        "id": "selin.dawn.tr.mirror_line.03"
+      },
+      {
+        "text": "Ayna dedikleri şey bu olmalı: {city.name|gen} havası, {region.name|gen} sabahı.",
+        "id": "selin.dawn.tr.mirror_line.04"
+      },
+      {
+        "text": "Bazen {city.name|abl} gelen göğü bir mektup gibi düşünüyorum. Okumayı öğreniyoruz.",
+        "id": "selin.dawn.tr.mirror_line.05"
+      },
+      {
+        "text": "{city.name|loc} pencereden baktığında gördüğün gök, burada bizim yolumuzu çiziyor.",
+        "id": "selin.dawn.tr.mirror_line.06"
+      },
+      {
+        "text": "Kafes böyle çalışıyor sanırım: {city.name|gen} göğü buraya düşüyor, biz de onu topluyoruz.",
+        "id": "selin.dawn.tr.mirror_line.07"
+      },
+      {
+        "text": "{city.name} bize bugün bunu göndermiş. Teşekkür mü etmeli, şikâyet mi, bilemedim.",
+        "id": "selin.dawn.tr.mirror_line.08"
+      },
+      {
+        "text": "Gökyüzünü bir haritacı gibi okumaya çalışıyorum ama aslında {city.name|acc} okuyorum.",
+        "id": "selin.dawn.tr.mirror_line.09"
+      },
+      {
+        "text": "{region.name|loc} hava senin şehrinden geliyor; bunu her sabah biraz daha az garip buluyorum.",
+        "id": "selin.dawn.tr.mirror_line.10"
+      },
+      {
+        "text": "Ölçümlerim {city.name|gen} göğüyle birebir tutuyor. Bilim insanı olarak bundan rahatsızım, haritacı olarak memnunum.",
+        "id": "selin.dawn.tr.mirror_line.11"
+      },
+      {
+        "text": "Bir gün {city.name|acc} görmek istiyorum, Kaptan. Göğünü zaten tanıyorum.",
+        "id": "selin.dawn.tr.mirror_line.12"
+      }
+    ],
+    "day_line": [
+      {
+        "text": "Bugün kıyı boyunca kuzeye yürüyeceğiz; Mateo yine kestirme bulmazsa akşama kadar döneriz.",
+        "id": "selin.dawn.tr.day_line.01"
+      },
+      {
+        "text": "Bugün kampa yakın kalacağım; geçen haftaki ölçümleri temize çekmem gerek.",
+        "id": "selin.dawn.tr.day_line.02"
+      },
+      {
+        "text": "Bugün sırtın arkasındaki vadiyi çizeceğim. Henüz kimsenin adını koymadığı bir yer.",
+        "id": "selin.dawn.tr.day_line.03"
+      },
+      {
+        "text": "Bugünkü planım basit: göl kıyısının {n:3-6} kilometresini daha haritaya geçirmek.",
+        "id": "selin.dawn.tr.day_line.04"
+      },
+      {
+        "text": "Bugün dere yatağını izleyeceğiz; nereye çıktığını kimse bilmiyor, ben dahil.",
+        "id": "selin.dawn.tr.day_line.05"
+      },
+      {
+        "text": "Bugün yüksek kayalığa çıkacağım. Oradan bakınca kıyı başka bir harita gibi görünüyor.",
+        "id": "selin.dawn.tr.day_line.06"
+      },
+      {
+        "text": "Bugün eski bir patikayı izleyeceğiz. Taşlar düzgün dizilmiş; birileri buradan geçmiş.",
+        "id": "selin.dawn.tr.day_line.07"
+      },
+      {
+        "text": "Bugün ölçüm günü: üçgen, açı, mesafe. Sıkıcı gelebilir ama harita böyle doğar.",
+        "id": "selin.dawn.tr.day_line.08"
+      },
+      {
+        "text": "Bugün kampı taşımayacağız; çizilecek çok şey var.",
+        "id": "selin.dawn.tr.day_line.09"
+      },
+      {
+        "text": "Bugün güney kıyısına ineceğiz, {n:4-7} kilometre kadar. Botlarımı yağladım.",
+        "id": "selin.dawn.tr.day_line.10"
+      },
+      {
+        "text": "Bugün göldeki adacığa bakmak istiyorum; Mateo kayıkla götüreceğini söyledi.",
+        "id": "selin.dawn.tr.day_line.11"
+      },
+      {
+        "text": "Bugün haritanın boş köşesini dolduracağım. Boş köşeler beni rahatsız eder.",
+        "id": "selin.dawn.tr.day_line.12"
+      },
+      {
+        "text": "Bugün işaret taşlarını sayacağım; bazıları bizim koyduklarımız değil.",
+        "id": "selin.dawn.tr.day_line.13"
+      },
+      {
+        "text": "Bugün ağır yürüyeceğiz; Amara her çiçekte duruyor.",
+        "id": "selin.dawn.tr.day_line.14"
+      },
+      {
+        "text": "Bugün kıyıdaki mağaraları not edeceğim, içlerine girmeden. Şimdilik.",
+        "id": "selin.dawn.tr.day_line.15"
+      }
+    ],
+    "crew_aside": [
+      {
+        "text": "{crew.botanist.first} sabahtan beri yaprak topluyor; çadırımın yarısı onun herbaryumu oldu.",
+        "id": "selin.dawn.tr.crew_aside.01"
+      },
+      {
+        "text": "{crew.scout.first} ben uyanmadan yola çıkmış. Ayak izlerinden hızlı yürüdüğünü anlıyorum.",
+        "id": "selin.dawn.tr.crew_aside.02"
+      },
+      {
+        "text": "{crew.cook.first} kahvaltıya tuzlu bir şey yaptı; ne olduğunu sormadım, iyi ki de sormamışım.",
+        "id": "selin.dawn.tr.crew_aside.03"
+      },
+      {
+        "text": "{crew.botanist.first}, bir böceğin {n:3-5} kez çizilmeye değer olduğunu söylüyor. Ben bir kez bile çizemedim.",
+        "id": "selin.dawn.tr.crew_aside.04"
+      },
+      {
+        "text": "{crew.scout.first} sırttan bir taş getirdi; içinde ince bir gümüş damar var.",
+        "id": "selin.dawn.tr.crew_aside.05"
+      },
+      {
+        "text": "{crew.cook.first} her sabahki gibi göğe bakıp bir şey mırıldandı. Tarif mi dua mı, anlamadım.",
+        "id": "selin.dawn.tr.crew_aside.06"
+      },
+      {
+        "text": "{crew.botanist.first} ile dün gece Latince adlar üzerine tartıştık. Ben kazandım; o öyle düşünmüyor.",
+        "id": "selin.dawn.tr.crew_aside.07"
+      },
+      {
+        "text": "{crew.scout.first} haritamı katlamış. Haritalar katlanmaz, Kaptan; bunu ona yüzüncü kez söyledim.",
+        "id": "selin.dawn.tr.crew_aside.08"
+      },
+      {
+        "text": "{crew.cook.first} ateşin yanına bir sandalye daha koydu. Kimin için olduğunu söylemedi.",
+        "id": "selin.dawn.tr.crew_aside.09"
+      },
+      {
+        "text": "{crew.botanist.first} sisin içinde açan bir çiçek buldu; adını sana bırakmak istiyor.",
+        "id": "selin.dawn.tr.crew_aside.10"
+      },
+      {
+        "text": "{crew.scout.first} gece nöbetinde bir şey duyduğunu söylüyor. Ne olduğuna sabah bakacağız.",
+        "id": "selin.dawn.tr.crew_aside.11"
+      },
+      {
+        "text": "{crew.cook.first} çayı fazla demledi, ben de fazla içtim. Elim biraz titrek; çizgiler affetsin.",
+        "id": "selin.dawn.tr.crew_aside.12"
+      },
+      {
+        "text": "{crew.botanist.first} bugün benimle gelecek; köklerin haritasını çıkarmak istiyormuş. Köklerin haritası olmaz, dedim. Güldü.",
+        "id": "selin.dawn.tr.crew_aside.13"
+      },
+      {
+        "text": "{crew.scout.first} her zamanki gibi az konuştu: \"Yol açık.\" Ondan bu kadarı bile şiir sayılır.",
+        "id": "selin.dawn.tr.crew_aside.14"
+      },
+      {
+        "text": "{crew.cook.first} annemin yaptığı gibi kahve yapıyor. Bunu ona söylemedim.",
+        "id": "selin.dawn.tr.crew_aside.15"
+      }
+    ],
+    "note_line": [
+      {
+        "text": "Dün gece eski defterlerimi karıştırdım. Bazı sayfalarda annemin el yazısı var; çizgileri benimkilerden daha sabırlı.",
+        "id": "selin.dawn.tr.note_line.01"
+      },
+      {
+        "text": "Haritada kıyı çizgisini üç kez sildim. Kıyı yerinde duruyor, kararsız olan benim.",
+        "id": "selin.dawn.tr.note_line.02"
+      },
+      {
+        "text": "Mürekkebimi iki kat koyulaştırdım. Bu iklimde ince çizgi bir haftada siliniyor, kalın çizgi bir ömür kalıyor.",
+        "id": "selin.dawn.tr.note_line.03"
+      },
+      {
+        "text": "Kampın her köşesine bir işaret taşı koydum. Mateo bunlara mezar taşı diyor; ben adres diyorum.",
+        "id": "selin.dawn.tr.note_line.04"
+      },
+      {
+        "text": "Pusulam kuzeyi bulmakta zorlanıyor. Belki de burada kuzey bir yön değil, bir fikir.",
+        "id": "selin.dawn.tr.note_line.05"
+      },
+      {
+        "text": "Defterime yeni bir sayfa açtım: adı olmayan yerler. Sayfa beklediğimden hızlı doluyor.",
+        "id": "selin.dawn.tr.note_line.06"
+      },
+      {
+        "text": "Göle bakan sırtın yüksekliğini ölçtüm; dünkü ölçümümden iki adım uzun çıktı. Ya ben yorgunum ya sırt büyüyor.",
+        "id": "selin.dawn.tr.note_line.07"
+      },
+      {
+        "text": "Haritanın kenarına küçük bir pusula gülü çizdim. Annem de hep öyle yapardı; nedenini hiç sormadım.",
+        "id": "selin.dawn.tr.note_line.08"
+      },
+      {
+        "text": "Kamp ateşinin külünden biraz mürekkep yaptım. Rengi sisli sabahlara çok yakışıyor.",
+        "id": "selin.dawn.tr.note_line.09"
+      },
+      {
+        "text": "Her akşam gökyüzünü aynı yerden çiziyorum. Çizimler yan yana konunca gök bir hikâye anlatıyor.",
+        "id": "selin.dawn.tr.note_line.10"
+      },
+      {
+        "text": "Kâğıdım azalıyor. Lin, gerekirse tarif defterinin arka sayfalarını verebileceğini söyledi.",
+        "id": "selin.dawn.tr.note_line.11"
+      },
+      {
+        "text": "Haritalarda boşluk bırakmayı öğreniyorum. Her yeri bilmek zorunda değiliz, Kaptan.",
+        "id": "selin.dawn.tr.note_line.12"
+      },
+      {
+        "text": "Sırttaki eski taşların arasında bir işaret buldum: üç yassı taş ve bir ok. Bundan bir şey çıkarmıyorum, henüz.",
+        "id": "selin.dawn.tr.note_line.13"
+      },
+      {
+        "text": "Cetvelimin bir köşesi kırıldı. Artık her ölçüm bir parmak eksik; bunu da not ediyorum.",
+        "id": "selin.dawn.tr.note_line.14"
+      },
+      {
+        "text": "Defterin son sayfasına bugüne kadarki bütün kamp yerlerimizi işaretledim. Küçük bir takımyıldız gibi duruyorlar.",
+        "id": "selin.dawn.tr.note_line.15"
+      }
+    ],
+    "extra": [
+      {
+        "text": "Bir şey daha: Sis Gümüşünün bir kısmı matlaşmaya başlamış. Bir Sis Şişesi işini görür.",
+        "id": "selin.dawn.tr.extra.01",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "Sis Gümüşü bekledikçe kararıyor, Kaptan. Şişelersen parlaklığını korur.",
+        "id": "selin.dawn.tr.extra.02",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "Eski sisin parlaklığı gidiyor. Şişeye koymadıklarımız her gün biraz soluyor.",
+        "id": "selin.dawn.tr.extra.03",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "Lin, matlaşan gümüşün sesinin değiştiğini söylüyor. Ben yalnızca rengine bakıyorum; o da değişiyor.",
+        "id": "selin.dawn.tr.extra.04",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "Kararmaya başlayan Sis Gümüşü var. Kimsenin suçu yok; sis böyle bir şey.",
+        "id": "selin.dawn.tr.extra.05",
+        "when": [
+          "tarnish"
+        ]
+      },
+      {
+        "text": "Buraya yeni geldik ama kamp şimdiden bir ev gibi. Haritadaki ilk çizgiler senin göğünün çizgileri.",
+        "id": "selin.dawn.tr.extra.06",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "İlk haftamız, Kaptan. Her şeyi kaydediyorum; ilkler bir daha gelmez.",
+        "id": "selin.dawn.tr.extra.07",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Henüz yolları bilmiyoruz ama gökyüzünü öğreniyoruz. Bu da bir başlangıç.",
+        "id": "selin.dawn.tr.extra.08",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Mateo'ya göre ilk hafta hep en uzun haftadır. Ona inanmıyorum ama not aldım.",
+        "id": "selin.dawn.tr.extra.09",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Yeni bir kıyı, yeni bir harita. Kâğıdın çoğu hâlâ beyaz ve bu beni heyecanlandırıyor.",
+        "id": "selin.dawn.tr.extra.10",
+        "when": [
+          "first_week",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Bir süredir yoktun, Kaptan. Merak etme; kavanozlar seni bekledi, biz de.",
+        "id": "selin.dawn.tr.extra.11",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Uzun zamandır yazamadım sana. Burada her şey yerinde; yalnızca harita biraz büyüdü.",
+        "id": "selin.dawn.tr.extra.12",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Sen yokken gökyüzü bize uğramaya devam etti. Toplananları senin için ayırdık.",
+        "id": "selin.dawn.tr.extra.13",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Döndüğüne sevindim. Anlatacak birkaç hikâye birikti; sırayla yazacağım.",
+        "id": "selin.dawn.tr.extra.14",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Birkaç gündür sessizdin. Lin her akşam senin için de bir fincan koydu.",
+        "id": "selin.dawn.tr.extra.15",
+        "when": [
+          "away",
+          "!tarnish"
+        ]
+      },
+      {
+        "text": "Pencere açıkken sen de buradaydın, değil mi? Kavanozlar daha dolu doldu.",
+        "id": "selin.dawn.tr.extra.16",
+        "when": [
+          "witness",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Sis gelirken birinin izlediğini hissettim. Sen miydin?",
+        "id": "selin.dawn.tr.extra.17",
+        "when": [
+          "witness",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Gökyüzü değişirken bizimle olman iyi geldi; ölçümler bile daha net.",
+        "id": "selin.dawn.tr.extra.18",
+        "when": [
+          "witness",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Pencerenin içinde birlikte durduk. Bunu kayda geçtim.",
+        "id": "selin.dawn.tr.extra.19",
+        "when": [
+          "witness",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Şişen hazır, Kaptan. Sis Gümüşünü sakla, kararmasın.",
+        "id": "selin.dawn.tr.extra.20",
+        "when": [
+          "flask_owned",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Elinde bir Sis Şişesi var; gümüş için iyi bir yuva.",
+        "id": "selin.dawn.tr.extra.21",
+        "when": [
+          "flask_owned",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Şişeyi ışığa tuttum; içi boş ama sabırlı.",
+        "id": "selin.dawn.tr.extra.22",
+        "when": [
+          "flask_owned",
+          "!tarnish",
+          "!away"
+        ]
+      },
+      {
+        "text": "Başka bir şey yok. Sessiz günler de haritanın parçası.",
+        "id": "selin.dawn.tr.extra.23",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "Bugün yazacak fazla bir şey yok; bu iyi bir şey.",
+        "id": "selin.dawn.tr.extra.24",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "Kampta her şey yolunda. Bunu yazmayı seviyorum.",
+        "id": "selin.dawn.tr.extra.25",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "Lin akşam için bir şey hazırlıyor. Ne olduğunu sorma; ben de bilmiyorum.",
+        "id": "selin.dawn.tr.extra.26",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "Ateş iyi yanıyor, ipler gergin, mürekkep yeterli.",
+        "id": "selin.dawn.tr.extra.27",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      },
+      {
+        "text": "Bugünün en büyük olayı belki de bu mektup. Öyle olsun.",
+        "id": "selin.dawn.tr.extra.28",
+        "when": [
+          "!tarnish",
+          "!away",
+          "!first_week",
+          "!witness",
+          "!flask_owned"
+        ]
+      }
+    ],
+    "signoff": [
+      {
+        "text": "Selin",
+        "id": "selin.dawn.tr.signoff.01",
+        "kind": "closing"
+      },
+      {
+        "text": "Mürekkeple,\nSelin",
+        "id": "selin.dawn.tr.signoff.02",
+        "kind": "closing"
+      },
+      {
+        "text": "Haritanın başından,\nSelin",
+        "id": "selin.dawn.tr.signoff.03",
+        "kind": "closing"
+      },
+      {
+        "text": "Selin\n(ellerim soğuk, yazım kötü)",
+        "id": "selin.dawn.tr.signoff.04",
+        "kind": "closing"
+      },
+      {
+        "text": "Kalemim seninle,\nSelin",
+        "id": "selin.dawn.tr.signoff.05",
+        "kind": "closing"
+      },
+      {
+        "text": "S.",
+        "id": "selin.dawn.tr.signoff.06",
+        "kind": "closing"
+      }
+    ],
+    "ps": [
+      {
+        "text": "Not: Kavanozlarda bu sabah {yield.fog_silver} ölçü Sis Gümüşü var. Bir haftadan fazla bekletme; kararır.",
+        "id": "selin.dawn.tr.ps.01",
+        "when": [
+          "ps_fog"
+        ]
+      },
+      {
+        "text": "Not: Sisten {yield.fog_silver} ölçü Sis Gümüşü topladık. Şişeler hazır bekliyor.",
+        "id": "selin.dawn.tr.ps.02",
+        "when": [
+          "ps_fog"
+        ]
+      },
+      {
+        "text": "Not: Sis bize {yield.fog_silver} ölçü gümüş bıraktı. Topla, sonra konuşuruz.",
+        "id": "selin.dawn.tr.ps.03",
+        "when": [
+          "ps_fog"
+        ]
+      },
+      {
+        "text": "Not: {yield.fog_silver} ölçü Sis Gümüşü seni bekliyor. Parlak, şimdilik.",
+        "id": "selin.dawn.tr.ps.04",
+        "when": [
+          "ps_fog"
+        ]
+      },
+      {
+        "text": "Not: Yağmur kavanozlara {yield.rain_glass} ölçü Yağmur Camı bıraktı. Kırılgan, dikkat.",
+        "id": "selin.dawn.tr.ps.05",
+        "when": [
+          "ps_rain",
+          "!ps_fog"
+        ]
+      },
+      {
+        "text": "Not: {yield.rain_glass} ölçü Yağmur Camı birikti. Lin bir tanesini çay bardağı sandı.",
+        "id": "selin.dawn.tr.ps.06",
+        "when": [
+          "ps_rain",
+          "!ps_fog"
+        ]
+      },
+      {
+        "text": "Not: Yağmurdan {yield.rain_glass} ölçü cam topladık; ışığı tutuyorlar.",
+        "id": "selin.dawn.tr.ps.07",
+        "when": [
+          "ps_rain",
+          "!ps_fog"
+        ]
+      },
+      {
+        "text": "Not: Kavanozlarda {yield.rain_glass} ölçü Yağmur Camı var, topla.",
+        "id": "selin.dawn.tr.ps.08",
+        "when": [
+          "ps_rain",
+          "!ps_fog"
+        ]
+      },
+      {
+        "text": "Not: Gece {yield.star_salt} ölçü Yıldız Tuzu çöktü. Sabırlı bir malzeme; bekleyebilir.",
+        "id": "selin.dawn.tr.ps.09",
+        "when": [
+          "ps_star",
+          "!ps_fog",
+          "!ps_rain"
+        ]
+      },
+      {
+        "text": "Not: Kavanozlarda {yield.star_salt} ölçü Yıldız Tuzu var. Tadına bakma, Lin denedi.",
+        "id": "selin.dawn.tr.ps.10",
+        "when": [
+          "ps_star",
+          "!ps_fog",
+          "!ps_rain"
+        ]
+      },
+      {
+        "text": "Not: Açık gece bize {yield.star_salt} ölçü tuz bıraktı.",
+        "id": "selin.dawn.tr.ps.11",
+        "when": [
+          "ps_star",
+          "!ps_fog",
+          "!ps_rain"
+        ]
+      },
+      {
+        "text": "Not: {yield.star_salt} ölçü Yıldız Tuzu, gecenin hediyesi.",
+        "id": "selin.dawn.tr.ps.12",
+        "when": [
+          "ps_star",
+          "!ps_fog",
+          "!ps_rain"
+        ]
+      },
+      {
+        "text": "Not: Kavanozlar şimdilik boş. Gökyüzü döndüğünde dolacaklar.",
+        "id": "selin.dawn.tr.ps.13",
+        "when": [
+          "ps_none"
+        ]
+      },
+      {
+        "text": "Not: Bu sabah kavanozlarda bir şey yok; yine de onları sildim.",
+        "id": "selin.dawn.tr.ps.14",
+        "when": [
+          "ps_none"
+        ]
+      },
+      {
+        "text": "Not: Kavanozlar bekliyor, Kaptan. Biz de.",
+        "id": "selin.dawn.tr.ps.15",
+        "when": [
+          "ps_none"
+        ]
+      },
+      {
+        "text": "Not: Toplanacak bir şey yok, bugünlük. Sabır.",
+        "id": "selin.dawn.tr.ps.16",
+        "when": [
+          "ps_none"
+        ]
+      }
+    ]
+  }
+}

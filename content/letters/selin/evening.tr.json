@@ -1,0 +1,176 @@
+{
+  "id": "selin.evening.tr",
+  "lang": "tr",
+  "rules": {
+    "root": [
+      {
+        "text": "#ev_sky# #ev_close#",
+        "id": "selin.evening.tr.root.01",
+        "kind": "frame"
+      }
+    ],
+    "ev_sky": [
+      {
+        "text": "Sis bütün gün kampın etrafında dolaştı; haritaya bugün yalnızca üç çizgi ekleyebildim.",
+        "id": "selin.evening.tr.ev_sky.01",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Sisin içinde yön bulmak yorucu ama sessizliği güzel.",
+        "id": "selin.evening.tr.ev_sky.02",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Bugün sis bizi pek bırakmadı; akşam olunca bile ateşin etrafında duruyor.",
+        "id": "selin.evening.tr.ev_sky.03",
+        "when": [
+          "fog"
+        ]
+      },
+      {
+        "text": "Yağmur gün boyu sürdü; çizimlerim nemli ama ölçümlerim kuru.",
+        "id": "selin.evening.tr.ev_sky.04",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Bugün yağmur yolu çamura çevirdi. Botlarım iki kat ağır.",
+        "id": "selin.evening.tr.ev_sky.05",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Yağmurun ardından göl yükseldi; kıyı çizgisini yeniden çizmem gerekecek.",
+        "id": "selin.evening.tr.ev_sky.06",
+        "when": [
+          "rain"
+        ]
+      },
+      {
+        "text": "Gökyüzü kararırken açıldı; bu gece yıldız sayacağım.",
+        "id": "selin.evening.tr.ev_sky.07",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Akşam berrak. Takımyıldızları defterime geçirmek için mürekkebim hazır.",
+        "id": "selin.evening.tr.ev_sky.08",
+        "when": [
+          "clear_night"
+        ]
+      },
+      {
+        "text": "Bugün güneş insafsızdı; gölgeleri ölçmek kolaydı, yürümek zor.",
+        "id": "selin.evening.tr.ev_sky.09",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Sıcak bir gündü; kâğıtlarım hâlâ kıvrık.",
+        "id": "selin.evening.tr.ev_sky.10",
+        "when": [
+          "heat"
+        ]
+      },
+      {
+        "text": "Soğuk bugün kemiklerime kadar işledi; elimdeki kalem titredi.",
+        "id": "selin.evening.tr.ev_sky.11",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Ayaz bütün gün sürdü; mürekkebi ateşin yanında tutmak zorunda kaldım.",
+        "id": "selin.evening.tr.ev_sky.12",
+        "when": [
+          "frost"
+        ]
+      },
+      {
+        "text": "Rüzgâr bütün gün haritalarımı kovaladı; birini gölden kurtardım.",
+        "id": "selin.evening.tr.ev_sky.13",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Rüzgârlı bir gündü; ateş zor yandı ama yandı.",
+        "id": "selin.evening.tr.ev_sky.14",
+        "when": [
+          "wind"
+        ]
+      },
+      {
+        "text": "Bugün gökyüzü sakin kaldı; ölçümlerimi temize çektim.",
+        "id": "selin.evening.tr.ev_sky.15",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Sessiz bir gün oldu; harita biraz büyüdü, o kadar.",
+        "id": "selin.evening.tr.ev_sky.16",
+        "when": [
+          "none"
+        ]
+      },
+      {
+        "text": "Bugün gökyüzünü kendim okumak zorunda kaldım; fena da okumadım.",
+        "id": "selin.evening.tr.ev_sky.17",
+        "when": [
+          "unknown"
+        ]
+      }
+    ],
+    "ev_close": [
+      {
+        "text": "Yarın erken kalkacağım. İyi geceler, Kaptan.",
+        "id": "selin.evening.tr.ev_close.01"
+      },
+      {
+        "text": "Ateş sönmeden yatmayacağım; biraz daha çizeceğim.",
+        "id": "selin.evening.tr.ev_close.02"
+      },
+      {
+        "text": "Lin yine bir şey anlatıyor; dinlemeye gidiyorum.",
+        "id": "selin.evening.tr.ev_close.03"
+      },
+      {
+        "text": "Defterimi kapatıyorum. Yarın yeni bir sayfa.",
+        "id": "selin.evening.tr.ev_close.04"
+      },
+      {
+        "text": "İyi geceler. Gökyüzü senin, harita benim.",
+        "id": "selin.evening.tr.ev_close.05"
+      },
+      {
+        "text": "Bugünlük bu kadar. Kalemi bırakıyorum, mürekkebi değil.",
+        "id": "selin.evening.tr.ev_close.06"
+      },
+      {
+        "text": "Kampta herkes yerinde. Bunu yazmak bana iyi geliyor.",
+        "id": "selin.evening.tr.ev_close.07"
+      },
+      {
+        "text": "Gece nöbeti Mateo'da. Ben uyuyacağım, en azından deneyeceğim.",
+        "id": "selin.evening.tr.ev_close.08"
+      },
+      {
+        "text": "Yarın sabah mektubum seni bekliyor olacak.",
+        "id": "selin.evening.tr.ev_close.09"
+      },
+      {
+        "text": "İyi geceler, Kaptan. Göğüne iyi bak.",
+        "id": "selin.evening.tr.ev_close.10"
+      }
+    ]
+  }
+}

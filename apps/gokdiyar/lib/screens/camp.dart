@@ -5,6 +5,7 @@ import '../app/game_controller.dart';
 import '../format/units.dart';
 import '../l10n/app_localizations.dart';
 import '../model/sync.dart';
+import 'letters.dart';
 import 'refusals.dart';
 
 /// Everything the player does in the slice, laid over the living scene.
@@ -18,6 +19,7 @@ class CampPanel extends ConsumerWidget {
     if (s == null) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const LetterCards(),
       if (view.lastRefusal != null) _Note(refusalText(l, view.lastRefusal!)),
       _JarCard(s),
       _DrawCard(s),
