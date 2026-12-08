@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# GitHub Free gives 2,000 Actions minutes/month for private repos: a newer push
+# cancels the older run on the same branch.
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -39,7 +45,8 @@ jobs:
 
   apk:
     needs: test
-    if: github.event_name != 'pull_request'
+    # APKs only for main or on demand (Actions → app → Run workflow), not for every branch push.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     strategy:
       matrix:
