@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,3 +30,14 @@ final accountServicesProvider = Provider<AccountServices>((ref) => RealAccountSe
 /// The bundled species catalog (assets/species/catalog.json). Screens treat a
 /// missing or broken catalog as "no texts yet" and still render.
 final speciesCatalogProvider = FutureProvider<SpeciesCatalog>((ref) => SpeciesCatalog.load(rootBundle), retry: (_, __) => null);
+
+/// The signed-in Firebase uid (shown in Settings so the founder can put it in
+/// ADMIN_UIDS). Null when Firebase is not ready. Auto-dispose: reopening
+/// Settings after an account deletion shows the new anonymous uid.
+final firebaseUidProvider = Provider.autoDispose<String?>((ref) {
+  try {
+    return FirebaseAuth.instance.currentUser?.uid;
+  } catch (_) {
+    return null;
+  }
+});

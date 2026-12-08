@@ -110,6 +110,9 @@
       }
     }
   },
+  "settingsUserId": "Your user ID",
+  "settingsCopy": "Copy",
+  "settingsCopied": "Copied",
   "settingsDelete": "Delete my account",
   "deleteConfirmTitle": "Delete your account?",
   "deleteConfirmBody": "Your balances, materials and game records will be removed for good. This can't be undone.",

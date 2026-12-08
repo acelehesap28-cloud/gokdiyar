@@ -4,7 +4,7 @@ Tür adlarını yalnızca sen denetlersin. Bu ekran senin kendi uygulamanda gizl
 
 ## Kendi uid'ini ekleme
 
-1. Hesap kimliğini (uid) [Firebase konsolundan](https://console.firebase.google.com) oku: projemiz → **Authentication** → **Users** → senin satırındaki **User UID**. Ayarlar ekranındaki "Hesap kodu" uid değildir; işe yaramaz.
+1. Hesap kimliğini (uid) uygulamadan al: **Ayarlar** → **"Kurucu kimliği"** satırı → yanındaki **kopyala** düğmesi. Ayarlar ekranındaki "Hesap kodu" uid değildir; işe yaramaz.
 2. Bilgisayarda `server` klasöründe şunu çalıştır:
    ```
    npx wrangler secret put ADMIN_UIDS

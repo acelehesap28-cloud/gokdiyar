@@ -18,7 +18,7 @@ Moderasyon ekranı (kampın üst köşesindeki **kalkan** simgesi) yalnızca sun
 
 - Bunun için senin hesabının kimliği (**uid**) gerekir.
 - Dikkat: Ayarlar ekranındaki **"Hesap kodu"** uid değildir. O kod web'den hesap silmek içindir; `ADMIN_UIDS` için işe yaramaz.
-- Uid'ini bulmanın yolu: [Firebase konsolu](https://console.firebase.google.com) → projemiz → **Authentication** → **Users**. Listede uygulamayı ilk açtığın günün tarihini taşıyan satırdaki **User UID** senindir. Emin olamazsan bize söyle, birlikte buluruz.
+- Uid'ini bulmanın yolu: uygulamada **Ayarlar** → hesap kodunun hemen altındaki **"Kurucu kimliği"** satırı (İngilizcede "Your user ID"). Yanındaki **kopyala** düğmesine dokun; uid panoya kopyalanır. Firebase konsoluna girmen gerekmez.
 - Uid'i sohbete yazma. Ayarı biz ya da sen [moderasyon rehberindeki](moderasyon.md) komutla girersiniz; değeri yalnızca o komut alır.
 - Ayar girildikten sonra uygulamayı kapatıp aç. Kalkan simgesi görünmelidir.
 
