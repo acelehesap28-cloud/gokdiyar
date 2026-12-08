@@ -12,3 +12,15 @@ export const GAME_SCHEMA: readonly string[] = [
      uid TEXT NOT NULL, key TEXT NOT NULL, req_hash TEXT NOT NULL, status INTEGER NOT NULL, response TEXT NOT NULL,
      created_at INTEGER NOT NULL, PRIMARY KEY (uid, key))`,
 ];
+
+/**
+ * Guarded migration: adds `column` (full definition in `ddl`) to `table` only
+ * when it is absent, so it runs once on the live DO and is a no-op afterwards.
+ * `table`, `column` and `ddl` are code constants, never user input.
+ */
+export function addColumnIfMissing(sql: SqlStorage, table: string, column: string, ddl: string): boolean {
+  const have = sql.exec<{ name: string }>("SELECT name FROM pragma_table_info(?)", table).toArray().some((r) => r.name === column);
+  if (have) return false;
+  sql.exec(`ALTER TABLE ${table} ADD COLUMN ${ddl}`);
+  return true;
+}

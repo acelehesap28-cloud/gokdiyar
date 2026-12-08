@@ -57,6 +57,11 @@ export class EconomyDO extends DurableObject<Env> {
     this.game.deleteByCode(code, now);
   }
 
+  /** Tests only: the species treated as approved. */
+  setCatalogForTest(approvedIds: string[]): void {
+    this.game.setApprovedForTest(approvedIds);
+  }
+
   /** Tests only: replace the weather source. */
   setFeedsSourceForTest(f: FeedsSource): void {
     this.game.setFeeds(f);

@@ -68,3 +68,15 @@ export async function balancesOf(stub: DurableObjectStub<EconomyDO>, uid: string
     return out;
   });
 }
+
+/** Tests only: the Game in `stub` treats exactly these species as approved (catalog order by id). */
+export async function withCatalog(stub: DurableObjectStub<EconomyDO>, approvedIds: readonly string[]): Promise<void> {
+  await runInDurableObject(stub, (inst: EconomyDO) => inst.setCatalogForTest([...approvedIds]));
+}
+
+/** Tests only: gives `uid` a fixed pseudonym before its first action (deterministic discovery seeds). */
+export async function withPid(stub: DurableObjectStub<EconomyDO>, uid: string, pid: string): Promise<void> {
+  await runInDurableObject(stub, (_i: EconomyDO, s) => {
+    s.storage.sql.exec("INSERT INTO pseudonym (uid, pid) VALUES (?, ?)", uid, pid);
+  });
+}

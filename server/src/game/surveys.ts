@@ -9,10 +9,16 @@ export const SURVEY_SCHEMA: readonly string[] = [
   `CREATE INDEX IF NOT EXISTS survey_sold ON survey (sold_to, sold_at)`,
 ];
 
+/** 1D columns on the 1A table (added by the guarded migration in the Game constructor). */
+export const SURVEY_COLUMNS: readonly (readonly [column: string, ddl: string])[] = [
+  ["species_id", "species_id TEXT"],
+  ["premium_bp", "premium_bp INTEGER NOT NULL DEFAULT 0"],
+];
+
 /** Internal only: gives a player an unsold survey. Returns its id. */
-export function grantSurvey(sql: SqlStorage, uid: string, category: SurveyCategory, now: number): string {
+export function grantSurvey(sql: SqlStorage, uid: string, category: SurveyCategory, now: number, speciesId: string | null = null, premiumBp = 0): string {
   const id = crypto.randomUUID();
-  sql.exec("INSERT INTO survey (id, uid, category, created_at) VALUES (?, ?, ?, ?)", id, uid, category, now);
+  sql.exec("INSERT INTO survey (id, uid, category, created_at, species_id, premium_bp) VALUES (?, ?, ?, ?, ?, ?)", id, uid, category, now, speciesId, premiumBp);
   return id;
 }
 

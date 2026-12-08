@@ -15,13 +15,15 @@ import { utcOffsetMin } from "./localday";
 import { accountCode, pidFor, pidOf, PSEUDONYM_SCHEMA, uidByCode } from "./pseudonym";
 import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
-import { SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
+import { SURVEY_COLUMNS, SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
+import { discover, DISCOVERY_SCHEMA } from "./discovery";
+import { APPROVED, CATALOG, type SpeciesDef } from "./species";
 import type { PatronId, SurveyCategory } from "./config";
 import type { Grant } from "./book";
 import { claimJars, JAR_SCHEMA, pendingJars, readWitnesses, requirePlayer } from "./jars";
 import { MATERIAL_OF } from "./config";
 import { isLive } from "./value";
-import { GAME_SCHEMA } from "./schema";
+import { addColumnIfMissing, GAME_SCHEMA } from "./schema";
 import { detectWindows, HOUR_MS, type SkyWindow, type WeatherHour } from "./windows";
 
 /** What an action needs from outside the transaction (fetched before it, with await). */
@@ -49,7 +51,7 @@ export type SyncResponse = {
 
 export const utcDay = (now: number) => new Date(now).toISOString().slice(0, 10);
 /** Actions that count as economic activity for patron demand: only ones that move value by effort. */
-const VALUE_MOVING: ReadonlySet<Action["type"]> = new Set(["craft_start", "craft_collect", "flask_store", "sell_survey"]);
+const VALUE_MOVING: ReadonlySet<Action["type"]> = new Set(["craft_start", "craft_collect", "flask_store", "sell_survey", "discover"]);
 const countsAsActivity = (type: Action["type"], out: unknown) =>
   VALUE_MOVING.has(type) || (type === "claim_jars" && ((out as { grants?: unknown[] }).grants?.length ?? 0) > 0);
 const err = (status: number, error: string): ActResult => ({ status, body: { error } });
@@ -58,13 +60,15 @@ export class Game {
   readonly book: Book;
   private readonly sql: SqlStorage;
   private readonly handlers: Partial<Record<Action["type"], Handler>> = {};
+  private approved: readonly SpeciesDef[] = APPROVED;
 
   constructor(private readonly storage: DurableObjectStorage, ledger: Ledger, private feeds: FeedsSource) {
     this.sql = storage.sql;
     this.book = new Book(ledger);
     this.book.bootstrap();
     storage.transactionSync(() => {
-      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA]) this.sql.exec(s);
+      for (const s of [...GAME_SCHEMA, ...JAR_SCHEMA, ...CRAFT_SCHEMA, ...SURVEY_SCHEMA, ...PSEUDONYM_SCHEMA, ...DISCOVERY_SCHEMA]) this.sql.exec(s);
+      for (const [column, ddl] of SURVEY_COLUMNS) addColumnIfMissing(this.sql, "survey", column, ddl);
     });
     this.handlers.set_city = (ctx, a) => {
       const city = (a as Extract<Action, { type: "set_city" }>).city;
@@ -81,6 +85,7 @@ export class Game {
       const x = a as Extract<Action, { type: "sell_survey" }>;
       return sellSurvey(ctx, x.surveyId, x.patron);
     };
+    this.handlers.discover = (ctx) => discover(ctx, this.approved);
     this.handlers.claim_jars = (ctx) => {
       const r = claimJars(ctx, requirePlayer(ctx.player));
       return { grants: r.grants, from: r.from, to: r.to };
@@ -89,6 +94,12 @@ export class Game {
 
   setFeeds(f: FeedsSource): void {
     this.feeds = f;
+  }
+
+  /** Tests only: treat exactly these catalog species as approved. */
+  setApprovedForTest(ids: readonly string[]): void {
+    const want = new Set(ids);
+    this.approved = CATALOG.filter((s) => want.has(s.id)).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
 
   /** Registers the handler of an action type (later tasks add theirs). */

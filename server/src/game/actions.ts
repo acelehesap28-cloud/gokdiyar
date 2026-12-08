@@ -12,6 +12,7 @@ export const ActionSchema = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("craft_collect"), craftId: z.string().uuid() }),
   z.strictObject({ type: z.literal("flask_store") }),
   z.strictObject({ type: z.literal("sell_survey"), surveyId: z.string().uuid(), patron: z.enum(PATRON_IDS) }),
+  z.strictObject({ type: z.literal("discover") }),
 ]);
 export type Action = z.infer<typeof ActionSchema>;
 
