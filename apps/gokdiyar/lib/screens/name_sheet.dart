@@ -40,15 +40,12 @@ class _NameSheetState extends ConsumerState<NameSheet> {
   bool _terms = false;
   _Phase _phase = _Phase.choosing;
   String? _refusal;
+  bool _catalogRetried = false;
 
   @override
   void initState() {
     super.initState();
     _text.addListener(() => setState(() {}));
-    // A catalog that failed to load gets one more try when the sheet opens.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && ref.read(speciesCatalogProvider).hasError) ref.invalidate(speciesCatalogProvider);
-    });
   }
 
   @override
@@ -87,6 +84,13 @@ class _NameSheetState extends ConsumerState<NameSheet> {
     final locale = Localizations.localeOf(context);
     final catalogState = ref.watch(speciesCatalogProvider);
     final catalog = catalogState.value;
+    // A catalog that failed to load gets one more try while the sheet is open.
+    if (catalogState.hasError && !catalogState.isLoading && !_catalogRetried) {
+      _catalogRetried = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.invalidate(speciesCatalogProvider);
+      });
+    }
     final info = catalog?.byId(widget.speciesId);
     final entry = ref.watch(gameProvider).state?.atlasEntry(widget.speciesId);
 
