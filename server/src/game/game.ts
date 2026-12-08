@@ -319,8 +319,15 @@ export class Game {
           .map((b) => ({ asset: b.assetId as Grant["asset"], amount: b.amount }));
         if (grants.length) this.book.burn(pid, grants, "deleted", `delete:${pid}:${crypto.randomUUID()}`, "account_delete", { at: now });
         this.sql.exec("UPDATE survey SET uid = ? WHERE uid = ? AND sold_to IS NOT NULL", pid, uid);
+        // 1D (D10): approved names stay, unlinked ("eski bir kâşif"); pending/rejected names and reports go.
+        this.sql.exec("DELETE FROM report WHERE reporter_pid = ?", pid);
+        this.sql.exec("DELETE FROM report WHERE target_type = 'name' AND target_id IN (SELECT id FROM species_name WHERE proposer_pid = ? AND status != 'approved')", pid);
+        this.sql.exec("UPDATE species_claim SET name_id = NULL WHERE name_id IN (SELECT id FROM species_name WHERE proposer_pid = ? AND status != 'approved')", pid);
+        this.sql.exec("DELETE FROM species_name WHERE proposer_pid = ? AND status != 'approved'", pid);
+        this.sql.exec("UPDATE species_name SET proposer_pid = NULL WHERE proposer_pid = ?", pid);
+        this.sql.exec("UPDATE species_claim SET first_pid = NULL WHERE first_pid = ?", pid);
       }
-      for (const t of ["player", "activity", "action_log", "witness", "fog_lot", "craft", "survey", "harvest_log", "pseudonym"]) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid);
+      for (const t of ["player", "activity", "action_log", "witness", "fog_lot", "craft", "survey", "harvest_log", "field_find", "pseudonym"]) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid);
     });
   }
 

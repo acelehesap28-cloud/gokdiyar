@@ -87,3 +87,38 @@ export async function withPid(stub: DurableObjectStub<EconomyDO>, uid: string, p
 export async function withNaming(stub: DurableObjectStub<EconomyDO>, patch: { enabled?: boolean }): Promise<void> {
   await runInDurableObject(stub, (inst: EconomyDO) => inst.setNamingForTest(patch));
 }
+
+/**
+ * Tests only: runs `fn` and counts the rows it writes in `stub`'s storage.
+ * - `rows`: sum of `cursor.rowsWritten` over every `sql.exec` — what Cloudflare bills, index entries included.
+ * - `tableRows`: SQLite `total_changes()` delta — table rows inserted, updated or deleted (no index entries).
+ * - `log`: one line per writing statement (for failure messages).
+ * Game, ledger and the DO share one SqlStorage object, so patching its `exec` sees every statement.
+ */
+export async function countWrites<T>(stub: DurableObjectStub<EconomyDO>, fn: () => Promise<T>): Promise<{ result: T; rows: number; tableRows: number; log: string[] }> {
+  const cursors: { q: string; c: SqlStorageCursor<Record<string, SqlStorageValue>> }[] = [];
+  const totalChanges = () => runInDurableObject(stub, (_i: EconomyDO, s) => Number(s.storage.sql.exec<{ n: number }>("SELECT total_changes() AS n").one().n));
+  let prev: PropertyDescriptor | undefined;
+  const before = await totalChanges();
+  await runInDurableObject(stub, (_i: EconomyDO, s) => {
+    const sql = s.storage.sql;
+    prev = Object.getOwnPropertyDescriptor(sql, "exec");
+    const orig = sql.exec.bind(sql);
+    (sql as { exec: SqlStorage["exec"] }).exec = ((query: string, ...bindings: unknown[]) => {
+      const c = orig(query, ...bindings);
+      cursors.push({ q: query, c });
+      return c;
+    }) as SqlStorage["exec"];
+  });
+  try {
+    const result = await fn();
+    const written = cursors.filter((x) => x.c.rowsWritten > 0);
+    const tableRows = (await totalChanges()) - before;
+    return { result, rows: written.reduce((a, x) => a + x.c.rowsWritten, 0), tableRows, log: written.map((x) => `${x.c.rowsWritten} ${x.q.replace(/\s+/g, " ").slice(0, 70)}`) };
+  } finally {
+    await runInDurableObject(stub, (_i: EconomyDO, s) => {
+      if (prev) Object.defineProperty(s.storage.sql, "exec", prev);
+      else delete (s.storage.sql as { exec?: unknown }).exec;
+    });
+  }
+}
