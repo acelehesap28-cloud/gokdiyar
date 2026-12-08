@@ -1,4 +1,4 @@
-// Build-time candidate generation: FLUX.2 [dev] on Cloudflare Workers AI (free tier).
+// Build-time candidate generation: FLUX.2 [klein] 4B on Cloudflare Workers AI (free tier; founder pick 8 Dec 2026).
 // usage: node gen-plates.js [--batch N] [--only id] [--seeds 2]
 //   --batch N  : at most N images (API calls) this run (default 5, the safe day budget until cost is known)
 //   --only id  : only this species
@@ -10,10 +10,10 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ART_OUT, REPO_ROOT, buildPrompt, loadCatalog } from "./prompt.js";
 
-export const MODEL = "@cf/black-forest-labs/flux-2-dev";
+export const MODEL = "@cf/black-forest-labs/flux-2-klein-4b"; // founder picked klein 4B (8 Dec 2026): ~104 neurons/image
 export const WIDTH = 768;
 export const HEIGHT = 1024;
-export const STEPS = 28;
+export const STEPS = null; // klein is distilled; no steps parameter
 
 function arg(name, def) {
   const i = process.argv.indexOf(`--${name}`);
@@ -53,7 +53,7 @@ async function generate(env, s, seed) {
   fd.append("prompt", buildPrompt(s));
   fd.append("width", String(WIDTH));
   fd.append("height", String(HEIGHT));
-  fd.append("steps", String(STEPS));
+  if (STEPS) fd.append("steps", String(STEPS));
   fd.append("seed", String(seed));
   const url = `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/run/${MODEL}`;
   const t0 = Date.now();

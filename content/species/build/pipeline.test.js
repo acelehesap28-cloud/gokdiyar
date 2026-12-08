@@ -26,7 +26,8 @@ test("provenance entries go before open_risks", () => {
   const s = loadCatalog().species[0];
   const entry = provenanceEntry(s, s.promptSeed, [`content/species/plates/${s.id}/plate.webp`], "2026-12-09");
   assert.match(entry, new RegExp(`^  - id: species-${s.id}\\n`));
-  assert.ok(entry.includes("steps 28"));
+  assert.ok(entry.includes("@cf/black-forest-labs/flux-2-klein-4b"), entry); // founder's pick, 8 Dec 2026
+  assert.ok(!entry.includes("steps"), entry); // klein is distilled: no steps parameter
   const yaml = "assets:\n  - id: a\n    kind: font\nopen_risks:\n  - id: r\n";
   const out = insertAsset(yaml, entry);
   assert.ok(out.indexOf(`species-${s.id}`) < out.indexOf("open_risks:"));

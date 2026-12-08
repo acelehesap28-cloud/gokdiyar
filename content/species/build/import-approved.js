@@ -33,7 +33,7 @@ export function provenanceEntry(s, seed, files, approvedOn) {
     `  - id: species-${s.id}`,
     `    kind: image`,
     `    files: [${files.join(", ")}]`,
-    `    generator: ${yq(`${MODEL} on Cloudflare Workers AI (free tier), seed ${seed}, ${WIDTH}x${HEIGHT}, steps ${STEPS}`)}`,
+    `    generator: ${yq(`${MODEL} on Cloudflare Workers AI (free tier), seed ${seed}, ${WIDTH}x${HEIGHT}${STEPS ? `, steps ${STEPS}` : ""}`)}`,
     `    prompt: ${yq(buildPrompt(s))}`,
     `    prompt_script: content/species/build/prompt.js`,
     `    mask_method: "sharpness+luminance (no AI)"`,
