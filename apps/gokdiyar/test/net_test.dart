@@ -64,9 +64,14 @@ void main() {
       calls++;
       if (calls == 1) return json({'error': 'unauthorized'}, 401);
       expect(r.headers['Authorization'], 'Bearer id-1');
-      return http.Response(syncBody(), 200);
+      return http.Response.bytes(utf8.encode(syncBody()), 200, headers: {'content-type': 'application/json'});
     }));
     expect((await api.sync()).player.city, isNull);
+  });
+
+  test('Turkish text decodes as UTF-8 even without a charset header', () async {
+    final api = Api(base, FakeTokens(), MockClient((r) async => http.Response.bytes(utf8.encode(syncBody()), 200, headers: {'content-type': 'application/json'})));
+    expect((await api.sync()).cities.first.name, 'İstanbul');
   });
 
   for (final entry in <String, Object>{

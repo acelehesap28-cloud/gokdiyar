@@ -10,7 +10,7 @@
     "FIREBASE_PROJECT_ID": "gokdiyar-9b365",
     "FIREBASE_PROJECT_NUMBER": "423665555857",
     // Firebase app id of the Android app (set in Faz 1B Task 2). Empty = /v1 answers 503 outside dev.
-    "ALLOWED_APP_IDS": ""
+    "ALLOWED_APP_IDS": "1:423665555857:android:50331c5f84ba8338eb6230"
   },
   "durable_objects": {
     "bindings": [

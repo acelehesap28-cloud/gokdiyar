@@ -55,12 +55,13 @@ class Api {
   Future<SyncState> sync() async {
     final r = await _send('POST', '/v1/sync');
     if (r.statusCode != 200) throw ApiUnavailable('sync ${r.statusCode}');
-    return SyncState.fromJson(jsonDecode(r.body) as Map<String, dynamic>);
+    return SyncState.fromJson(jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>);
   }
 
   Future<ActOutcome> act(Intent i) async {
     final r = await _send('POST', '/v1/act', body: jsonEncode(i.body), key: i.key);
-    final body = r.body.isEmpty ? const <String, dynamic>{} : jsonDecode(r.body) as Map<String, dynamic>;
+    final text = utf8.decode(r.bodyBytes);
+    final body = text.isEmpty ? const <String, dynamic>{} : jsonDecode(text) as Map<String, dynamic>;
     if (r.statusCode == 200) return ActOk(body);
     final code = body['error'] as String? ?? 'UNKNOWN';
     if (r.statusCode == 409 && code == 'RETRY') return const ActRetry();
