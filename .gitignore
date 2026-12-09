@@ -5,6 +5,7 @@
 .packages
 build/
 !content/species/build/
+!content/map/build/
 **/android/.gradle/
 **/android/local.properties
 **/android/key.properties
