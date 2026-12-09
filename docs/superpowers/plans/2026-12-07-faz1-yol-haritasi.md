@@ -12,7 +12,7 @@
 | 1B | Uygulama kabuğu: Firebase oturum (anonim) + App Check, `core_net` (sync/act, idempotency, çevrimdışı kuyruk), şehir seçimi, kavanoz/çekim/zanaat/satış ekranları, gizlilik bildirimi, uygulama içi + web hesap silme, Crashlytics, yerel bildirimler (≤2/gün, sessiz saat) | uygulama tarafı + operasyon maddeleri | 1A |
 | 1C | Hikâye motoru: `tr_morph`, gramer genişletici, storylet çalışma zamanı, Selin TR+EN Şafak mektupları (~150 parça/dil), Kamp Ateşi v1, fuzz/lint CI | tek ekip üyesi Selin | 1B |
 | 1D | Keşif: tür üreticisi (genom → parçalar), AI ile boyanmış canlı levha (art-bible §7), ad verme (rehberli + denetim kuyruğu), Atlas listesi ve tür sayfası, EconomyDO tabloları; D1'e taşıma MVP'de (ADR 0004); keşif → anket (survey) üretir ve 1A'nın patron satışına bağlanır | tür keşfi → levha → ad → Atlas | 1A, 1B |
-| 1E | Küre + kamp haritası (~120 karo), Düşük/Orta/Yüksek katman, canlı sahnenin haritaya bağlanması | Mistcoast küre + kamp | 1B |
+| 1E | Küre + kamp haritası (127 karo), Düşük/Orta/Yüksek katman, canlı sahnenin haritaya bağlanması — kod tamam (dal `faz1e`), boyalı harita/küre resimleri kurucu onayı bekliyor; plan `2026-12-09-faz1e-kure-harita.md`, kapı `docs/faz1e-kapi.md` | Mistcoast küre + kamp | 1B |
 | 1F | Dağıtım ve G1: App Distribution + Play internal track, kapalı test (15–25 kişi), Cloud projesinin Play'e bağlanması, Integrity kota artışı, G1 ölçümü | CI → App Distribution / Play; G1 | 1B–1E |
 
 Kapalı test 1B'nin ilk kurulabilir yapısıyla başlar (plan §6), 1F beklenmez.
