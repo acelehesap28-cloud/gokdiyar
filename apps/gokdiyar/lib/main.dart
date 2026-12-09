@@ -160,7 +160,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     const Expanded(
                       child: Text('SİS KIYISI · 41. GÜN', style: TextStyle(color: Colors.white, fontSize: 11, letterSpacing: 2, fontWeight: FontWeight.w700, shadows: _shadow)),
                     ),
-                    const HeaderButtons(),
+                    HeaderButtons(tier: _tier),
                     IconButton(
                       key: const Key('open-settings'),
                       icon: const Icon(Icons.settings_outlined, color: Colors.white),

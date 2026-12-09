@@ -324,5 +324,10 @@
   "discoveryQueued": "We'll look once we're back online.",
   "nameCatalogMissing": "Name choices can't be loaded right now; try again in a little while.",
   "atlasEmpty": "The Atlas will fill in once we're connected.",
-  "reportQueued": "It will be sent once we're connected."
+  "reportQueued": "It will be sent once we're connected.",
+  "mapTitle": "Camp map",
+  "globeTitle": "The planet",
+  "mapCampHint": "Tap the camp to go back to the fire.",
+  "globeEchoMine": "The golden thread runs from your own sky to Mistcoast.",
+  "globeMistcoast": "Mistcoast"
 }

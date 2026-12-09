@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 
 import '../model/mod.dart';
+import '../model/sky.dart';
 import '../model/sync.dart';
 import 'auth.dart';
 
@@ -61,6 +62,18 @@ class Api {
     } catch (e) {
       // e.g. a Wi-Fi login page (HTML) or a response this app version doesn't understand.
       throw ApiUnavailable('bad sync response: $e');
+    }
+  }
+
+  /// The camp cities' current sky for the globe. Never throws: any failure
+  /// (offline, auth, 5xx, a bad body) gives null and the globe shows no echoes.
+  Future<SkyNow?> sky() async {
+    try {
+      final r = await _send('GET', '/v1/sky');
+      if (r.statusCode != 200) return null;
+      return SkyNow.fromJson(jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>);
+    } catch (e) {
+      return null;
     }
   }
 

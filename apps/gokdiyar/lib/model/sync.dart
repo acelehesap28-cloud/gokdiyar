@@ -174,6 +174,34 @@ class PatronQuote {
       );
 }
 
+/// One find on the Mistcoast map: the latest find on that tile (server picks the tile).
+class MapFind {
+  const MapFind(this.tile, this.speciesId, this.day);
+  final int tile;
+  final String speciesId, day;
+}
+
+/// Sync `map`: the finds placed on the camp map. Finds made before 1E carry
+/// no tile and are simply absent; a server older than 1E sends no `map`.
+class MapView {
+  const MapView(this.version, this.finds);
+  static const empty = MapView(1, []);
+  final int version;
+  final List<MapFind> finds;
+  factory MapView.fromJson(Json? j) {
+    if (j == null) return empty;
+    final finds = <MapFind>[];
+    for (final e in (j['finds'] as List? ?? const [])) {
+      final f = e as Json;
+      final tile = _intOrNull(f['tile']);
+      final species = f['speciesId'] as String?;
+      if (tile == null || species == null) continue;
+      finds.add(MapFind(tile, species, f['day'] as String? ?? ''));
+    }
+    return MapView(_intOrNull(j['version']) ?? 1, finds);
+  }
+}
+
 /// This local day's harvest and whether the Steady Draw was taken (for letters).
 class Today {
   const Today(this.harvested, this.drew);
@@ -201,7 +229,11 @@ class SyncState {
     this.discovery,
     this.atlas = const [],
     this.moderator = false,
+    this.map = MapView.empty,
   });
+
+  /// The camp map's finds (empty from a server older than 1E).
+  final MapView map;
 
   /// Null from a server older than 1D.
   final DiscoveryState? discovery;
@@ -252,5 +284,6 @@ class SyncState {
         discovery: j['discovery'] == null ? null : DiscoveryState.fromJson(j['discovery'] as Json),
         atlas: _list(j['atlas'], AtlasEntry.fromJson),
         moderator: j['moderator'] as bool? ?? false,
+        map: MapView.fromJson(j['map'] as Json?),
       );
 }

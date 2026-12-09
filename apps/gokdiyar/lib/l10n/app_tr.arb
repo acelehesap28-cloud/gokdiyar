@@ -258,5 +258,10 @@
   "discoveryQueued": "Bağlantı gelince bakacağız.",
   "nameCatalogMissing": "Ad seçenekleri şu an yüklenemedi; biraz sonra yeniden dene.",
   "atlasEmpty": "Atlas bağlantı gelince dolacak.",
-  "reportQueued": "Bağlantı gelince gönderilecek."
+  "reportQueued": "Bağlantı gelince gönderilecek.",
+  "mapTitle": "Kamp haritası",
+  "globeTitle": "Gezegen",
+  "mapCampHint": "Kampa dokun, ateşin başına dön.",
+  "globeEchoMine": "Altın iz, kendi göğünden Sis Kıyısı'na uzanıyor.",
+  "globeMistcoast": "Sis Kıyısı"
 }
