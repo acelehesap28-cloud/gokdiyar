@@ -59,7 +59,7 @@ jobs:
       matrix:
         flavor: [release, tester]
     env:
-      API_BASE: https://gokdiyar-api.berkecansuskun1998.workers.dev
+      API_BASE: https://gokdiyar-api.gokdiyar.workers.dev
     defaults:
       run:
         working-directory: apps/gokdiyar
