@@ -134,6 +134,11 @@ export class FeedsDO extends DurableObject<Env> {
     return rows.length ? rows[0]!.type : null;
   }
 
+  /** Current type of every camp city from the recorded hours only: never fetches MET (RPC). */
+  skyNow(now: number): { id: CityId; type: WeatherType | null }[] {
+    return CITIES.map((c) => ({ id: c.id, type: this.currentType(c.id, now) }));
+  }
+
   override async alarm(): Promise<void> {
     try {
       await this.refreshAll();

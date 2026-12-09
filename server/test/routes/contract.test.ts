@@ -6,6 +6,7 @@ import spec from "../../openapi.yaml?raw";
 import appEstablished from "../../../apps/gokdiyar/test/fixtures/sync_established.json?raw";
 import appNew from "../../../apps/gokdiyar/test/fixtures/sync_new.json?raw";
 import type { EconomyDO } from "../../src/economy/economy-do";
+import { CITIES } from "../../src/feeds/cities";
 import { grantSurvey } from "../../src/game/surveys";
 import { CATALOG } from "../../src/game/species";
 import { DAY, H, T0, freshEconomy, key, withCatalog, withNaming } from "../game/helpers";
@@ -137,7 +138,20 @@ describe("responses match openapi.yaml", () => {
     expect(ok({ nameId: "n", decision: "approve", reason: "brand" })).toBe(false);
     expect(ok({ nameId: "n", decision: "reject", reason: "ok" })).toBe(false);
     expect(ok({ speciesId: "s", decision: "dismiss", reason: "sexual" })).toBe(false);
-    expect((parse(spec) as { info: { version: string } }).info.version).toBe("0.3.2");
+    expect((parse(spec) as { info: { version: string } }).info.version).toBe("0.4.0");
+  });
+
+  it("1E: the discovery result carries a tile, sync carries the map, /v1/sky matches its schema", async () => {
+    const e = await freshEconomy();
+    await withCatalog(e.stub, [ONE]);
+    await e.rpc.act("M", key(), { type: "set_city", city: "ist" }, T0 - H);
+    const found = (await e.rpc.act("M", key(), { type: "discover" }, T0)).body as { tile: number };
+    check("ActDiscover", found);
+    const sync = await e.rpc.sync("M", T0 + H);
+    check("SyncResponse", sync);
+    expect(sync.map.finds).toEqual([expect.objectContaining({ tile: found.tile })]);
+    const cities = CITIES.map((c, i) => ({ id: c.id, lat: c.lat, lon: c.lon, type: i % 2 ? null : "fog" }));
+    check("SkyResponse", { at: T0, cities });
   });
 
   it("the app's test fixtures match SyncResponse", () => {

@@ -16,7 +16,7 @@ import { accountCode, pidFor, pidOf, PSEUDONYM_SCHEMA, uidByCode } from "./pseud
 import { applyTarnish, fogView } from "./fog";
 import { patronsView, sellSurvey } from "./patrons";
 import { SURVEY_COLUMNS, SURVEY_SCHEMA, unsoldSurveys } from "./surveys";
-import { atlasView, discover, discoveryView, DISCOVERY_SCHEMA, fillHandles, migrateDiscovery, type AtlasEntry, type DiscoveryView } from "./discovery";
+import { atlasView, discover, discoveryView, DISCOVERY_SCHEMA, fillHandles, mapView, migrateDiscovery, type AtlasEntry, type DiscoveryView, type MapView } from "./discovery";
 import { migrateNaming, NAMING_SCHEMA, proposeName, reportTarget } from "./naming";
 import { MOD_SCHEMA, ModDecisionSchema, modDecide, modQueue } from "./moderation";
 import { APPROVED, CATALOG, type SpeciesDef } from "./species";
@@ -50,6 +50,8 @@ export type SyncResponse = {
   surveys: { id: string; category: SurveyCategory; speciesId: string | null; premiumBp: number }[];
   patrons: { id: PatronId; currency: string; quotes: Record<SurveyCategory, number>; salesLeftToday: number }[];
   discovery: DiscoveryView;
+  /** The player's camp map: latest find per tile. No uid or pid. */
+  map: MapView;
   /** One entry per approved species, by id. No uid or pid: other finders appear only as an HMAC handle. */
   atlas: AtlasEntry[];
   moderator: boolean;
@@ -306,6 +308,7 @@ export class Game {
       surveys: unsoldSurveys(this.sql, uid),
       patrons: patronsView(this.sql, uid, now),
       discovery: discoveryView(this.sql, uid, pid, p, now, this.approved),
+      map: mapView(this.sql, uid),
       atlas: [],
       moderator: opts.moderator === true,
     };

@@ -402,5 +402,6 @@
       "finders": 0
     }
   ],
+  "map": { "version": 1, "finds": [] },
   "moderator": false
 }
