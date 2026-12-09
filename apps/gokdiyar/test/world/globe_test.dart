@@ -20,19 +20,19 @@ void main() {
   test('latLonToUnit round-trips and matches the sun frame', () {
     for (final (lat, lon) in [(0.0, 0.0), (40.5, 29.0), (-33.9, 151.2), (89.0, -179.0), (-60.0, 120.0)]) {
       final v = latLonToUnit(lat, lon);
-      expect(v.length, closeTo(1, 1e-12));
+      expect(v.length, closeTo(1, 1e-6)); // Vector3 is float32, as in lib/scene/sun.dart
       final back = unitToLatLon(v);
-      expect(back.lat, closeTo(lat, 1e-9));
-      expect(back.lon, closeTo(lon, 1e-9));
+      expect(back.lat, closeTo(lat, 1e-3));
+      expect(back.lon, closeTo(lon, 1e-3));
     }
     final e = latLonToUnit(0, 90);
-    expect(e.x, closeTo(1, 1e-12)); // lon 90E = +x, as lib/scene/sun.dart
+    expect(e.x, closeTo(1, 1e-6)); // lon 90E = +x, as lib/scene/sun.dart
   });
 
   test('the point facing the camera projects to the disk centre; the far side is hidden', () {
     final p = projectToDisk(40.5, 29.0, 29.0 * 3.141592653589793 / 180, 40.5 * 3.141592653589793 / 180);
-    expect(p.x, closeTo(0, 1e-9));
-    expect(p.y, closeTo(0, 1e-9));
+    expect(p.x, closeTo(0, 1e-6));
+    expect(p.y, closeTo(0, 1e-6));
     expect(p.facing, greaterThan(0));
     final back = projectToDisk(-40.5, -151.0, 29.0 * 3.141592653589793 / 180, 40.5 * 3.141592653589793 / 180);
     expect(back.facing, lessThan(0));
