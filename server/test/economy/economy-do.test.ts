@@ -13,7 +13,7 @@ describe("EconomyDO", () => {
         [
           () => inst.setCatalogForTest([]),
           () => inst.setNamingForTest({ enabled: false }),
-          () => inst.setFeedsSourceForTest({ hours: async () => [], forecast: async () => [], currentType: async () => null }),
+          () => inst.setFeedsSourceForTest({ hours: async () => [], forecast: async () => [], currentType: async () => null, skyNow: async () => [] }),
         ].map((f) => {
           try {
             f();

@@ -12,6 +12,7 @@ import { grantSurvey } from "./surveys";
 import { canName, displayName, type DisplayState } from "./naming";
 import type { PlayerRow } from "./player";
 import { addColumnIfMissing } from "./schema";
+import { biomeOf, pickTile, revealedSet } from "./map";
 
 export const DISCOVERY_SCHEMA: readonly string[] = [
   `CREATE TABLE IF NOT EXISTS species_claim (
@@ -31,9 +32,11 @@ export function migrateDiscovery(sql: SqlStorage): void {
   if (addColumnIfMissing(sql, "species_claim", "finders", "finders INTEGER NOT NULL DEFAULT 0")) {
     sql.exec("UPDATE species_claim SET finders = MAX(1, (SELECT COUNT(DISTINCT uid) FROM field_find f WHERE f.species_id = species_claim.species_id))");
   }
+  // 1E: the camp-map tile of each find. Nullable: finds made before 1E have none and stay off the map.
+  addColumnIfMissing(sql, "field_find", "tile", "tile INTEGER");
 }
 
-export type Discovery = { speciesId: string; isNew: boolean; isFirst: boolean; rank: number; surveyId: string; premiumBp: number };
+export type Discovery = { speciesId: string; isNew: boolean; isFirst: boolean; rank: number; surveyId: string; premiumBp: number; tile: number };
 
 const HOUR = 3_600_000;
 const LIVE: ReadonlySet<string> = new Set(LIVE_WEATHERS);
@@ -105,11 +108,14 @@ export function discover(ctx: Ctx, approved: readonly SpeciesDef[] = APPROVED): 
   const isFirst = rank === 1;
   const premiumBp = premiumFor(rank);
   const surveyId = grantSurvey(ctx.sql, ctx.uid, surveyCategoryOf(s), ctx.now, s.id, premiumBp);
+  // The tile is part of the find row (no extra rows): reveal rule and pick rule in map.ts (R4).
+  const finds = ctx.sql.exec<{ tile: number }>("SELECT tile FROM field_find WHERE uid = ? AND tile IS NOT NULL", ctx.uid).toArray().map((r) => Number(r.tile));
+  const tile = pickTile(revealedSet(finds), biomeOf(s.weather), `${ctx.pid}|${day}|tile`);
   ctx.sql.exec(
-    "INSERT INTO field_find (uid, day, species_id, survey_id, rank, is_new, at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-    ctx.uid, day, s.id, surveyId, rank, isNew ? 1 : 0, ctx.now,
+    "INSERT INTO field_find (uid, day, species_id, survey_id, rank, is_new, at, tile) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    ctx.uid, day, s.id, surveyId, rank, isNew ? 1 : 0, ctx.now, tile,
   );
-  return { speciesId: s.id, isNew, isFirst, rank, surveyId, premiumBp };
+  return { speciesId: s.id, isNew, isFirst, rank, surveyId, premiumBp, tile };
 }
 
 export type DiscoveryView = { availableToday: boolean; today: { speciesId: string; isNew: boolean; isFirst: boolean; surveyId: string } | null };
@@ -128,6 +134,19 @@ export function discoveryView(sql: SqlStorage, uid: string, pid: string | null, 
   }
   const pool = poolFor(approved, witnessedLive(sql, uid, city.tz, day, Math.floor(p.city_set_at / HOUR) * HOUR));
   return { availableToday: pool.length > 0, today: null };
+}
+
+export type MapView = { version: 1; finds: { tile: number; speciesId: string; day: string }[] };
+
+/** Sync: the latest find per tile (by day, then time). Legacy finds without a tile are skipped. No uid or pid. */
+export function mapView(sql: SqlStorage, uid: string): MapView {
+  const latest = new Map<number, { tile: number; speciesId: string; day: string }>();
+  for (const r of sql
+    .exec<{ tile: number; species_id: string; day: string }>("SELECT tile, species_id, day FROM field_find WHERE uid = ? AND tile IS NOT NULL ORDER BY day, at", uid)
+    .toArray()) {
+    latest.set(Number(r.tile), { tile: Number(r.tile), speciesId: r.species_id, day: r.day });
+  }
+  return { version: 1, finds: [...latest.values()].sort((a, b) => a.tile - b.tile) };
 }
 
 export type AtlasEntry =

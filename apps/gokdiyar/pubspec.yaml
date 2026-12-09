@@ -46,8 +46,12 @@ flutter:
   shaders:
     - shaders/scene.frag
     - shaders/plate.frag
+    - shaders/map.frag
+    - shaders/globe.frag
   assets:
     - assets/scene/mistcoast/
     - assets/letters/selin/
     - assets/letters/lin/
     - assets/species/
+    - assets/map/
+    - assets/world/

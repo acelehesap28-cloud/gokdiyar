@@ -1,0 +1,12 @@
+{
+  "name": "gokdiyar-map-build",
+  "private": true,
+  "type": "module",
+  "description": "Build-time Mistcoast map generator (deterministic 127-tile hex map, reveal fixture, art guide image).",
+  "scripts": {
+    "test": "node --test gen-map.test.js"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
+}

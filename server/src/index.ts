@@ -5,6 +5,7 @@ import type { Env } from "./env";
 import { deleteAccountHandler, deletePage, privacyPage, webDeleteHandler } from "./routes/account";
 import { actHandler } from "./routes/act";
 import { modDecideHandler, modQueueHandler } from "./routes/mod";
+import { skyHandler } from "./routes/sky";
 import { syncHandler } from "./routes/sync";
 
 export { EconomyDO } from "./economy/economy-do";
@@ -46,6 +47,7 @@ export function createApp(deps: AppDeps) {
   });
 
   app.post("/v1/sync", syncHandler);
+  app.get("/v1/sky", skyHandler);
   app.post("/v1/act", actHandler);
   app.delete("/v1/account", deleteAccountHandler);
   // Founder moderation: the uid must also be in ADMIN_UIDS (checked in the handlers).

@@ -7,7 +7,11 @@
   assets/species/<id>-{plate,thumb,mask}.webp (flat: Flutter bundles only the
   files directly inside a listed asset directory). A species whose art is "approved" must have all three
   files; every other species ships without a plate (the app shows a paper
-  placeholder)."""
+  placeholder).
+- content/map/mistcoast.v1.json -> assets/map/mistcoast.json, and the shared
+  reveal fixture content/map/fixtures/revealed.v1.json ->
+  test/fixtures/map_revealed.v1.json (the app's reveal rule is checked
+  against the same golden cases as the server's)."""
 import json
 import pathlib
 import shutil
@@ -40,3 +44,12 @@ for sp in json.loads(catalog_src.read_text(encoding="utf-8"))["species"]:
         shutil.copyfile(plate_dir / f"{f}.webp", species_dst / f"{sp['id']}-{f}.webp")
     plates += 1
 print("copied the species catalog and", plates, "approved plates to", species_dst)
+
+map_dst = app / "assets" / "map"
+if map_dst.exists():
+    shutil.rmtree(map_dst)
+map_dst.mkdir(parents=True)
+shutil.copyfile(content / "map" / "mistcoast.v1.json", map_dst / "mistcoast.json")
+(app / "test" / "fixtures").mkdir(parents=True, exist_ok=True)
+shutil.copyfile(content / "map" / "fixtures" / "revealed.v1.json", app / "test" / "fixtures" / "map_revealed.v1.json")
+print("copied the Mistcoast map to", map_dst, "and its reveal fixture to test/fixtures")

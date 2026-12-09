@@ -173,4 +173,37 @@ void main() {
       expect(q.pending, isEmpty);
     });
   });
+
+  group('sky (globe echoes) never throws', () {
+    test('a good answer is parsed', () async {
+      final api = Api(base, FakeTokens(), MockClient((r) async {
+        expect(r.method, 'GET');
+        expect(r.url.path, '/v1/sky');
+        return json({
+          'at': 5,
+          'cities': [
+            {'id': 'ist', 'lat': 41.01, 'lon': 28.98, 'type': 'fog'},
+            {'id': 'sgp', 'lat': 1.35, 'lon': 103.82, 'type': null},
+          ],
+        });
+      }));
+      final sky = await api.sky();
+      expect(sky!.at, 5);
+      expect(sky.cities.length, 2);
+      expect(sky.cities.first.type, 'fog');
+      expect(sky.cities.last.type, isNull);
+    });
+
+    test('5xx, 401, offline, timeout-like errors and a bad body all give null', () async {
+      for (final client in [
+        MockClient((r) async => json({'error': 'x'}, 503)),
+        MockClient((r) async => json({'error': 'unauthorized'}, 401)),
+        MockClient((r) async => throw http.ClientException('offline')),
+        MockClient((r) async => http.Response('not json', 200)),
+        MockClient((r) async => json({'cities': 'nope'})),
+      ]) {
+        expect(await Api(base, FakeTokens(), client).sky(), isNull);
+      }
+    });
+  });
 }

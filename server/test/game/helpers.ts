@@ -1,7 +1,7 @@
 import { env, runInDurableObject } from "cloudflare:test";
 import type { EconomyDO } from "../../src/economy/economy-do";
 import type { ActResult } from "../../src/game/actions";
-import type { CityId } from "../../src/feeds/cities";
+import { CITIES, type CityId } from "../../src/feeds/cities";
 import type { WeatherType } from "../../src/feeds/weather-type";
 import type { FeedsSource } from "../../src/game/feeds-source";
 import type { WeatherHour } from "../../src/game/windows";
@@ -36,6 +36,10 @@ export class FakeFeeds implements FeedsSource {
   async currentType(city: CityId, now: number) {
     if (this.down) throw new Error("feeds down");
     return (this.hoursByCity.get(city) ?? []).find((h) => h.start === hourOf(now))?.type ?? null;
+  }
+  async skyNow(now: number) {
+    if (this.down) throw new Error("feeds down");
+    return CITIES.map((c) => ({ id: c.id, type: (this.hoursByCity.get(c.id) ?? []).find((h) => h.start === hourOf(now))?.type ?? null }));
   }
 }
 

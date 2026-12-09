@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Gökdiyar API
-  version: 0.3.2
+  version: 0.4.0
   description: >
     Public API of the Gökdiyar Worker. Every /v1 route requires a Firebase Auth
     ID token (Authorization: Bearer) and a Firebase App Check token
@@ -47,6 +47,31 @@ paths:
               schema: { $ref: "#/components/schemas/Error" }
         "503":
           description: Economy temporarily unavailable, or Google's auth keys unreachable (auth_unavailable)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /v1/sky:
+    get:
+      summary: Current weather type of each camp city (the globe's sky echoes)
+      description: Holds no user data, so one copy per 10-minute bucket is shared at the edge. If the weather feed is unavailable every type is null (HTTP 200, not cached).
+      security:
+        - firebaseIdToken: []
+          appCheck: []
+      responses:
+        "200":
+          description: One entry per camp city
+          headers:
+            Cache-Control: { schema: { type: string }, description: "private, max-age=600 (no-store when the feed failed)" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SkyResponse" }
+        "401":
+          description: Missing or invalid ID token or App Check token
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "503":
+          description: Google's auth keys unreachable (auth_unavailable)
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Error" }
@@ -163,7 +188,7 @@ components:
     SyncResponse:
       type: object
       additionalProperties: false
-      required: [serverTime, attribution, cities, player, forecast, today, balances, jars, draw, weather, fog, crafts, surveys, patrons, discovery, atlas, moderator]
+      required: [serverTime, attribution, cities, player, forecast, today, balances, jars, draw, weather, fog, crafts, surveys, patrons, discovery, map, atlas, moderator]
       properties:
         serverTime: { type: integer, description: "Server clock, epoch ms" }
         attribution: { type: string, const: "Data from MET Norway" }
@@ -288,11 +313,45 @@ components:
                     isNew: { type: boolean }
                     isFirst: { type: boolean }
                     surveyId: { type: string }
+        map:
+          type: object
+          description: The player's Mistcoast camp map. Latest find per tile, ascending by tile; finds made before the map existed are absent. No uid or pid.
+          additionalProperties: false
+          required: [version, finds]
+          properties:
+            version: { const: 1 }
+            finds:
+              type: array
+              items:
+                type: object
+                additionalProperties: false
+                required: [tile, speciesId, day]
+                properties:
+                  tile: { type: integer, minimum: 0, maximum: 126 }
+                  speciesId: { type: string }
+                  day: { type: string, description: "Camp-local day of the find (YYYY-MM-DD)" }
         atlas:
           type: array
           description: One entry per approved species, sorted by id
           items: { $ref: "#/components/schemas/AtlasEntry" }
         moderator: { type: boolean, description: "The caller may use /v1/mod/*" }
+    SkyResponse:
+      type: object
+      additionalProperties: false
+      required: [at, cities]
+      properties:
+        at: { type: integer, description: "Server clock, epoch ms, when this copy was made" }
+        cities:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, lat, lon, type]
+            properties:
+              id: { $ref: "#/components/schemas/CityId" }
+              lat: { type: number }
+              lon: { type: number }
+              type: { oneOf: [{ $ref: "#/components/schemas/WeatherType" }, { type: "null" }] }
     AtlasEntry:
       oneOf:
         - type: object
@@ -399,7 +458,7 @@ components:
     ActDiscover:
       type: object
       additionalProperties: false
-      required: [speciesId, isNew, isFirst, rank, surveyId, premiumBp]
+      required: [speciesId, isNew, isFirst, rank, surveyId, premiumBp, tile]
       properties:
         speciesId: { type: string }
         isNew: { type: boolean }
@@ -407,6 +466,7 @@ components:
         rank: { type: integer, minimum: 0, description: "Finder rank of the species; 0 on a re-find" }
         surveyId: { type: string }
         premiumBp: { type: integer, minimum: 0 }
+        tile: { type: integer, minimum: 0, maximum: 126, description: "Mistcoast map tile chosen by the server for this find" }
     ActNameSpecies:
       type: object
       additionalProperties: false
