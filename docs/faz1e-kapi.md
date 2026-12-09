@@ -23,7 +23,7 @@ Bu liste, Faz 1E'nin (Mistcoast kamp haritası ve gezegen küresi) senin telefon
 8. Gündüz–gece çizgisi gerçek saate uymalı: senin şehrinde akşamsa senin tarafın kararmış olmalı.
 9. Parmakla çevir. Bıraktıkça yine yavaşça dönmeye devam etmeli.
 10. Mistcoast işareti (Türkiye'nin olduğu enlemde) ve kendi şehrinin "gök yankısı" görünmeli. Sisli ya da yağmurlu şehirlerin üstünde hafif bulut/sis lekeleri olmalı.
-11. Gezegenin 180. boylamında (arka yüzünde) dikey bir çizgi ya da kutuplarda sıkışmış bir leke **olmamalı**.
+11. Gezegenin 180. boylamında (arka yüzünde) dikey bir çizgi ya da kutuplarda sıkışmış bir leke **olmamalı** — gezegen dönerken de bak, çizgi bazen yalnız dönerken görünür.
 12. İnternet kapalıyken küreyi aç: yankılar olmadan yine açılmalı, hata penceresi çıkmamalı.
 
 ### Hız

@@ -3,7 +3,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { CITIES } from "../../src/feeds/cities";
 import type { FeedsDO } from "../../src/feeds/feeds-do";
 import { createApp } from "../../src/index";
-import { skyClock } from "../../src/routes/sky";
+import { skyClock, skyEdge } from "../../src/routes/sky";
 import { appCheckOpts, idTokenOpts, makeKeySet, type KeySet } from "../auth/keys";
 
 let id: KeySet;
@@ -18,6 +18,7 @@ beforeAll(async () => {
 afterEach(() => {
   vi.restoreAllMocks();
   skyClock.now = () => Date.now();
+  skyEdge.reset();
 });
 
 const nowSec = () => Math.floor(Date.now() / 1000);
@@ -107,5 +108,21 @@ describe("GET /v1/sky", () => {
     const res = await get(await authed(), broken);
     expect(res.status).toBe(200);
     expect(((await res.json()) as Sky).cities.every((c) => c.type === null)).toBe(true);
+  });
+
+  it("without an edge cache (workers.dev has none), the same bucket is served from the isolate memo", async () => {
+    inFreshBucket();
+    skyEdge.cache = () => null;
+    const calls = vi.fn();
+    const counting = { ...env, FEEDS: { idFromName: () => "x", get: () => ({ skyNow: async () => { calls(); return [{ id: "ist", type: "fog" }]; } }) } };
+    const first = (await (await get(await authed(), counting)).json()) as Sky;
+    const second = await get(await authed(), counting);
+    expect(second.headers.get("cache-control")).toBe("private, max-age=600");
+    expect(await second.json()).toEqual(first);
+    expect(calls).toHaveBeenCalledOnce();
+    // A new bucket asks FeedsDO again.
+    inFreshBucket();
+    await get(await authed(), counting);
+    expect(calls).toHaveBeenCalledTimes(2);
   });
 });

@@ -23,15 +23,34 @@ function edgeCache(): Cache | null {
 }
 
 /**
+ * Tests only: swap the edge cache (null = none, as on *.workers.dev, where the Cache API is a
+ * no-op) and clear the isolate memo.
+ */
+export const skyEdge = {
+  cache: edgeCache as () => Cache | null,
+  reset(): void {
+    this.cache = edgeCache;
+    memo = null;
+  },
+};
+
+/** Last good answer in this isolate: works where the Cache API does not (workers.dev). */
+let memo: { bucket: number; text: string } | null = null;
+
+/**
  * GET /v1/sky: each camp city's current weather type (the globe's sky echoes). Auth is checked by
  * the /v1/* middleware before this runs. The body holds no user data, so one copy per 10-minute
  * bucket is shared by every user at the edge: at most one FeedsDO call per bucket per location.
  */
 export async function skyHandler(c: Context<{ Bindings: Env; Variables: { uid: string } }>): Promise<Response> {
   const now = skyClock.now();
-  const cache = edgeCache();
+  const bucket = Math.floor(now / BUCKET_MS);
+  if (memo && memo.bucket === bucket) {
+    return new Response(memo.text, { status: 200, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=600" } });
+  }
+  const cache = skyEdge.cache();
   // Synthetic key: the bucket is the only variable. Never the caller's URL, headers or token.
-  const cacheKey = new Request(`https://sky.gokdiyar.invalid/v1/sky/${Math.floor(now / BUCKET_MS)}`);
+  const cacheKey = new Request(`https://sky.gokdiyar.invalid/v1/sky/${bucket}`);
   if (cache) {
     try {
       const hit = await cache.match(cacheKey);
@@ -52,6 +71,7 @@ export async function skyHandler(c: Context<{ Bindings: Env; Variables: { uid: s
   }
   const body: SkyResponse = { at: now, cities: CITIES.map((city) => ({ id: city.id, lat: city.lat, lon: city.lon, type: types.get(city.id) ?? null })) };
   if (!ok) return json(body, "no-store"); // never cached: the next call retries
+  memo = { bucket, text: JSON.stringify(body) };
   if (cache) {
     // The edge copy is shared and public; the copy the client receives stays private.
     const put = cache.put(cacheKey, json(body, "public, max-age=600")).catch(() => undefined);

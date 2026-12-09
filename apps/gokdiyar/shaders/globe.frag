@@ -180,8 +180,10 @@ void main() {
       ns = normalize(n - 1.6 * ((hE - hW) * east + (hN - hS) * north));
     }
 
-    // Poles: above |lat| 78 deg the painted albedo gives way to ice (no pinch).
+    // Poles: above |lat| 78 deg the painted albedo gives way to ice (no pinch). The relief fades
+    // with it: equirect height taps converge at the poles and would draw radial streaks.
     float ice = smoothstep(radians(76.0), radians(80.0), abs(lat));
+    ns = normalize(mix(ns, n, ice));
     if (ice > 0.0) {
       vec3 iceC = mix(vec3(0.80, 0.84, 0.92), vec3(0.96, 0.97, 1.0), fbm3(n * 9.0));
       alb = mix(alb, iceC, ice);
