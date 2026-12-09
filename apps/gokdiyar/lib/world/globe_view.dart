@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vector_math/vector_math.dart' show Vector3;
@@ -149,10 +148,11 @@ class GlobeView extends ConsumerStatefulWidget {
   ConsumerState<GlobeView> createState() => _GlobeViewState();
 }
 
-class _GlobeViewState extends ConsumerState<GlobeView> with SingleTickerProviderStateMixin {
-  late final Ticker _ticker;
-  final _time = ValueNotifier<double>(0);
-  Duration _lastFrame = Duration.zero;
+/// The globe has no ticker of its own: the screen rebuilds it on every turn
+/// (about 30 times a second), and each paint reads the clock, so the echoes,
+/// stars and coast glow move with the spin and stop with it (reduced motion).
+class _GlobeViewState extends ConsumerState<GlobeView> {
+  final _clock = Stopwatch()..start();
   ui.FragmentShader? _shader;
   ui.Image? _albedo, _height;
   bool _failed = false;
@@ -161,7 +161,6 @@ class _GlobeViewState extends ConsumerState<GlobeView> with SingleTickerProvider
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker(_tick);
     _load();
   }
 
@@ -169,8 +168,6 @@ class _GlobeViewState extends ConsumerState<GlobeView> with SingleTickerProvider
   void didChangeDependencies() {
     super.didChangeDependencies();
     _still = MediaQuery.disableAnimationsOf(context);
-    if (_still && _ticker.isActive) _ticker.stop();
-    if (!_still && _shader != null && !_ticker.isActive) _ticker.start();
   }
 
   static Future<ui.Image> _decode(String asset) async {
@@ -202,24 +199,15 @@ class _GlobeViewState extends ConsumerState<GlobeView> with SingleTickerProvider
         _albedo = albedo;
         _height = height;
       });
-      if (!_still) _ticker.start();
     } catch (e) {
       debugPrint('GlobeView: still globe instead of the shader: $e');
       if (mounted) setState(() => _failed = true);
     }
   }
 
-  void _tick(Duration elapsed) {
-    // ~30 frames a second is plenty for motions this slow.
-    if (elapsed - _lastFrame < const Duration(milliseconds: 33) && elapsed >= _lastFrame) return;
-    _lastFrame = elapsed;
-    _time.value = elapsed.inMicroseconds / 1e6;
-  }
-
   @override
   void dispose() {
-    _ticker.dispose();
-    _time.dispose();
+    _clock.stop();
     _shader?.dispose();
     _albedo?.dispose();
     _height?.dispose();
@@ -241,7 +229,7 @@ class _GlobeViewState extends ConsumerState<GlobeView> with SingleTickerProvider
               shader: shader,
               albedo: albedo,
               height: height,
-              time: _time,
+              time: _still ? 0 : _clock.elapsedMicroseconds / 1e6,
               yaw: widget.yaw,
               pitch: widget.pitch,
               utc: widget.utc,
@@ -320,10 +308,10 @@ class GlobePainter extends CustomPainter {
     required this.echoes,
     required this.tier,
     this.pixelRatio = 1,
-  }) : super(repaint: time);
+  });
   final ui.FragmentShader shader;
   final ui.Image albedo, height;
-  final ValueNotifier<double> time;
+  final double time;
   final double yaw, pitch;
   final DateTime utc;
   final List<SkyEcho> echoes;
@@ -337,7 +325,7 @@ class GlobePainter extends CustomPainter {
     final w = math.max(1, (size.width * pixelRatio * scale).round()), h = math.max(1, (size.height * pixelRatio * scale).round());
     final u = globeUniforms(
       target: Size(w.toDouble(), h.toDouble()),
-      time: time.value,
+      time: time,
       yaw: yaw,
       pitch: pitch,
       utc: utc,
@@ -362,6 +350,7 @@ class GlobePainter extends CustomPainter {
       old.shader != shader ||
       old.albedo != albedo ||
       old.height != height ||
+      old.time != time ||
       old.yaw != yaw ||
       old.pitch != pitch ||
       old.utc != utc ||
