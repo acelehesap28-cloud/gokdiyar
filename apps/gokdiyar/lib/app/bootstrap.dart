@@ -15,7 +15,7 @@ import 'firebase_tokens.dart';
 import 'providers.dart';
 
 /// Build-time settings (CI passes them with --dart-define).
-const apiBase = String.fromEnvironment('API_BASE', defaultValue: 'https://gokdiyar-api.berkecansuskun1998.workers.dev');
+const apiBase = String.fromEnvironment('API_BASE', defaultValue: 'https://gokdiyar-api.gokdiyar.workers.dev');
 const appCheckDebugToken = String.fromEnvironment('APPCHECK_DEBUG_TOKEN');
 
 /// Starts Firebase (anonymous account, App Check, crash reporting handlers) and
